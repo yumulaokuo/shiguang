@@ -7,6 +7,8 @@
 <meta name="description" content="华中农业大学拾光支教队 · 赴黄冈蕲春梅铺村暑期支教 · 拾光见己，连心致远">
 <title>拾光见己，连心致远 · 华中农业大学拾光支教队</title>
 <link rel="stylesheet" href="https://miaoda.feishu.cn/fonts/css2?family=Noto+Serif+SC:wght@400;600;700;900&family=Noto+Sans+SC:wght@300;400;500;700&display=swap">
+<link rel="preconnect" href="https://miaoda.feishu.cn">
+<link rel="stylesheet" href="https://miaoda.feishu.cn/fonts/css2?family=Ma+Shan+Zheng&display=swap">
 <style>
 /* ================= 基础 ================= */
 *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
@@ -770,6 +772,113 @@ body.fp footer{padding-top:26px}
 .scene-item:hover img{transform:scale(1.05)}
 .scene-item figcaption{position:absolute;left:0;right:0;bottom:0;padding:24px 10px 8px;
   font-size:11px;letter-spacing:.04em;color:#fff;background:linear-gradient(transparent,rgba(18,26,16,.62))}
+
+/* ================= v16：爷爷奶奶相册 + 自动翻页 ================= */
+.gal-play{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:-4px 0 18px}
+.gal-play span{font-size:11.5px;color:var(--ink30);letter-spacing:.05em}
+.gal-play button{font-size:12.5px;letter-spacing:.06em;color:#7A4A0B;padding:8px 16px;border-radius:999px;
+  border:1px solid rgba(255,255,255,.85);background:linear-gradient(158deg,rgba(255,240,214,.95),rgba(255,226,180,.7));
+  box-shadow:inset 0 1px 0 #fff,0 10px 22px -18px rgba(35,54,31,.7);transition:transform .3s var(--ease)}
+.gal-play button:hover{transform:translateY(-1px)}
+.gal-lead{grid-column:1/-1;max-width:56ch;font-size:13.5px;line-height:1.95;color:var(--ink50);font-weight:300;margin:2px 0 18px}
+
+.album{position:fixed;inset:0;z-index:96;display:flex;flex-direction:column;
+  background:linear-gradient(168deg,#FFFDF8,#FBF6EC 52%,#F3E9D6);
+  opacity:0;visibility:hidden;transition:opacity .55s var(--ease),visibility .55s}
+.album.open{opacity:1;visibility:visible}
+.album::before{content:"";position:absolute;inset:0;pointer-events:none;
+  background:url(assets/logo-have.png) center/34% no-repeat;opacity:.035}
+.al-top{display:flex;align-items:center;gap:10px;position:relative;z-index:3;
+  padding:calc(14px + env(safe-area-inset-top)) 20px 4px}
+.al-no{font-size:10.5px;letter-spacing:.26em;color:var(--accent)}
+.al-ttl{font-family:'Ma Shan Zheng',"Kaiti SC","STKaiti",var(--serif);font-size:19px;letter-spacing:.1em;color:var(--ink)}
+.al-skip{margin-left:auto;font-size:12px;letter-spacing:.08em;color:var(--ink50);padding:7px 14px;border-radius:999px;
+  background:rgba(255,255,255,.66);border:1px solid rgba(31,42,33,.12)}
+.al-stage{flex:1;position:relative;z-index:2;display:grid;place-items:center;padding:10px 18px 0;overflow:hidden}
+.al-leaf{width:100%;max-width:900px;display:grid;gap:clamp(8px,1.5vw,14px);align-items:center;position:relative;z-index:2}
+.al-leaf.n1{grid-template-columns:1fr}
+.al-leaf.n2{grid-template-columns:1fr 1fr}
+.al-leaf.n3{grid-template-columns:repeat(3,1fr)}
+.al-leaf.n4{grid-template-columns:1fr 1fr}
+.al-shot{margin:0;background:#fff;padding:7px;border-radius:3px;transform:rotate(var(--r,0deg));
+  box-shadow:0 1px 0 rgba(0,0,0,.04),0 20px 36px -24px rgba(35,54,31,.6);
+  animation:shotIn .62s var(--ease) both}
+.al-shot img{display:block;width:100%;height:100%;object-fit:cover;border-radius:1px}
+.al-leaf.n1 .al-shot img{aspect-ratio:3/2}
+.al-leaf.n2 .al-shot img{aspect-ratio:4/3}
+.al-leaf.n3 .al-shot img{aspect-ratio:1/1}
+.al-leaf.n4 .al-shot img{aspect-ratio:4/3}
+@keyframes shotIn{from{opacity:0;filter:blur(7px);transform:rotate(var(--r,0deg)) translateY(18px) scale(.965)}
+  to{opacity:1;filter:none;transform:rotate(var(--r,0deg))}}
+.al-cap{position:relative;z-index:3;min-height:78px;padding:6px 26px 2px;text-align:center}
+.hw{font-family:'Ma Shan Zheng',"Kaiti SC","STKaiti","KaiTi",var(--serif);
+  font-size:clamp(19px,3.3vw,26px);line-height:1.72;letter-spacing:.05em;color:#3B3323}
+.hw span{display:inline-block;opacity:0;filter:blur(4px);transform:translateY(4px);
+  animation:inkIn .52s var(--ease) forwards}
+@keyframes inkIn{to{opacity:1;filter:none;transform:none}}
+.al-pen{display:block;height:1.5px;width:0;margin:4px auto 0;border-radius:2px;
+  background:linear-gradient(90deg,rgba(192,138,58,0),rgba(192,138,58,.8),rgba(192,138,58,0));
+  animation:penDraw 1.1s .2s var(--ease) forwards}
+@keyframes penDraw{to{width:min(240px,64%)}}
+.al-foot{position:relative;z-index:3;display:flex;align-items:center;justify-content:center;gap:14px;
+  padding:2px 20px calc(16px + env(safe-area-inset-bottom))}
+.al-foot button{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;font-size:17px;color:var(--ink);
+  background:linear-gradient(158deg,rgba(255,255,255,.95),rgba(255,255,255,.6));border:1px solid rgba(255,255,255,.9);
+  box-shadow:inset 0 1px 0 #fff,0 10px 22px -18px rgba(35,54,31,.8)}
+.al-foot button:active{transform:scale(.92)}
+.al-dots{display:flex;align-items:center;gap:5px}
+.al-dots i{width:5px;height:5px;border-radius:50%;background:rgba(31,42,33,.16);transition:all .35s var(--ease)}
+.al-dots i.on{width:16px;border-radius:3px;background:linear-gradient(90deg,var(--yellow),var(--orange))}
+.al-flip{position:absolute;inset:0;z-index:1;pointer-events:none;opacity:0;
+  background:linear-gradient(100deg,rgba(255,255,255,0),rgba(255,255,255,.75) 46%,rgba(255,255,255,0))}
+.al-flip.go{animation:flipSweep .66s var(--ease)}
+@keyframes flipSweep{0%{opacity:0;transform:translateX(-45%)}35%{opacity:1}100%{opacity:0;transform:translateX(58%)}}
+body.album-open .pager{opacity:0!important;pointer-events:none!important}
+body.album-open .nav{opacity:.25}
+@media(max-width:560px){
+  .al-leaf.n3,.al-leaf.n4{grid-template-columns:1fr 1fr}
+  .al-cap{min-height:86px}
+  .gal-play{margin-top:0}
+}
+
+/* v16b：手机上两图竖排，图更大 */
+@media(max-width:560px){
+  .al-leaf.n2,.al-leaf.n3,.al-leaf.n4{grid-template-columns:1fr;gap:10px}
+  .al-leaf.n2 .al-shot img,.al-leaf.n3 .al-shot img,.al-leaf.n4 .al-shot img{aspect-ratio:3/2;max-height:34vh}
+  .al-stage{padding:6px 14px 0}
+}
+@media(min-width:561px) and (max-width:900px){
+  .al-leaf.n2 .al-shot img{aspect-ratio:3/2}
+}
+
+/* v16c：实体相册质感 */
+.album{background:linear-gradient(168deg,#FFFDF9,#FCF7EE 54%,#F4EBD9)}
+.album::after{content:"";position:absolute;inset:0;pointer-events:none;z-index:0;
+  background-image:repeating-linear-gradient(0deg,rgba(120,96,60,.03) 0 1px,transparent 1px 3px),
+                   repeating-linear-gradient(90deg,rgba(120,96,60,.022) 0 1px,transparent 1px 3px),
+                   radial-gradient(120% 80% at 50% 0%,rgba(255,255,255,.5),transparent 60%);
+  mix-blend-mode:multiply;opacity:.9}
+.al-shot{position:relative;outline:1px solid rgba(31,42,33,.06);outline-offset:-1px}
+.al-shot::after{content:"";position:absolute;inset:0;pointer-events:none;border-radius:3px;
+  box-shadow:inset 0 0 0 1px rgba(255,255,255,.9),inset 0 -14px 24px -18px rgba(90,70,40,.35)}
+.al-stamp{position:absolute;right:16px;bottom:6px;z-index:2;
+  font-family:'Ma Shan Zheng',"Kaiti SC","STKaiti",var(--serif);font-size:13px;letter-spacing:.16em;
+  color:rgba(122,74,11,.5);transform:rotate(-4deg);pointer-events:none}
+@media(max-width:560px){
+  .al-leaf.n1 .al-shot img{aspect-ratio:5/4}
+  .al-stamp{right:14px;bottom:2px;font-size:12px}
+}
+/* v16c：手机上相册改 2 列，别再一张一张排下去 */
+@media(max-width:520px){
+  .gallery{grid-template-columns:repeat(2,1fr)!important;gap:9px}
+  .shot{grid-column:auto!important}
+  .shot.wide{grid-column:1/-1!important}
+  .shot .media,.shot.wide .media{aspect-ratio:4/3!important}
+  .cap-title{font-size:12px;line-height:1.45}
+  .cap-sub{font-size:10px;margin-top:1px}
+  .gal-sep{padding:16px 0 5px;margin-bottom:6px}
+  .gal-lead{font-size:12.5px;line-height:1.9;margin-bottom:12px}
+}
 </style>
 </head>
 <body class="locked hold">
@@ -891,7 +1000,13 @@ body.fp footer{padding-top:26px}
         <button data-f="class">拾光入课</button>
         <button data-f="together">连心入村</button>
         <button data-f="daily">微光成炬</button>
+        <button data-f="elder">爷爷奶奶</button>
       </div>
+    </div>
+
+    <div class="gal-play">
+      <span>一页页翻，比一次刷完更像相册</span>
+      <button id="albumBtn">▶ 自动翻一遍</button>
     </div>
 
     <div class="gallery" id="galleryGrid">
@@ -1014,10 +1129,158 @@ body.fp footer{padding-top:26px}
         <figcaption><span class="cap-title">节气卡片</span><span class="cap-sub">节气课 · 低头认那二十四张卡片</span></figcaption>
       </figure>
 
+      <div class="gal-sep"><i>IV</i><b>给爷爷奶奶拍的照</b><span>停课那几天，相机带去了老人家门口</span></div>
+
+      <p class="gal-lead">台风停课的那几天，我们拿着相机在村里转，见着老人就拍一张。照片后来洗出来打印好，一份份送回他们手上——他们中的很多人，这辈子头一回拿到自己的实体照片。</p>
+
+      <figure class="shot reveal" data-cat="elder">
+        <div class="media">
+          <img src="assets/photo19.jpg" alt="小卖部 · 碎花衬衫" loading="lazy">
+          <span class="peek">↗</span>
+        </div>
+        <figcaption><span class="cap-title">小卖部里</span><span class="cap-sub">小卖部 · 碎花衬衫</span></figcaption>
+      </figure>
+
+      <figure class="shot reveal" data-cat="elder">
+        <div class="media">
+          <img src="assets/photo20.jpg" alt="红衣服 · 站得很直" loading="lazy">
+          <span class="peek">↗</span>
+        </div>
+        <figcaption><span class="cap-title">红衣服</span><span class="cap-sub">红衣服 · 站得很直</span></figcaption>
+      </figure>
+
+      <figure class="shot reveal" data-cat="elder">
+        <div class="media">
+          <img src="assets/photo21.jpg" alt="柜台后面 · 蓝衬衫" loading="lazy">
+          <span class="peek">↗</span>
+        </div>
+        <figcaption><span class="cap-title">柜台后</span><span class="cap-sub">柜台后面 · 蓝衬衫</span></figcaption>
+      </figure>
+
+      <figure class="shot reveal" data-cat="elder">
+        <div class="media">
+          <img src="assets/photo22.jpg" alt="门口 · 格子上衣" loading="lazy">
+          <span class="peek">↗</span>
+        </div>
+        <figcaption><span class="cap-title">店门口</span><span class="cap-sub">门口 · 格子上衣</span></figcaption>
+      </figure>
+
+      <figure class="shot reveal" data-cat="elder">
+        <div class="media">
+          <img src="assets/photo23.jpg" alt="木梯旁边 · 白 T 恤" loading="lazy">
+          <span class="peek">↗</span>
+        </div>
+        <figcaption><span class="cap-title">梯子边</span><span class="cap-sub">木梯旁边 · 白 T 恤</span></figcaption>
+      </figure>
+
+      <figure class="shot reveal" data-cat="elder">
+        <div class="media">
+          <img src="assets/photo24.jpg" alt="路上 · 草帽压得很低" loading="lazy">
+          <span class="peek">↗</span>
+        </div>
+        <figcaption><span class="cap-title">路上遇见</span><span class="cap-sub">路上 · 草帽压得很低</span></figcaption>
+      </figure>
+
+      <figure class="shot reveal" data-cat="elder">
+        <div class="media">
+          <img src="assets/photo25.jpg" alt="货架前 · 一身黑" loading="lazy">
+          <span class="peek">↗</span>
+        </div>
+        <figcaption><span class="cap-title">货架前</span><span class="cap-sub">货架前 · 一身黑</span></figcaption>
+      </figure>
+
+      <figure class="shot reveal" data-cat="elder">
+        <div class="media">
+          <img src="assets/photo26.jpg" alt="柜台里 · 红上衣" loading="lazy">
+          <span class="peek">↗</span>
+        </div>
+        <figcaption><span class="cap-title">柜台里</span><span class="cap-sub">柜台里 · 红上衣</span></figcaption>
+      </figure>
+
+      <figure class="shot reveal" data-cat="elder">
+        <div class="media">
+          <img src="assets/photo27.jpg" alt="田边 · 草帽下在笑" loading="lazy">
+          <span class="peek">↗</span>
+        </div>
+        <figcaption><span class="cap-title">草帽下</span><span class="cap-sub">田边 · 草帽下在笑</span></figcaption>
+      </figure>
+
+      <figure class="shot reveal" data-cat="elder">
+        <div class="media">
+          <img src="assets/photo28.jpg" alt="蓝花纹 · 手垂在身侧" loading="lazy">
+          <span class="peek">↗</span>
+        </div>
+        <figcaption><span class="cap-title">蓝花纹</span><span class="cap-sub">蓝花纹 · 手垂在身侧</span></figcaption>
+      </figure>
+
+      <figure class="shot reveal" data-cat="elder">
+        <div class="media">
+          <img src="assets/photo29.jpg" alt="绿上衣 · 不知手往哪放" loading="lazy">
+          <span class="peek">↗</span>
+        </div>
+        <figcaption><span class="cap-title">绿上衣</span><span class="cap-sub">绿上衣 · 不知手往哪放</span></figcaption>
+      </figure>
+
+      <figure class="shot reveal" data-cat="elder">
+        <div class="media">
+          <img src="assets/photo30.jpg" alt="撞色毛衣 · 全村最鲜艳" loading="lazy">
+          <span class="peek">↗</span>
+        </div>
+        <figcaption><span class="cap-title">撞色</span><span class="cap-sub">撞色毛衣 · 全村最鲜艳</span></figcaption>
+      </figure>
+
+      <figure class="shot reveal" data-cat="elder">
+        <div class="media">
+          <img src="assets/photo31.jpg" alt="粉色 · 手里的水壶没放下" loading="lazy">
+          <span class="peek">↗</span>
+        </div>
+        <figcaption><span class="cap-title">粉色</span><span class="cap-sub">粉色 · 手里的水壶没放下</span></figcaption>
+      </figure>
+
+      <figure class="shot reveal" data-cat="elder">
+        <div class="media">
+          <img src="assets/photo32.jpg" alt="门槛上 · 浅绿衬衫" loading="lazy">
+          <span class="peek">↗</span>
+        </div>
+        <figcaption><span class="cap-title">门槛上</span><span class="cap-sub">门槛上 · 浅绿衬衫</span></figcaption>
+      </figure>
+
+      <figure class="shot reveal" data-cat="elder">
+        <div class="media">
+          <img src="assets/photo33.jpg" alt="白 T 恤 · 坐着拍的一张" loading="lazy">
+          <span class="peek">↗</span>
+        </div>
+        <figcaption><span class="cap-title">坐着</span><span class="cap-sub">白 T 恤 · 坐着拍的一张</span></figcaption>
+      </figure>
+
+      <figure class="shot reveal" data-cat="elder">
+        <div class="media">
+          <img src="assets/photo34.jpg" alt="紫条纹 · 站在货架前" loading="lazy">
+          <span class="peek">↗</span>
+        </div>
+        <figcaption><span class="cap-title">紫条纹</span><span class="cap-sub">紫条纹 · 站在货架前</span></figcaption>
+      </figure>
+
+      <figure class="shot reveal" data-cat="elder">
+        <div class="media">
+          <img src="assets/photo35.jpg" alt="从屋里走出来 · 还没站定" loading="lazy">
+          <span class="peek">↗</span>
+        </div>
+        <figcaption><span class="cap-title">屋里出来</span><span class="cap-sub">从屋里走出来 · 还没站定</span></figcaption>
+      </figure>
+
+      <figure class="shot reveal" data-cat="elder">
+        <div class="media">
+          <img src="assets/photo36.jpg" alt="夜里 · 开着闪光灯的一张" loading="lazy">
+          <span class="peek">↗</span>
+        </div>
+        <figcaption><span class="cap-title">夜里</span><span class="cap-sub">夜里 · 开着闪光灯的一张</span></figcaption>
+      </figure>
+
     </div>
 
     <div class="scene">
-      <div class="scene-head"><i>IV</i><b>梅铺的风景</b><span>不带人的那几张</span></div>
+      <div class="scene-head"><i>V</i><b>梅铺的风景</b><span>不带人的那几张</span></div>
       <div class="scene-grid">
         <figure class="scene-item"><img src="assets/photo13.jpg" alt="雨后村口的水塘，云层压得很低" loading="lazy"><figcaption>雨后 · 村口那片水</figcaption></figure>
         <figure class="scene-item"><img src="assets/photo14.jpg" alt="湿过又干的水泥路，路边一整条花带" loading="lazy"><figcaption>水泥路 · 路边一整条花</figcaption></figure>
@@ -1664,6 +1927,27 @@ if ('IntersectionObserver' in window){
 </script>
 
 <!-- ===== 分章控件 ===== -->
+
+<!-- ===== 翻相册浮层 ===== -->
+<div class="album" id="album" aria-hidden="true">
+  <div class="al-top">
+    <span class="al-no">03 / 相册</span>
+    <span class="al-ttl">翻给梅铺</span>
+    <button class="al-skip" id="alSkip">跳过 ✕</button>
+  </div>
+  <div class="al-stage" id="alStage">
+    <div class="al-leaf n1" id="alLeaf"></div>
+    <div class="al-flip" id="alFlip"></div>
+    <span class="al-stamp">梅铺 · 2026.07</span>
+  </div>
+  <div class="al-cap"><span class="hw" id="alCap"></span></div>
+  <div class="al-foot">
+    <button id="alPrev" aria-label="上一页">‹</button>
+    <div class="al-dots" id="alDots"></div>
+    <button id="alNext" aria-label="下一页">›</button>
+  </div>
+</div>
+
 <div class="pager" id="pager">
   <button class="pg" id="pgPrev" aria-label="上一章">‹</button>
   <button class="pg-mid" id="pgMid" aria-label="章节目录"><b id="pgNow">01</b><i id="pgTotal">/ 07</i><em id="pgName">开篇</em></button>
@@ -1777,6 +2061,7 @@ if ('IntersectionObserver' in window){
     if (el){
       el.scrollTop = 0;
       el.classList.remove('sc-fresh'); void el.offsetWidth; el.classList.add('sc-fresh');
+      if (el.id === 'gallery' && !albumSeen){ albumSeen = true; setTimeout(openAlbum, 520); }
     }
     mark(i);
   }
@@ -1841,6 +2126,84 @@ if ('IntersectionObserver' in window){
     if (e.key === 'End'){ e.preventDefault(); goTo(SCENES.length - 1); }
   });
 })();
+
+/* ---------- 12. 翻相册 ---------- */
+var SPREADS = [{"n": 1, "p": ["assets/photo13.jpg"], "c": "停课那几天，梅铺的云低得能碰到屋顶。"}, {"n": 1, "p": ["assets/photo04.jpg"], "c": "傍晚我们沿着水泥路往村里走。"}, {"n": 2, "p": ["assets/photo01.jpg", "assets/photo08.jpg"], "c": "走着走着，手里就被塞满了花。"}, {"n": 2, "p": ["assets/photo09.jpg", "assets/photo17.jpg"], "c": "孩子们带路，谁捡到旗子谁举。"}, {"n": 2, "p": ["assets/photo03.jpg", "assets/photo10.jpg"], "c": "课在下午，人中午就到齐了。"}, {"n": 1, "p": ["assets/photo16.jpg"], "c": "一点钟的院子，等上课的比老师还早。"}, {"n": 2, "p": ["assets/photo02.jpg", "assets/photo05.jpg"], "c": "真正上课的时候，反而拍得最少。"}, {"n": 2, "p": ["assets/photo19.jpg", "assets/photo21.jpg"], "c": "后来，相机架到了老人家门口。"}, {"n": 2, "p": ["assets/photo27.jpg", "assets/photo24.jpg"], "c": "路上遇见的，草帽压得很低。"}, {"n": 2, "p": ["assets/photo26.jpg", "assets/photo30.jpg"], "c": "小卖部的柜台，成了临时摄影棚。"}, {"n": 2, "p": ["assets/photo20.jpg", "assets/photo31.jpg"], "c": "拍完打印出来，再一份份送回去。"}, {"n": 2, "p": ["assets/photo15.jpg", "assets/photo18.jpg"], "c": "照片留下来了，村子还是那个村子。"}, {"n": 0, "p": [], "c": "翻完了，下面可以自己慢慢看。"}];
+var albumEl = document.getElementById('album');
+var alLeaf = document.getElementById('alLeaf');
+var alCap = document.getElementById('alCap');
+var alDots = document.getElementById('alDots');
+var alFlip = document.getElementById('alFlip');
+var alIdx = 0, alTimer = null, albumSeen = false;
+
+alDots.innerHTML = SPREADS.map(function(){ return '<i></i>'; }).join('');
+
+function alPaint(){
+  var s = SPREADS[alIdx];
+  var n = s.p.length || 1;
+  alLeaf.className = 'al-leaf n' + n;
+  if (s.p.length){
+    alLeaf.innerHTML = s.p.map(function(src, i){
+      var r = ((i % 2 ? 1 : -1) * (0.7 + Math.random() * 0.7)).toFixed(2);
+      return '<figure class="al-shot" style="--r:' + r + 'deg"><img src="' + src + '" alt=""></figure>';
+    }).join('');
+  } else {
+    alLeaf.innerHTML = '';
+  }
+  alCap.innerHTML = '';
+  Array.prototype.forEach.call(s.c, function(ch, i){
+    var sp = document.createElement('span');
+    sp.textContent = ch;
+    sp.style.animationDelay = (140 + i * 46) + 'ms';
+    alCap.appendChild(sp);
+  });
+  var pen = document.createElement('span');
+  pen.className = 'al-pen';
+  alCap.appendChild(pen);
+  Array.prototype.forEach.call(alDots.children, function(d, i){ d.classList.toggle('on', i === alIdx); });
+  alFlip.classList.remove('go'); void alFlip.offsetWidth; alFlip.classList.add('go');
+}
+
+function alStop(){
+  clearTimeout(alTimer); alTimer = null;
+  albumEl.classList.remove('open');
+  albumEl.setAttribute('aria-hidden', 'true');
+  document.body.classList.remove('album-open');
+}
+
+function alGo(i){
+  clearTimeout(alTimer);
+  if (i < 0) i = 0;
+  if (i >= SPREADS.length){ alStop(); return; }
+  alIdx = i;
+  alPaint();
+  alTimer = setTimeout(function(){ alGo(alIdx + 1); }, 3300);
+}
+
+function openAlbum(){
+  alIdx = 0;
+  albumEl.classList.add('open');
+  albumEl.setAttribute('aria-hidden', 'false');
+  document.body.classList.add('album-open');
+  alGo(0);
+}
+
+document.getElementById('alSkip').addEventListener('click', alStop);
+document.getElementById('alNext').addEventListener('click', function(){ alGo(alIdx + 1); });
+document.getElementById('alPrev').addEventListener('click', function(){ alGo(alIdx - 1); });
+document.getElementById('alStage').addEventListener('click', function(e){
+  var r = this.getBoundingClientRect();
+  if ((e.clientX - r.left) > r.width * 0.5) alGo(alIdx + 1); else alGo(alIdx - 1);
+});
+document.getElementById('albumBtn').addEventListener('click', function(){
+  if (albumSeen) { openAlbum(); } else { albumSeen = true; openAlbum(); }
+});
+document.addEventListener('keydown', function(e){
+  if (!albumEl.classList.contains('open')) return;
+  if (e.key === 'ArrowRight'){ e.preventDefault(); alGo(alIdx + 1); }
+  if (e.key === 'ArrowLeft'){ e.preventDefault(); alGo(alIdx - 1); }
+  if (e.key === 'Escape'){ e.preventDefault(); alStop(); }
+});
 </script>
 
   <!-- 静态图片清单：让发布打包把 assets/day 全量带上（页面上不显示） -->
