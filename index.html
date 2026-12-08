@@ -1387,6 +1387,110 @@ body.fp .fp-panel.is-on .shot{animation:shotRise .8s var(--ease) both;animation-
 </style>
 </head>
 <body class="locked hold">
+<!-- SPLASH START -->
+<style>
+#splash{position:fixed;inset:0;z-index:200;display:flex;align-items:center;justify-content:center;background:var(--paper);transition:opacity .65s var(--ease);-webkit-tap-highlight-color:transparent}
+#splash.hide{opacity:0;pointer-events:none}
+.sp-bg{position:absolute;inset:0;background:radial-gradient(420px 320px at 18% 12%,rgba(255,184,64,.18),transparent 70%),radial-gradient(380px 300px at 85% 88%,rgba(110,218,122,.16),transparent 70%),radial-gradient(300px 260px at 80% 18%,rgba(255,139,44,.12),transparent 70%)}
+.sp-box{position:relative;display:flex;flex-direction:column;align-items:center;text-align:center;padding:28px}
+.sp-logo{position:relative;width:132px;height:132px;display:flex;align-items:center;justify-content:center;border-radius:50%;background:rgba(255,255,255,.66);box-shadow:0 18px 40px -18px rgba(120,86,20,.35),inset 0 1px 0 rgba(255,255,255,.9);animation:spBreathe 2.6s ease-in-out infinite}
+.sp-logo img{width:88px;height:88px;object-fit:contain;border-radius:0}
+.sp-ring{position:absolute;inset:-6px;width:calc(100% + 12px);height:calc(100% + 12px);animation:spSpin 6s linear infinite}
+.sp-ring-c{stroke-dasharray:300 452.4}
+@keyframes spSpin{to{transform:rotate(360deg)}}
+@keyframes spBreathe{0%,100%{transform:scale(1)}50%{transform:scale(1.035)}}
+.sp-k{margin:22px 0 2px;font-size:11px;letter-spacing:.34em;text-indent:.34em;color:var(--ink50)}
+.sp-name{margin:0;font-size:21px;letter-spacing:.3em;text-indent:.3em;color:var(--ink);font-weight:600}
+.sp-bar{margin-top:26px;width:min(76vw,320px);height:6px;border-radius:99px;background:rgba(31,42,33,.09);overflow:hidden}
+.sp-bar i{display:block;height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,var(--yellow),var(--orange) 55%,var(--green));box-shadow:0 0 12px rgba(255,139,44,.45);transition:width .25s ease}
+.sp-row{margin-top:12px;width:min(76vw,320px);display:flex;justify-content:space-between;font-size:12px;color:var(--ink70);letter-spacing:.06em}
+.sp-tip{margin-top:18px;font-size:11px;color:var(--ink30);letter-spacing:.05em}
+@media(prefers-reduced-motion:reduce){.sp-logo,.sp-ring{animation:none}#splash{transition:none}}
+</style>
+<div id="splash" aria-label="页面加载中">
+  <div class="sp-bg" aria-hidden="true"></div>
+  <div class="sp-box">
+    <div class="sp-logo">
+      <svg class="sp-ring" viewBox="0 0 160 160" aria-hidden="true">
+        <defs><linearGradient id="spGrad" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0" stop-color="#FFB840"/><stop offset=".55" stop-color="#FF8B2C"/><stop offset="1" stop-color="#6EDA7A"/>
+        </linearGradient></defs>
+        <circle class="sp-ring-c" cx="80" cy="80" r="72" fill="none" stroke="url(#spGrad)" stroke-width="3" stroke-linecap="round"/>
+      </svg>
+      <img src="assets/logo-have.png" alt="拾光支教队队徽">
+    </div>
+    <p class="sp-k">华中农业大学</p>
+    <p class="sp-name">拾光支教队</p>
+    <div class="sp-bar"><i id="spFill"></i></div>
+    <div class="sp-row"><span id="spPct">0%</span><span id="spStatus">正在加载回忆…</span></div>
+    <p class="sp-tip">照片较多，建议在 Wi-Fi 下打开</p>
+  </div>
+</div>
+<script>
+(function(){
+  var MANIFEST = [{"u": "assets/bgm.mp3", "b": 3425487}, {"u": "assets/day/d01_01.jpg", "b": 230290}, {"u": "assets/day/d01_02.jpg", "b": 142089}, {"u": "assets/day/d01_03.jpg", "b": 219825}, {"u": "assets/day/d01_04.jpg", "b": 164870}, {"u": "assets/day/d01_05.jpg", "b": 321891}, {"u": "assets/day/d01_06.jpg", "b": 111449}, {"u": "assets/day/d01_07.jpg", "b": 180521}, {"u": "assets/day/d01_08.jpg", "b": 116921}, {"u": "assets/day/d01_09.jpg", "b": 172314}, {"u": "assets/day/d01_10.jpg", "b": 166347}, {"u": "assets/day/d01_11.jpg", "b": 106700}, {"u": "assets/day/d02_01.jpg", "b": 236259}, {"u": "assets/day/d02_02.jpg", "b": 146732}, {"u": "assets/day/d02_03.jpg", "b": 92401}, {"u": "assets/day/d02_04.jpg", "b": 94030}, {"u": "assets/day/d02_05.jpg", "b": 81666}, {"u": "assets/day/d02_06.jpg", "b": 50872}, {"u": "assets/day/d02_07.jpg", "b": 227056}, {"u": "assets/day/d02_08.jpg", "b": 98179}, {"u": "assets/day/d03_01.jpg", "b": 46901}, {"u": "assets/day/d03_02.jpg", "b": 31099}, {"u": "assets/day/d03_03.jpg", "b": 83702}, {"u": "assets/day/d03_04.jpg", "b": 97850}, {"u": "assets/day/d03_05.jpg", "b": 85924}, {"u": "assets/day/d03_06.jpg", "b": 87583}, {"u": "assets/day/d03_07.jpg", "b": 50380}, {"u": "assets/day/d03_08.jpg", "b": 90365}, {"u": "assets/day/d03_09.jpg", "b": 67002}, {"u": "assets/day/d04_01.jpg", "b": 108566}, {"u": "assets/day/d04_02.jpg", "b": 83181}, {"u": "assets/day/d04_03.jpg", "b": 94662}, {"u": "assets/day/d04_04.jpg", "b": 124935}, {"u": "assets/day/d04_05.jpg", "b": 61119}, {"u": "assets/day/d04_06.jpg", "b": 60467}, {"u": "assets/day/d04_07.jpg", "b": 81606}, {"u": "assets/day/d04_08.jpg", "b": 70721}, {"u": "assets/day/d05_01.jpg", "b": 321359}, {"u": "assets/day/d05_02.jpg", "b": 133590}, {"u": "assets/day/d05_03.jpg", "b": 132437}, {"u": "assets/day/d05_04.jpg", "b": 58513}, {"u": "assets/day/d05_05.jpg", "b": 85086}, {"u": "assets/day/d05_06.jpg", "b": 197438}, {"u": "assets/day/d05_07.jpg", "b": 148930}, {"u": "assets/day/d05_08.jpg", "b": 265742}, {"u": "assets/day/d06_01.jpg", "b": 90176}, {"u": "assets/day/d06_02.jpg", "b": 83341}, {"u": "assets/day/d06_03.jpg", "b": 137932}, {"u": "assets/day/d06_04.jpg", "b": 85829}, {"u": "assets/day/d06_05.jpg", "b": 202535}, {"u": "assets/day/d06_06.jpg", "b": 257442}, {"u": "assets/day/d06_07.jpg", "b": 275139}, {"u": "assets/day/d06_08.jpg", "b": 115812}, {"u": "assets/day/d07_01.jpg", "b": 158288}, {"u": "assets/day/d07_02.jpg", "b": 243322}, {"u": "assets/day/d08_01.jpg", "b": 90609}, {"u": "assets/day/d08_02.jpg", "b": 127096}, {"u": "assets/day/d08_03.jpg", "b": 170693}, {"u": "assets/day/d10_01.jpg", "b": 187964}, {"u": "assets/day/d10_02.jpg", "b": 176835}, {"u": "assets/day/d10_03.jpg", "b": 124767}, {"u": "assets/day/d10_04.jpg", "b": 176537}, {"u": "assets/day/d10_05.jpg", "b": 132596}, {"u": "assets/day/d11_01.jpg", "b": 204552}, {"u": "assets/day/d11_02.jpg", "b": 227636}, {"u": "assets/day/d11_03.jpg", "b": 134616}, {"u": "assets/day/d11_04.jpg", "b": 64099}, {"u": "assets/day/d11_05.jpg", "b": 56537}, {"u": "assets/day/d11_06.jpg", "b": 49690}, {"u": "assets/day/d11_07.jpg", "b": 84036}, {"u": "assets/day/d11_08.jpg", "b": 65470}, {"u": "assets/day/d11_09.jpg", "b": 43696}, {"u": "assets/day/d12_01.jpg", "b": 179041}, {"u": "assets/day/d12_02.jpg", "b": 93822}, {"u": "assets/day/d12_03.jpg", "b": 110438}, {"u": "assets/day/d12_04.jpg", "b": 119489}, {"u": "assets/day/d12_05.jpg", "b": 110031}, {"u": "assets/day/d12_06.jpg", "b": 158495}, {"u": "assets/day/d13_01.jpg", "b": 233656}, {"u": "assets/day/d13_02.jpg", "b": 338175}, {"u": "assets/day/d13_03.jpg", "b": 149408}, {"u": "assets/day/d13_04.jpg", "b": 94452}, {"u": "assets/day/d13_05.jpg", "b": 81807}, {"u": "assets/day/d13_06.jpg", "b": 67989}, {"u": "assets/day/d13_07.jpg", "b": 41170}, {"u": "assets/day/d13_08.jpg", "b": 100928}, {"u": "assets/day/d14_01.jpg", "b": 72435}, {"u": "assets/day/d14_02.jpg", "b": 73839}, {"u": "assets/day/d14_03.jpg", "b": 108366}, {"u": "assets/day/d14_04.jpg", "b": 99575}, {"u": "assets/day/d14_05.jpg", "b": 114802}, {"u": "assets/day/d14_06.jpg", "b": 111049}, {"u": "assets/day/d15_01.jpg", "b": 51358}, {"u": "assets/day/d15_02.jpg", "b": 69527}, {"u": "assets/day/d15_03.jpg", "b": 36568}, {"u": "assets/day/d15_04.jpg", "b": 91085}, {"u": "assets/day/d15_05.jpg", "b": 120407}, {"u": "assets/day/d15_06.jpg", "b": 108841}, {"u": "assets/day/d15_07.jpg", "b": 129654}, {"u": "assets/day/d15_08.jpg", "b": 107171}, {"u": "assets/day/d15_09.jpg", "b": 88059}, {"u": "assets/join-form.doc", "b": 358912}, {"u": "assets/logo-have.png", "b": 124543}, {"u": "assets/logo-shiguang.png", "b": 159023}, {"u": "assets/photo01.jpg", "b": 99545}, {"u": "assets/photo02.jpg", "b": 160279}, {"u": "assets/photo03.jpg", "b": 223534}, {"u": "assets/photo04.jpg", "b": 184693}, {"u": "assets/photo05.jpg", "b": 116000}, {"u": "assets/photo06.jpg", "b": 102282}, {"u": "assets/photo07.jpg", "b": 184882}, {"u": "assets/photo08.jpg", "b": 148388}, {"u": "assets/photo09.jpg", "b": 142601}, {"u": "assets/photo10.jpg", "b": 239964}, {"u": "assets/photo11.jpg", "b": 264366}, {"u": "assets/photo12.jpg", "b": 329657}, {"u": "assets/photo13.jpg", "b": 174783}, {"u": "assets/photo14.jpg", "b": 247729}, {"u": "assets/photo15.jpg", "b": 180607}, {"u": "assets/photo16.jpg", "b": 238472}, {"u": "assets/photo17.jpg", "b": 65256}, {"u": "assets/photo18.jpg", "b": 345213}, {"u": "assets/photo19.jpg", "b": 235979}, {"u": "assets/photo20.jpg", "b": 130947}, {"u": "assets/photo21.jpg", "b": 161086}, {"u": "assets/photo22.jpg", "b": 224280}, {"u": "assets/photo23.jpg", "b": 113312}, {"u": "assets/photo24.jpg", "b": 142689}, {"u": "assets/photo25.jpg", "b": 234686}, {"u": "assets/photo26.jpg", "b": 223686}, {"u": "assets/photo27.jpg", "b": 172523}, {"u": "assets/photo28.jpg", "b": 197026}, {"u": "assets/photo29.jpg", "b": 202164}, {"u": "assets/photo30.jpg", "b": 191910}, {"u": "assets/photo31.jpg", "b": 143968}, {"u": "assets/photo32.jpg", "b": 151768}, {"u": "assets/photo33.jpg", "b": 127290}, {"u": "assets/photo34.jpg", "b": 206089}, {"u": "assets/photo35.jpg", "b": 94586}, {"u": "assets/photo36.jpg", "b": 73964}, {"u": "assets/qr.png", "b": 205993}];
+  var splash = document.getElementById('splash');
+  var fill = document.getElementById('spFill');
+  var pctEl = document.getElementById('spPct');
+  var statusEl = document.getElementById('spStatus');
+  var totalBytes = 0;
+  MANIFEST.forEach(function(x){ totalBytes += x.b; });
+  var doneBytes = 0, failed = 0;
+  var queue = MANIFEST.slice();
+  var CONCURRENCY = 6, MIN_TIME = 900;
+  var t0 = Date.now(), finished = false;
+
+  function render(){
+    var p = totalBytes ? Math.min(1, doneBytes / totalBytes) : 1;
+    fill.style.width = (p * 100).toFixed(1) + '%';
+    pctEl.textContent = Math.round(p * 100) + '%';
+  }
+  function loadOne(item){
+    return new Promise(function(resolve){
+      var url = item.u;
+      if (/\.(mp3|doc)(\?|$)/.test(url)){
+        fetch(url, {cache:'force-cache'}).then(function(r){
+          if(!r.ok) throw new Error('bad');
+          return r.arrayBuffer();
+        }).then(function(){ resolve(1); }, function(){ failed++; resolve(0); });
+      } else {
+        var im = new Image();
+        im.onload = function(){ resolve(1); };
+        im.onerror = function(){ failed++; resolve(0); };
+        im.src = url;
+      }
+    }).then(function(){ doneBytes += item.b; render(); });
+  }
+  function worker(){
+    if (!queue.length) return null;
+    var item = queue.shift();
+    return loadOne(item).then(worker);
+  }
+  function finish(){
+    if (finished) return;
+    finished = true;
+    var wait = Math.max(0, MIN_TIME - (Date.now() - t0));
+    setTimeout(function(){
+      window.__HD_READY = true;
+      Array.prototype.forEach.call(document.querySelectorAll('img[data-full]'), function(img){
+        img.src = img.dataset.full;
+        img.removeAttribute('data-full');
+      });
+      doneBytes = totalBytes; render();
+      statusEl.textContent = failed ? '加载完成，部分内容可能需要重试' : '准备好了';
+      setTimeout(function(){
+        splash.classList.add('hide');
+        setTimeout(function(){ if (splash.parentNode) splash.parentNode.removeChild(splash); }, 700);
+      }, 380);
+    }, wait);
+  }
+  var ws = [];
+  for (var i = 0; i < CONCURRENCY; i++) ws.push(worker());
+  Promise.all(ws).then(finish);
+  setTimeout(finish, 60000);
+})();
+</script>
+<!-- SPLASH END -->
 <audio id="bgm" src="assets/bgm.mp3" loop preload="metadata" playsinline fetchpriority="high"></audio>
 <button class="music-btn" id="musicBtn" type="button" title="背景音乐：一直很安静（弦乐）" aria-label="背景音乐开关">
   <span class="note">♪</span>
@@ -2361,7 +2465,7 @@ var CARDS=[{"di":0,"n":"01","date":"7/5"},{"di":1,"n":"02","date":"7/6"},{"di":2
   CARDS.forEach(function(c){
     var d = DAYS[c.di];
     html += '<button class="daycard" data-di="' + c.di + '" aria-label="DAY ' + c.n + ' ' + d.title + '">'
-         + '<img src="' + d.cover.replace('assets/','assets/thumb/') + '" data-full="' + d.cover + '" alt="' + d.title + '" loading="lazy">'
+         + '<img src="' + (window.__HD_READY ? d.cover : d.cover.replace('assets/','assets/thumb/')) + '" data-full="' + d.cover + '" alt="' + d.title + '" loading="lazy">'
          + '<span class="dc-in">'
          + '<span class="dc-top"><span class="dc-no">' + c.n + '</span><span class="dc-cnt">' + d.photos.length + ' 张</span></span>'
          + '<span><span class="dc-t">' + d.title + '</span><span class="dc-d">' + c.date + '</span></span>'
@@ -2381,7 +2485,7 @@ var CARDS=[{"di":0,"n":"01","date":"7/5"},{"di":1,"n":"02","date":"7/6"},{"di":2
     h += '<div class="dv-photos">';
     d.photos.forEach(function(p, i){
       h += '<figure class="dv-photo"><div class="media" role="button" tabindex="0" data-i="' + i + '" aria-label="查看大图：' + p[1] + '">'
-        + '<img src="' + p[0].replace('assets/','assets/thumb/') + '" data-full="' + p[0] + '" width="' + p[2] + '" height="' + p[3] + '" alt="' + p[1] + '" loading="eager" decoding="async"><span class="peek">↗</span></div>'
+        + '<img src="' + (window.__HD_READY ? p[0] : p[0].replace('assets/','assets/thumb/')) + '" data-full="' + p[0] + '" width="' + p[2] + '" height="' + p[3] + '" alt="' + p[1] + '" loading="eager" decoding="async"><span class="peek">↗</span></div>'
         + '<figcaption><span class="cap-title">' + p[1] + '</span><span class="cap-sub">' + d.date + '</span></figcaption></figure>';
     });
     h += '</div>';
