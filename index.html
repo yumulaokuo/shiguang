@@ -1385,11 +1385,21 @@ body.fp .fp-panel.is-on .shot{animation:shotRise .8s var(--ease) both;animation-
   .dv-photo:nth-of-type(4n){--sc:.97}
 }
 </style>
+<style id="mobileDiet">
+/* 手机端：关闭照片类无限循环动效，保留静态错落与一次性进场、核心画笔图标 */
+@media (max-width:760px){
+  .shot .media,.shot .media img,.daycard img,
+  .dv-photo .media,.dv-photo .media img{animation:none!important}
+  .cover-bg{animation:none!important}
+  .cover-btn{animation:none!important}
+  .kicker i{animation:none}
+}
+</style>
 </head>
 <body class="locked hold">
 <!-- SPLASH START -->
 <style>
-#splash{position:fixed;inset:0;z-index:200;display:flex;align-items:center;justify-content:center;background:var(--paper);transition:opacity .65s var(--ease);-webkit-tap-highlight-color:transparent}
+#splash{position:fixed;inset:0;z-index:300;display:flex;align-items:center;justify-content:center;background:var(--paper);transition:opacity .65s var(--ease);-webkit-tap-highlight-color:transparent}
 #splash.hide{opacity:0;pointer-events:none}
 .sp-bg{position:absolute;inset:0;background:radial-gradient(420px 320px at 18% 12%,rgba(255,184,64,.18),transparent 70%),radial-gradient(380px 300px at 85% 88%,rgba(110,218,122,.16),transparent 70%),radial-gradient(300px 260px at 80% 18%,rgba(255,139,44,.12),transparent 70%)}
 .sp-box{position:relative;display:flex;flex-direction:column;align-items:center;text-align:center;padding:28px}
@@ -1428,66 +1438,95 @@ body.fp .fp-panel.is-on .shot{animation:shotRise .8s var(--ease) both;animation-
 </div>
 <script>
 (function(){
-  var MANIFEST = [{"u": "assets/bgm.mp3", "b": 3425487}, {"u": "assets/day/d01_01.jpg", "b": 230290}, {"u": "assets/day/d01_02.jpg", "b": 142089}, {"u": "assets/day/d01_03.jpg", "b": 219825}, {"u": "assets/day/d01_04.jpg", "b": 164870}, {"u": "assets/day/d01_05.jpg", "b": 321891}, {"u": "assets/day/d01_06.jpg", "b": 111449}, {"u": "assets/day/d01_07.jpg", "b": 180521}, {"u": "assets/day/d01_08.jpg", "b": 116921}, {"u": "assets/day/d01_09.jpg", "b": 172314}, {"u": "assets/day/d01_10.jpg", "b": 166347}, {"u": "assets/day/d01_11.jpg", "b": 106700}, {"u": "assets/day/d02_01.jpg", "b": 236259}, {"u": "assets/day/d02_02.jpg", "b": 146732}, {"u": "assets/day/d02_03.jpg", "b": 92401}, {"u": "assets/day/d02_04.jpg", "b": 94030}, {"u": "assets/day/d02_05.jpg", "b": 81666}, {"u": "assets/day/d02_06.jpg", "b": 50872}, {"u": "assets/day/d02_07.jpg", "b": 227056}, {"u": "assets/day/d02_08.jpg", "b": 98179}, {"u": "assets/day/d03_01.jpg", "b": 46901}, {"u": "assets/day/d03_02.jpg", "b": 31099}, {"u": "assets/day/d03_03.jpg", "b": 83702}, {"u": "assets/day/d03_04.jpg", "b": 97850}, {"u": "assets/day/d03_05.jpg", "b": 85924}, {"u": "assets/day/d03_06.jpg", "b": 87583}, {"u": "assets/day/d03_07.jpg", "b": 50380}, {"u": "assets/day/d03_08.jpg", "b": 90365}, {"u": "assets/day/d03_09.jpg", "b": 67002}, {"u": "assets/day/d04_01.jpg", "b": 108566}, {"u": "assets/day/d04_02.jpg", "b": 83181}, {"u": "assets/day/d04_03.jpg", "b": 94662}, {"u": "assets/day/d04_04.jpg", "b": 124935}, {"u": "assets/day/d04_05.jpg", "b": 61119}, {"u": "assets/day/d04_06.jpg", "b": 60467}, {"u": "assets/day/d04_07.jpg", "b": 81606}, {"u": "assets/day/d04_08.jpg", "b": 70721}, {"u": "assets/day/d05_01.jpg", "b": 321359}, {"u": "assets/day/d05_02.jpg", "b": 133590}, {"u": "assets/day/d05_03.jpg", "b": 132437}, {"u": "assets/day/d05_04.jpg", "b": 58513}, {"u": "assets/day/d05_05.jpg", "b": 85086}, {"u": "assets/day/d05_06.jpg", "b": 197438}, {"u": "assets/day/d05_07.jpg", "b": 148930}, {"u": "assets/day/d05_08.jpg", "b": 265742}, {"u": "assets/day/d06_01.jpg", "b": 90176}, {"u": "assets/day/d06_02.jpg", "b": 83341}, {"u": "assets/day/d06_03.jpg", "b": 137932}, {"u": "assets/day/d06_04.jpg", "b": 85829}, {"u": "assets/day/d06_05.jpg", "b": 202535}, {"u": "assets/day/d06_06.jpg", "b": 257442}, {"u": "assets/day/d06_07.jpg", "b": 275139}, {"u": "assets/day/d06_08.jpg", "b": 115812}, {"u": "assets/day/d07_01.jpg", "b": 158288}, {"u": "assets/day/d07_02.jpg", "b": 243322}, {"u": "assets/day/d08_01.jpg", "b": 90609}, {"u": "assets/day/d08_02.jpg", "b": 127096}, {"u": "assets/day/d08_03.jpg", "b": 170693}, {"u": "assets/day/d10_01.jpg", "b": 187964}, {"u": "assets/day/d10_02.jpg", "b": 176835}, {"u": "assets/day/d10_03.jpg", "b": 124767}, {"u": "assets/day/d10_04.jpg", "b": 176537}, {"u": "assets/day/d10_05.jpg", "b": 132596}, {"u": "assets/day/d11_01.jpg", "b": 204552}, {"u": "assets/day/d11_02.jpg", "b": 227636}, {"u": "assets/day/d11_03.jpg", "b": 134616}, {"u": "assets/day/d11_04.jpg", "b": 64099}, {"u": "assets/day/d11_05.jpg", "b": 56537}, {"u": "assets/day/d11_06.jpg", "b": 49690}, {"u": "assets/day/d11_07.jpg", "b": 84036}, {"u": "assets/day/d11_08.jpg", "b": 65470}, {"u": "assets/day/d11_09.jpg", "b": 43696}, {"u": "assets/day/d12_01.jpg", "b": 179041}, {"u": "assets/day/d12_02.jpg", "b": 93822}, {"u": "assets/day/d12_03.jpg", "b": 110438}, {"u": "assets/day/d12_04.jpg", "b": 119489}, {"u": "assets/day/d12_05.jpg", "b": 110031}, {"u": "assets/day/d12_06.jpg", "b": 158495}, {"u": "assets/day/d13_01.jpg", "b": 233656}, {"u": "assets/day/d13_02.jpg", "b": 338175}, {"u": "assets/day/d13_03.jpg", "b": 149408}, {"u": "assets/day/d13_04.jpg", "b": 94452}, {"u": "assets/day/d13_05.jpg", "b": 81807}, {"u": "assets/day/d13_06.jpg", "b": 67989}, {"u": "assets/day/d13_07.jpg", "b": 41170}, {"u": "assets/day/d13_08.jpg", "b": 100928}, {"u": "assets/day/d14_01.jpg", "b": 72435}, {"u": "assets/day/d14_02.jpg", "b": 73839}, {"u": "assets/day/d14_03.jpg", "b": 108366}, {"u": "assets/day/d14_04.jpg", "b": 99575}, {"u": "assets/day/d14_05.jpg", "b": 114802}, {"u": "assets/day/d14_06.jpg", "b": 111049}, {"u": "assets/day/d15_01.jpg", "b": 51358}, {"u": "assets/day/d15_02.jpg", "b": 69527}, {"u": "assets/day/d15_03.jpg", "b": 36568}, {"u": "assets/day/d15_04.jpg", "b": 91085}, {"u": "assets/day/d15_05.jpg", "b": 120407}, {"u": "assets/day/d15_06.jpg", "b": 108841}, {"u": "assets/day/d15_07.jpg", "b": 129654}, {"u": "assets/day/d15_08.jpg", "b": 107171}, {"u": "assets/day/d15_09.jpg", "b": 88059}, {"u": "assets/join-form.doc", "b": 358912}, {"u": "assets/logo-have.png", "b": 124543}, {"u": "assets/logo-shiguang.png", "b": 159023}, {"u": "assets/photo01.jpg", "b": 99545}, {"u": "assets/photo02.jpg", "b": 160279}, {"u": "assets/photo03.jpg", "b": 223534}, {"u": "assets/photo04.jpg", "b": 184693}, {"u": "assets/photo05.jpg", "b": 116000}, {"u": "assets/photo06.jpg", "b": 102282}, {"u": "assets/photo07.jpg", "b": 184882}, {"u": "assets/photo08.jpg", "b": 148388}, {"u": "assets/photo09.jpg", "b": 142601}, {"u": "assets/photo10.jpg", "b": 239964}, {"u": "assets/photo11.jpg", "b": 264366}, {"u": "assets/photo12.jpg", "b": 329657}, {"u": "assets/photo13.jpg", "b": 174783}, {"u": "assets/photo14.jpg", "b": 247729}, {"u": "assets/photo15.jpg", "b": 180607}, {"u": "assets/photo16.jpg", "b": 238472}, {"u": "assets/photo17.jpg", "b": 65256}, {"u": "assets/photo18.jpg", "b": 345213}, {"u": "assets/photo19.jpg", "b": 235979}, {"u": "assets/photo20.jpg", "b": 130947}, {"u": "assets/photo21.jpg", "b": 161086}, {"u": "assets/photo22.jpg", "b": 224280}, {"u": "assets/photo23.jpg", "b": 113312}, {"u": "assets/photo24.jpg", "b": 142689}, {"u": "assets/photo25.jpg", "b": 234686}, {"u": "assets/photo26.jpg", "b": 223686}, {"u": "assets/photo27.jpg", "b": 172523}, {"u": "assets/photo28.jpg", "b": 197026}, {"u": "assets/photo29.jpg", "b": 202164}, {"u": "assets/photo30.jpg", "b": 191910}, {"u": "assets/photo31.jpg", "b": 143968}, {"u": "assets/photo32.jpg", "b": 151768}, {"u": "assets/photo33.jpg", "b": 127290}, {"u": "assets/photo34.jpg", "b": 206089}, {"u": "assets/photo35.jpg", "b": 94586}, {"u": "assets/photo36.jpg", "b": 73964}, {"u": "assets/qr.png", "b": 205993}];
+  var MANIFEST = [{"u": "assets/logo-have.png", "b": 124543}, {"u": "assets/photo01.jpg", "b": 141139}, {"u": "assets/photo02.jpg", "b": 206798}, {"u": "assets/photo03.jpg", "b": 309661}, {"u": "assets/photo04.jpg", "b": 249764}, {"u": "assets/photo05.jpg", "b": 157728}, {"u": "assets/photo06.jpg", "b": 134866}, {"u": "assets/photo07.jpg", "b": 246162}, {"u": "assets/photo08.jpg", "b": 196407}, {"u": "assets/photo09.jpg", "b": 190504}, {"u": "assets/photo10.jpg", "b": 326953}, {"u": "assets/photo11.jpg", "b": 293666}, {"u": "assets/photo12.jpg", "b": 446489}, {"u": "assets/photo13.jpg", "b": 181439}, {"u": "assets/photo14.jpg", "b": 259774}, {"u": "assets/photo15.jpg", "b": 188094}, {"u": "assets/photo16.jpg", "b": 248074}, {"u": "assets/photo17.jpg", "b": 67887}, {"u": "assets/photo18.jpg", "b": 364541}, {"u": "assets/photo19.jpg", "b": 246675}, {"u": "assets/photo20.jpg", "b": 136437}, {"u": "assets/photo21.jpg", "b": 167332}, {"u": "assets/photo22.jpg", "b": 233928}, {"u": "assets/photo23.jpg", "b": 116466}, {"u": "assets/photo24.jpg", "b": 148549}, {"u": "assets/photo25.jpg", "b": 245845}, {"u": "assets/photo26.jpg", "b": 233632}, {"u": "assets/photo27.jpg", "b": 180086}, {"u": "assets/photo28.jpg", "b": 205350}, {"u": "assets/photo29.jpg", "b": 210902}, {"u": "assets/photo30.jpg", "b": 200859}, {"u": "assets/photo31.jpg", "b": 148790}, {"u": "assets/photo32.jpg", "b": 157313}, {"u": "assets/photo33.jpg", "b": 131320}, {"u": "assets/photo34.jpg", "b": 215461}, {"u": "assets/photo35.jpg", "b": 97338}, {"u": "assets/photo36.jpg", "b": 76332}, {"u": "assets/day/d01_01.jpg", "b": 239623}, {"u": "assets/day/d01_02.jpg", "b": 148264}, {"u": "assets/day/d01_03.jpg", "b": 229193}, {"u": "assets/day/d01_04.jpg", "b": 171471}, {"u": "assets/day/d01_05.jpg", "b": 334629}, {"u": "assets/day/d01_06.jpg", "b": 116075}, {"u": "assets/day/d01_07.jpg", "b": 188195}, {"u": "assets/day/d01_08.jpg", "b": 121415}, {"u": "assets/day/d01_09.jpg", "b": 178916}, {"u": "assets/day/d01_10.jpg", "b": 172174}, {"u": "assets/day/d01_11.jpg", "b": 110744}, {"u": "assets/day/d02_01.jpg", "b": 246277}, {"u": "assets/day/d02_02.jpg", "b": 152523}, {"u": "assets/day/d02_03.jpg", "b": 96232}, {"u": "assets/day/d02_04.jpg", "b": 97616}, {"u": "assets/day/d02_05.jpg", "b": 84720}, {"u": "assets/day/d02_06.jpg", "b": 52829}, {"u": "assets/day/d02_07.jpg", "b": 236977}, {"u": "assets/day/d02_08.jpg", "b": 102044}, {"u": "assets/day/d03_01.jpg", "b": 48724}, {"u": "assets/day/d03_02.jpg", "b": 32140}, {"u": "assets/day/d03_03.jpg", "b": 86910}, {"u": "assets/day/d03_04.jpg", "b": 101775}, {"u": "assets/day/d03_05.jpg", "b": 89531}, {"u": "assets/day/d03_06.jpg", "b": 90882}, {"u": "assets/day/d03_07.jpg", "b": 52456}, {"u": "assets/day/d03_08.jpg", "b": 93776}, {"u": "assets/day/d03_09.jpg", "b": 69703}, {"u": "assets/day/d04_01.jpg", "b": 112979}, {"u": "assets/day/d04_02.jpg", "b": 86509}, {"u": "assets/day/d04_03.jpg", "b": 98260}, {"u": "assets/day/d04_04.jpg", "b": 129694}, {"u": "assets/day/d04_05.jpg", "b": 63596}, {"u": "assets/day/d04_06.jpg", "b": 62844}, {"u": "assets/day/d04_07.jpg", "b": 84861}, {"u": "assets/day/d04_08.jpg", "b": 73354}, {"u": "assets/day/d05_01.jpg", "b": 334677}, {"u": "assets/day/d05_02.jpg", "b": 138911}, {"u": "assets/day/d05_03.jpg", "b": 138198}, {"u": "assets/day/d05_04.jpg", "b": 60589}, {"u": "assets/day/d05_05.jpg", "b": 88837}, {"u": "assets/day/d05_06.jpg", "b": 205165}, {"u": "assets/day/d05_07.jpg", "b": 154742}, {"u": "assets/day/d05_08.jpg", "b": 280559}, {"u": "assets/day/d06_01.jpg", "b": 93830}, {"u": "assets/day/d06_02.jpg", "b": 86703}, {"u": "assets/day/d06_03.jpg", "b": 143451}, {"u": "assets/day/d06_04.jpg", "b": 88753}, {"u": "assets/day/d06_05.jpg", "b": 211262}, {"u": "assets/day/d06_06.jpg", "b": 268773}, {"u": "assets/day/d06_07.jpg", "b": 286721}, {"u": "assets/day/d06_08.jpg", "b": 120204}, {"u": "assets/day/d07_01.jpg", "b": 163743}, {"u": "assets/day/d07_02.jpg", "b": 253904}, {"u": "assets/day/d08_01.jpg", "b": 93871}, {"u": "assets/day/d08_02.jpg", "b": 131616}, {"u": "assets/day/d08_03.jpg", "b": 177320}, {"u": "assets/day/d10_01.jpg", "b": 195437}, {"u": "assets/day/d10_02.jpg", "b": 183862}, {"u": "assets/day/d10_03.jpg", "b": 129231}, {"u": "assets/day/d10_04.jpg", "b": 183766}, {"u": "assets/day/d10_05.jpg", "b": 138321}, {"u": "assets/day/d11_01.jpg", "b": 213062}, {"u": "assets/day/d11_02.jpg", "b": 236283}, {"u": "assets/day/d11_03.jpg", "b": 139447}, {"u": "assets/day/d11_04.jpg", "b": 66661}, {"u": "assets/day/d11_05.jpg", "b": 58781}, {"u": "assets/day/d11_06.jpg", "b": 51707}, {"u": "assets/day/d11_07.jpg", "b": 87360}, {"u": "assets/day/d11_08.jpg", "b": 67899}, {"u": "assets/day/d11_09.jpg", "b": 45410}, {"u": "assets/day/d12_01.jpg", "b": 186739}, {"u": "assets/day/d12_02.jpg", "b": 97735}, {"u": "assets/day/d12_03.jpg", "b": 114699}, {"u": "assets/day/d12_04.jpg", "b": 123960}, {"u": "assets/day/d12_05.jpg", "b": 113831}, {"u": "assets/day/d12_06.jpg", "b": 164409}, {"u": "assets/day/d13_01.jpg", "b": 242886}, {"u": "assets/day/d13_02.jpg", "b": 352473}, {"u": "assets/day/d13_03.jpg", "b": 155242}, {"u": "assets/day/d13_04.jpg", "b": 97931}, {"u": "assets/day/d13_05.jpg", "b": 84537}, {"u": "assets/day/d13_06.jpg", "b": 70457}, {"u": "assets/day/d13_07.jpg", "b": 42765}, {"u": "assets/day/d13_08.jpg", "b": 104829}, {"u": "assets/day/d14_01.jpg", "b": 75415}, {"u": "assets/day/d14_02.jpg", "b": 76872}, {"u": "assets/day/d14_03.jpg", "b": 112646}, {"u": "assets/day/d14_04.jpg", "b": 103556}, {"u": "assets/day/d14_05.jpg", "b": 119429}, {"u": "assets/day/d14_06.jpg", "b": 115123}, {"u": "assets/day/d15_01.jpg", "b": 53015}, {"u": "assets/day/d15_02.jpg", "b": 72250}, {"u": "assets/day/d15_03.jpg", "b": 38052}, {"u": "assets/day/d15_04.jpg", "b": 94464}, {"u": "assets/day/d15_05.jpg", "b": 125316}, {"u": "assets/day/d15_06.jpg", "b": 113057}, {"u": "assets/day/d15_07.jpg", "b": 134812}, {"u": "assets/day/d15_08.jpg", "b": 111446}, {"u": "assets/day/d15_09.jpg", "b": 90994}, {"u": "assets/logo-shiguang.png", "b": 159023}, {"u": "assets/qr.png", "b": 205993}, {"u": "assets/bgm.mp3", "b": 3425487}, {"u": "assets/join-form.doc", "b": 358912}];
+  var STAGE1_BYTES = 265682;
   var splash = document.getElementById('splash');
   var fill = document.getElementById('spFill');
   var pctEl = document.getElementById('spPct');
   var statusEl = document.getElementById('spStatus');
-  var totalBytes = 0;
-  MANIFEST.forEach(function(x){ totalBytes += x.b; });
-  var doneBytes = 0, failed = 0;
   var queue = MANIFEST.slice();
-  var CONCURRENCY = 6, MIN_TIME = 900;
-  var t0 = Date.now(), finished = false;
+  var CONCURRENCY = 6;
+  var entered = false, doneStage1 = 0;
+  window.__ready = {}; window.__fail = {};
+  window.__isReady = function(url){ return !!window.__ready[url]; };
 
-  function render(){
-    var p = totalBytes ? Math.min(1, doneBytes / totalBytes) : 1;
+  function barStage1(){
+    var p = STAGE1_BYTES ? Math.min(1, doneStage1 / STAGE1_BYTES) : 1;
     fill.style.width = (p * 100).toFixed(1) + '%';
     pctEl.textContent = Math.round(p * 100) + '%';
   }
+  function swap(url){
+    Array.prototype.forEach.call(document.querySelectorAll('img[data-full]'), function(img){
+      if (img.dataset.full === url){ img.src = url; img.removeAttribute('data-full'); }
+    });
+  }
   function loadOne(item){
+    var url = item.u;
     return new Promise(function(resolve){
-      var url = item.u;
       if (/\.(mp3|doc)(\?|$)/.test(url)){
         fetch(url, {cache:'force-cache'}).then(function(r){
           if(!r.ok) throw new Error('bad');
           return r.arrayBuffer();
-        }).then(function(){ resolve(1); }, function(){ failed++; resolve(0); });
+        }).then(function(){ resolve(true); }, function(){ resolve(false); });
       } else {
         var im = new Image();
-        im.onload = function(){ resolve(1); };
-        im.onerror = function(){ failed++; resolve(0); };
+        im.onload = function(){ resolve(true); };
+        im.onerror = function(){ resolve(false); };
         im.src = url;
       }
-    }).then(function(){ doneBytes += item.b; render(); });
+    }).then(function(ok){
+      if (ok){ window.__ready[url] = true; swap(url); }
+      else { window.__fail[url] = true; }
+      if (!entered){ doneStage1 += item.b; barStage1(); }
+    });
   }
   function worker(){
     if (!queue.length) return null;
     var item = queue.shift();
     return loadOne(item).then(worker);
   }
-  function finish(){
-    if (finished) return;
-    finished = true;
-    var wait = Math.max(0, MIN_TIME - (Date.now() - t0));
+  function enter(){
+    if (entered) return;
+    entered = true;
+    window.__HD_READY = true;
+    fill.style.width = '100%'; pctEl.textContent = '100%';
+    statusEl.textContent = '准备好了';
     setTimeout(function(){
-      window.__HD_READY = true;
-      Array.prototype.forEach.call(document.querySelectorAll('img[data-full]'), function(img){
-        img.src = img.dataset.full;
-        img.removeAttribute('data-full');
-      });
-      doneBytes = totalBytes; render();
-      statusEl.textContent = failed ? '加载完成，部分内容可能需要重试' : '准备好了';
-      setTimeout(function(){
-        splash.classList.add('hide');
-        setTimeout(function(){ if (splash.parentNode) splash.parentNode.removeChild(splash); }, 700);
-      }, 380);
-    }, wait);
+      splash.classList.add('hide');
+      setTimeout(function(){ if (splash.parentNode) splash.parentNode.removeChild(splash); }, 700);
+    }, 260);
   }
   var ws = [];
   for (var i = 0; i < CONCURRENCY; i++) ws.push(worker());
-  Promise.all(ws).then(finish);
-  setTimeout(finish, 60000);
+  var checker = setInterval(function(){
+    if (!entered && doneStage1 >= STAGE1_BYTES){ clearInterval(checker); enter(); }
+  }, 80);
+  setTimeout(function(){ if (!entered){ clearInterval(checker); enter(); } }, 15000);
+
+  /* 全部跑完后，失败项统一重试一次 */
+  Promise.all(ws).then(function(){
+    var urls = Object.keys(window.__fail);
+    var seq = Promise.resolve();
+    urls.forEach(function(url){
+      seq = seq.then(function(){
+        return new Promise(function(resolve){
+          if (/\.(mp3|doc)(\?|$)/.test(url)){
+            fetch(url, {cache:'force-cache'}).then(function(r){
+              if(!r.ok) throw 0; return r.blob();
+            }).then(function(){
+              delete window.__fail[url]; window.__ready[url] = true; swap(url); resolve();
+            }, resolve);
+          } else {
+            var im = new Image();
+            im.onload = function(){
+              delete window.__fail[url]; window.__ready[url] = true; swap(url); resolve();
+            };
+            im.onerror = resolve; im.src = url;
+          }
+        });
+      });
+    });
+  });
 })();
 </script>
 <!-- SPLASH END -->
@@ -1500,7 +1539,7 @@ body.fp .fp-panel.is-on .shot{animation:shotRise .8s var(--ease) both;animation-
 
 <!-- ===== 封面 ===== -->
 <div class="cover" id="cover">
-  <div class="cover-bg"><img src="assets/thumb/photo01.jpg" data-full="assets/photo01.jpg" alt=""></div>
+  <div class="cover-bg"><img src="assets/photo01.jpg" fetchpriority="high" alt=""></div>
   <div class="cover-scrim"></div>
   <canvas class="cover-fx" id="coverFx" aria-hidden="true"></canvas>
   <button class="cover-skip" id="coverSkip">跳过</button>
@@ -2465,7 +2504,7 @@ var CARDS=[{"di":0,"n":"01","date":"7/5"},{"di":1,"n":"02","date":"7/6"},{"di":2
   CARDS.forEach(function(c){
     var d = DAYS[c.di];
     html += '<button class="daycard" data-di="' + c.di + '" aria-label="DAY ' + c.n + ' ' + d.title + '">'
-         + '<img src="' + (window.__HD_READY ? d.cover : d.cover.replace('assets/','assets/thumb/')) + '" data-full="' + d.cover + '" alt="' + d.title + '" loading="lazy">'
+         + '<img src="' + (window.__isReady(d.cover) ? d.cover : d.cover.replace('assets/','assets/thumb/')) + '" data-full="' + d.cover + '" alt="' + d.title + '" loading="lazy">'
          + '<span class="dc-in">'
          + '<span class="dc-top"><span class="dc-no">' + c.n + '</span><span class="dc-cnt">' + d.photos.length + ' 张</span></span>'
          + '<span><span class="dc-t">' + d.title + '</span><span class="dc-d">' + c.date + '</span></span>'
@@ -2485,7 +2524,7 @@ var CARDS=[{"di":0,"n":"01","date":"7/5"},{"di":1,"n":"02","date":"7/6"},{"di":2
     h += '<div class="dv-photos">';
     d.photos.forEach(function(p, i){
       h += '<figure class="dv-photo"><div class="media" role="button" tabindex="0" data-i="' + i + '" aria-label="查看大图：' + p[1] + '">'
-        + '<img src="' + (window.__HD_READY ? p[0] : p[0].replace('assets/','assets/thumb/')) + '" data-full="' + p[0] + '" width="' + p[2] + '" height="' + p[3] + '" alt="' + p[1] + '" loading="eager" decoding="async"><span class="peek">↗</span></div>'
+        + '<img src="' + (window.__isReady(p[0]) ? p[0] : p[0].replace('assets/','assets/thumb/')) + '" data-full="' + p[0] + '" width="' + p[2] + '" height="' + p[3] + '" alt="' + p[1] + '" loading="eager" decoding="async"><span class="peek">↗</span></div>'
         + '<figcaption><span class="cap-title">' + p[1] + '</span><span class="cap-sub">' + d.date + '</span></figcaption></figure>';
     });
     h += '</div>';
@@ -2651,7 +2690,8 @@ if ('IntersectionObserver' in window){
     }
     raf = requestAnimationFrame(frame);
   }
-  if (cv && !reduce){
+  var mobileFx = window.matchMedia && window.matchMedia('(max-width:760px)').matches;
+  if (cv && !reduce && !mobileFx){
     resize(); seed(); raf = requestAnimationFrame(frame);
     window.addEventListener('resize', function(){ resize(); seed(); });
   }
