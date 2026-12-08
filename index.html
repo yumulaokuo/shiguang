@@ -748,6 +748,28 @@ body.fp footer{padding-top:26px}
   background:linear-gradient(158deg,rgba(255,255,255,.94),rgba(255,255,255,.62));box-shadow:inset 0 1px 0 #fff,0 18px 32px -26px rgba(35,54,31,.7);
   -webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px)}
 .dv-text::after{background:linear-gradient(transparent,#FBF6EC)}
+
+/* ================= v15：相册分组 + 风景带 ================= */
+.gal-sep{grid-column:1/-1;display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;
+  padding:clamp(18px,2.6vw,26px) 0 6px;border-bottom:1px solid var(--line);margin-bottom:10px}
+.gal-sep[hidden]{display:none}
+.gal-sep:first-child{padding-top:0}
+.gal-sep i{font-style:normal;font-size:10.5px;letter-spacing:.26em;color:var(--accent)}
+.gal-sep b{font-family:var(--serif);font-size:clamp(15px,2vw,19px);font-weight:700;letter-spacing:.04em;color:var(--ink)}
+.gal-sep span{font-size:11.5px;color:var(--ink30);letter-spacing:.05em}
+
+.scene{margin-top:clamp(26px,3.6vw,40px);padding-top:clamp(18px,2.6vw,26px);border-top:1px solid var(--line)}
+.scene-head{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin-bottom:14px}
+.scene-head i{font-style:normal;font-size:10.5px;letter-spacing:.26em;color:var(--accent)}
+.scene-head b{font-family:var(--serif);font-size:clamp(15px,2vw,19px);font-weight:700;letter-spacing:.04em}
+.scene-head span{font-size:11.5px;color:var(--ink30);letter-spacing:.05em}
+.scene-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(8px,1.3vw,14px)}
+@media(max-width:880px){.scene-grid{grid-template-columns:repeat(2,1fr)}}
+.scene-item{position:relative;margin:0;border-radius:10px;overflow:hidden;aspect-ratio:1/1;background:#EFE7D6}
+.scene-item img{width:100%;height:100%;object-fit:cover;transition:transform .9s var(--ease)}
+.scene-item:hover img{transform:scale(1.05)}
+.scene-item figcaption{position:absolute;left:0;right:0;bottom:0;padding:24px 10px 8px;
+  font-size:11px;letter-spacing:.04em;color:#fff;background:linear-gradient(transparent,rgba(18,26,16,.62))}
 </style>
 </head>
 <body class="locked hold">
@@ -874,37 +896,49 @@ body.fp footer{padding-top:26px}
 
     <div class="gallery" id="galleryGrid">
 
+      <div class="gal-sep"><i>I</i><b>台风停课后的傍晚</b><span>晚饭前在村里走，一路被孩子拉去玩</span></div>
+
       <figure class="shot reveal" data-cat="together">
         <div class="media">
           <img src="assets/photo01.jpg" alt="孩子把刚摘的花塞到老师手里，逆光" loading="lazy">
           <span class="peek">↗</span>
         </div>
-        <figcaption><span class="cap-title">一束花</span><span class="cap-sub">课间 · 有人跑过来塞了一把</span></figcaption>
+        <figcaption><span class="cap-title">一束花</span><span class="cap-sub">傍晚 · 一路走一路有人塞花</span></figcaption>
       </figure>
 
-      <figure class="shot reveal" data-cat="class" style="--d:70ms">
-        <div class="media">
-          <img src="assets/photo02.jpg" alt="课堂上孩子们纷纷举起自己做的标本和手工作品" loading="lazy">
-          <span class="peek">↗</span>
-        </div>
-        <figcaption><span class="cap-title">举起来</span><span class="cap-sub">标本课 · 谁都想先被看见</span></figcaption>
-      </figure>
-
-      <figure class="shot reveal" data-cat="together" style="--d:140ms">
+      <figure class="shot reveal" data-cat="together">
         <div class="media">
           <img src="assets/photo08.jpg" alt="老师耳边被插上一朵花，两个女孩在笑" loading="lazy">
           <span class="peek">↗</span>
         </div>
-        <figcaption><span class="cap-title">耳朵上的花</span><span class="cap-sub">课后互动 · 老师被"打扮"了一下</span></figcaption>
+        <figcaption><span class="cap-title">耳朵上的花</span><span class="cap-sub">土路上 · 老师被“打扮”了一下</span></figcaption>
       </figure>
 
-      <figure class="shot wide reveal" data-cat="together" style="--d:70ms">
+      <figure class="shot wide reveal" data-cat="together">
         <div class="media">
           <img src="assets/photo04.jpg" alt="队员们和孩子一起走在乡间的水泥路上" loading="lazy">
           <span class="peek">↗</span>
         </div>
-        <figcaption><span class="cap-title">一起走的路</span><span class="cap-sub">家访那天 · 走的是他们每天走的路</span></figcaption>
+        <figcaption><span class="cap-title">一起走的路</span><span class="cap-sub">散步那天 · 走的是他们每天走的路</span></figcaption>
       </figure>
+
+      <figure class="shot reveal" data-cat="together">
+        <div class="media">
+          <img src="assets/photo09.jpg" alt="老师笑着抓头发，旁边两个女孩也在笑" loading="lazy">
+          <span class="peek">↗</span>
+        </div>
+        <figcaption><span class="cap-title">笑到抬不起头</span><span class="cap-sub">田埂边 · 那种停不下来的笑</span></figcaption>
+      </figure>
+
+      <figure class="shot reveal" data-cat="together">
+        <div class="media">
+          <img src="assets/photo17.jpg" alt="夕阳下一群人举着旗走在田埂上" loading="lazy">
+          <span class="peek">↗</span>
+        </div>
+        <figcaption><span class="cap-title">举着旗往回走</span><span class="cap-sub">夕阳 · 旗子比人还显眼</span></figcaption>
+      </figure>
+
+      <div class="gal-sep"><i>II</i><b>午间，他们总是先到</b><span>课在下午，人中午就到了</span></div>
 
       <figure class="shot reveal" data-cat="daily">
         <div class="media">
@@ -914,23 +948,15 @@ body.fp footer{padding-top:26px}
         <figcaption><span class="cap-title">楼梯间</span><span class="cap-sub">午休 · 分一瓶汽水的工夫</span></figcaption>
       </figure>
 
-      <figure class="shot reveal" data-cat="class" style="--d:70ms">
+      <figure class="shot reveal" data-cat="daily">
         <div class="media">
-          <img src="assets/photo05.jpg" alt="一个男孩举着拼满文字和图案的纸" loading="lazy">
+          <img src="assets/photo10.jpg" alt="空旷的水泥场地上几个孩子朝镜头跑来" loading="lazy">
           <span class="peek">↗</span>
         </div>
-        <figcaption><span class="cap-title">拼贴诗</span><span class="cap-sub">未来表达 · 从报纸上剪下的字</span></figcaption>
+        <figcaption><span class="cap-title">操场上的奔跑</span><span class="cap-sub">提前到校 · 场子先活起来</span></figcaption>
       </figure>
 
-      <figure class="shot reveal" data-cat="together" style="--d:140ms">
-        <div class="media">
-          <img src="assets/photo09.jpg" alt="老师笑着抓头发，旁边两个女孩也在笑" loading="lazy">
-          <span class="peek">↗</span>
-        </div>
-        <figcaption><span class="cap-title">笑到抬不起头</span><span class="cap-sub">放学后 · 那种停不下来的笑</span></figcaption>
-      </figure>
-
-      <figure class="shot wide reveal" data-cat="daily">
+      <figure class="shot reveal" data-cat="daily">
         <div class="media">
           <img src="assets/photo07.jpg" alt="四个男孩蹲在操场上，阳光从侧面照过来" loading="lazy">
           <span class="peek">↗</span>
@@ -938,38 +964,66 @@ body.fp footer{padding-top:26px}
         <figcaption><span class="cap-title">四个人</span><span class="cap-sub">操场边 · 蹲成一排等我们拍</span></figcaption>
       </figure>
 
+      <figure class="shot reveal" data-cat="daily">
+        <div class="media">
+          <img src="assets/photo11.jpg" alt="几个孩子一拥而上抱住老师" loading="lazy">
+          <span class="peek">↗</span>
+        </div>
+        <figcaption><span class="cap-title">一拥而上</span><span class="cap-sub">一进门 · 跑都跑不掉</span></figcaption>
+      </figure>
+
+      <figure class="shot reveal" data-cat="daily">
+        <div class="media">
+          <img src="assets/photo12.jpg" alt="旗杆下，一个女孩在跳舞，男孩坐在台阶上，老师靠着台阶笑" loading="lazy">
+          <span class="peek">↗</span>
+        </div>
+        <figcaption><span class="cap-title">台阶上</span><span class="cap-sub">教室门口 · 谁也不肯先走</span></figcaption>
+      </figure>
+
+      <figure class="shot reveal" data-cat="daily">
+        <div class="media">
+          <img src="assets/photo16.jpg" alt="几个孩子站在院子中间等上课，一个女孩冲着镜头比手势" loading="lazy">
+          <span class="peek">↗</span>
+        </div>
+        <figcaption><span class="cap-title">一点钟的院子</span><span class="cap-sub">梅铺村综合中心 · 人先到，课还没开始</span></figcaption>
+      </figure>
+
+      <div class="gal-sep"><i>III</i><b>课上</b><span>真正上课的时候，反而拍得最少</span></div>
+
+      <figure class="shot reveal" data-cat="class">
+        <div class="media">
+          <img src="assets/photo02.jpg" alt="课堂上孩子们纷纷举起自己做的标本和手工作品" loading="lazy">
+          <span class="peek">↗</span>
+        </div>
+        <figcaption><span class="cap-title">举起来</span><span class="cap-sub">标本课 · 谁都想先被看见</span></figcaption>
+      </figure>
+
+      <figure class="shot reveal" data-cat="class">
+        <div class="media">
+          <img src="assets/photo05.jpg" alt="一个男孩举着拼满文字和图案的纸" loading="lazy">
+          <span class="peek">↗</span>
+        </div>
+        <figcaption><span class="cap-title">拼贴诗</span><span class="cap-sub">未来表达 · 从报纸上剪下的字</span></figcaption>
+      </figure>
+
       <figure class="shot reveal" data-cat="class">
         <div class="media">
           <img src="assets/photo06.jpg" alt="一个男孩低头读手里的小卡片" loading="lazy">
           <span class="peek">↗</span>
         </div>
-        <figcaption><span class="cap-title">一封信</span><span class="cap-sub">时间信封 · 写给一年后的自己</span></figcaption>
+        <figcaption><span class="cap-title">节气卡片</span><span class="cap-sub">节气课 · 低头认那二十四张卡片</span></figcaption>
       </figure>
 
-      <figure class="shot wide reveal" data-cat="daily" style="--d:70ms">
-        <div class="media">
-          <img src="assets/photo10.jpg" alt="空旷的水泥场地上几个孩子朝镜头跑来" loading="lazy">
-          <span class="peek">↗</span>
-        </div>
-        <figcaption><span class="cap-title">操场上的奔跑</span><span class="cap-sub">复课后的体育课 · 场子又活了</span></figcaption>
-      </figure>
+    </div>
 
-      <figure class="shot reveal" data-cat="together">
-        <div class="media">
-          <img src="assets/photo11.jpg" alt="几个孩子一拥而上抱住老师" loading="lazy">
-          <span class="peek">↗</span>
-        </div>
-        <figcaption><span class="cap-title">一拥而上</span><span class="cap-sub">下课铃一响 · 跑都跑不掉</span></figcaption>
-      </figure>
-
-      <figure class="shot reveal" data-cat="daily" style="--d:70ms">
-        <div class="media">
-          <img src="assets/photo12.jpg" alt="旗杆下，一个女孩在跳舞，男孩坐在台阶上，老师靠着台阶笑" loading="lazy">
-          <span class="peek">↗</span>
-        </div>
-        <figcaption><span class="cap-title">台阶上</span><span class="cap-sub">国旗焕新之后 · 谁也不肯先走</span></figcaption>
-      </figure>
-
+    <div class="scene">
+      <div class="scene-head"><i>IV</i><b>梅铺的风景</b><span>不带人的那几张</span></div>
+      <div class="scene-grid">
+        <figure class="scene-item"><img src="assets/photo13.jpg" alt="雨后村口的水塘，云层压得很低" loading="lazy"><figcaption>雨后 · 村口那片水</figcaption></figure>
+        <figure class="scene-item"><img src="assets/photo14.jpg" alt="湿过又干的水泥路，路边一整条花带" loading="lazy"><figcaption>水泥路 · 路边一整条花</figcaption></figure>
+        <figure class="scene-item"><img src="assets/photo15.jpg" alt="稻田上头堆着云的傍晚" loading="lazy"><figcaption>稻田上头 · 傍晚的云</figcaption></figure>
+        <figure class="scene-item"><img src="assets/photo18.jpg" alt="路边写着梅铺小学的蓝色指示牌，旁边开着红花" loading="lazy"><figcaption>路口 · 写着梅铺小学的牌子</figcaption></figure>
+      </div>
     </div>
   </div>
 </section>
@@ -1256,6 +1310,7 @@ filterBtns.forEach(function(btn){
       s.hidden = !show;
       if (show) s.classList.add('in');
     });
+    document.querySelectorAll('.gal-sep').forEach(function(el){ el.hidden = (f !== 'all'); });
   });
 });
 
