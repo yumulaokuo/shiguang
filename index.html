@@ -198,7 +198,7 @@ section{position:relative;z-index:2;scroll-margin-top:76px}
 .filters button:hover{border-color:var(--ink30);color:var(--ink)}
 .filters button.on{background:var(--ink);border-color:var(--ink);color:var(--paper)}
 
-.gallery{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(10px,1.5vw,18px);grid-auto-flow:dense}
+.gallery{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(10px,1.5vw,18px);grid-auto-flow:row}
 @media(max-width:880px){.gallery{grid-template-columns:repeat(2,1fr)}}
 @media(max-width:520px){
   .gallery{grid-template-columns:1fr}
@@ -499,14 +499,15 @@ body.locked{overflow:hidden}
   transition:opacity .85s var(--ease),transform 1.1s var(--ease)}
 .cover.gone{opacity:0;transform:scale(1.05);pointer-events:none;visibility:hidden}
 .cover-bg{position:absolute;inset:-6%;animation:kb 20s ease-out forwards}
-.cover-bg img{width:100%;height:100%;object-fit:cover;filter:saturate(.96) brightness(.74)}
+.cover-bg img{width:100%;height:100%;object-fit:cover;filter:saturate(1.04) brightness(.95) contrast(1.03)}
 .cover-scrim{position:absolute;inset:0;
-  background:radial-gradient(130% 90% at 50% 10%,rgba(18,30,18,.1),rgba(12,20,14,.84) 76%),
-             linear-gradient(180deg,rgba(14,22,15,.42),rgba(14,22,15,.9))}
+  background:radial-gradient(130% 90% at 50% 12%,rgba(18,30,18,0),rgba(12,20,14,.52) 84%),
+             linear-gradient(180deg,rgba(14,22,15,.10),rgba(14,22,15,.16) 44%,rgba(14,22,15,.58))}
 .cover-in{position:relative;z-index:2;text-align:center;padding:0 24px;color:#FBF6EC}
 .cover-logo{width:clamp(84px,21vw,112px);height:auto;margin:0 auto 20px;filter:drop-shadow(0 10px 26px rgba(0,0,0,.45))}
 .cover-k{font-size:11.5px;letter-spacing:.28em;color:rgba(251,246,236,.6)}
-.cover-t{font-family:var(--serif);font-weight:900;font-size:clamp(30px,7.6vw,52px);line-height:1.3;margin-top:16px;letter-spacing:.05em}
+.cover-t{font-family:var(--serif);font-weight:900;font-size:clamp(30px,7.6vw,52px);line-height:1.3;margin-top:16px;letter-spacing:.05em;
+  text-shadow:0 2px 24px rgba(8,16,10,.55)}
 .cover-t em{font-style:normal;color:#FFC15A}
 .cover-btn{margin-top:36px;display:inline-flex;align-items:center;gap:9px;padding:16px 28px;border-radius:999px;cursor:pointer;border:0;
   background:linear-gradient(135deg,#FFD98A,#FF9E3D);color:#3A2405;font-weight:700;font-size:15px;letter-spacing:.05em;
@@ -573,6 +574,33 @@ body.locked{overflow:hidden}
   html{scroll-behavior:auto}
   .reveal{opacity:1;transform:none}
 }
+
+/* 媒体报道与平台入口 */
+.media-block{margin-top:clamp(28px,5vw,48px)}
+.mb-head p{font-size:12.5px;color:var(--ink50);margin-top:6px;letter-spacing:.04em}
+.mb-list{display:flex;flex-direction:column;gap:9px;margin-top:16px}
+.mb-item{display:flex;align-items:center;gap:12px;padding:13px 15px;border:1px solid var(--line);border-radius:14px;
+  background:rgba(255,255,255,.42);backdrop-filter:blur(10px);
+  transition:transform .35s var(--ease),border-color .35s,box-shadow .35s}
+.mb-item:hover{transform:translateY(-2px);border-color:rgba(255,139,44,.55);box-shadow:0 18px 32px -24px rgba(0,0,0,.7)}
+.mb-plat{flex:0 0 auto;min-width:64px;text-align:center;font-size:11px;letter-spacing:.08em;color:#fff;
+  background:linear-gradient(135deg,#F0A94B,#CE7D12);padding:5px 9px;border-radius:100px}
+.mb-text{flex:1;min-width:0;display:flex;flex-direction:column;gap:3px}
+.mb-text b{font-size:13.5px;font-weight:600;line-height:1.5;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mb-text em{font-style:normal;font-size:11px;color:var(--ink30);letter-spacing:.06em}
+.mb-go{flex:0 0 auto;color:var(--ink30);font-size:15px;transition:transform .3s var(--ease),color .3s}
+.mb-item:hover .mb-go{color:var(--orange);transform:translate(2px,-2px)}
+.mb-social{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:18px}
+.mb-btn{display:flex;flex-direction:column;gap:5px;padding:16px;border-radius:16px;border:1px solid var(--line);
+  transition:transform .35s var(--ease),box-shadow .35s}
+.mb-btn:hover{transform:translateY(-3px)}
+.mb-btn b{font-family:var(--serif);font-size:17px}
+.mb-btn span{font-size:11.5px;line-height:1.6;color:var(--ink50)}
+.mb-xhs{background:linear-gradient(150deg,rgba(255,74,127,.12),rgba(255,255,255,.5))}
+.mb-xhs b{color:#E23C66}
+.mb-dy{background:linear-gradient(150deg,rgba(20,20,22,.1),rgba(255,255,255,.5))}
+.mb-dy b{color:#16181C}
+@media(max-width:520px){.mb-social{grid-template-columns:1fr}}
 </style>
 <style>
 /* ================= v8 沉浸层 ================= */
@@ -675,7 +703,7 @@ body.hold .reveal{opacity:0!important;transform:translate3d(0,34px,0) scale(.988
 .curtain{position:fixed;inset:0;z-index:130;pointer-events:none;opacity:0;
   background:linear-gradient(165deg,#FFFDF7,#FBF6EC 46%,#F5EAD6);
   transition:opacity .3s var(--ease)}
-.curtain::after{content:"";position:absolute;inset:0;background:url(assets/logo-have.png) center/contain no-repeat;opacity:.045}
+.curtain::after{content:none}
 .curtain.on{opacity:1}
 
 /* 章节抽屉 */
@@ -879,9 +907,477 @@ body.album-open .nav{opacity:.25}
   .gal-sep{padding:16px 0 5px;margin-bottom:6px}
   .gal-lead{font-size:12.5px;line-height:1.9;margin-bottom:12px}
 }
+
+/* v16d：老人照不带说明文字，网格紧一点 */
+@media(max-width:520px){
+  .shot[data-cat="elder"] figcaption{display:none}
+}
+.shot[data-cat="elder"] .media{border-radius:4px}
+
+/* v16e：分组块占满整行，照片按源码顺序排，不回填空位 */
+.gal-sep,.gal-lead{grid-column:1/-1}
+
+/* ================= v17：装饰 · 转场 · 相册动感 ================= */
+/* 3.1 平面装饰层：太阳常驻，每章换一套简笔 */
+.deco{position:fixed;inset:0;z-index:30;pointer-events:none;overflow:hidden;transition:opacity .5s}
+.deco .dc{position:absolute;color:#C98A2E}
+.deco .dc-sun{width:54vmin;height:54vmin;right:-16vmin;top:-19vmin;color:#E8A33C;opacity:0}
+.deco .dc-sun.drawn{opacity:.20;animation:spin 96s linear infinite}
+.deco .dc-dots{position:absolute;left:3vw;top:7vh;width:16vmin;height:16vmin;opacity:.13;
+  background-image:radial-gradient(rgba(31,42,33,.16) 1px,transparent 1px);
+  background-size:12px 12px;animation:drift 34s ease-in-out infinite}
+.dc-set{position:absolute;inset:0;opacity:0;transition:opacity .5s var(--ease),transform .92s cubic-bezier(.4,.05,.2,1)}
+.dc-set.on{opacity:1}
+.dc-set .ds{position:absolute;opacity:0;animation:none;transition:opacity .3s linear}
+.dc-set .ds.in{opacity:var(--dsop,.18)}
+/* 画笔：所有图形先不存在，等线把它画出来 */
+@keyframes dsIn{from{opacity:0;transform:translate3d(0,14px,0) scale(.97)}to{opacity:1;transform:none}}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes drift{0%,100%{transform:translate3d(0,0,0)}50%{transform:translate3d(14px,-12px,0)}}
+@keyframes sway{0%,100%{transform:rotate(-2.5deg)}50%{transform:rotate(2.5deg)}}
+@keyframes fly1{0%{transform:translate3d(0,10px,0) rotate(-2deg)}
+  50%{transform:translate3d(-18px,-14px,0) rotate(2deg)}
+  100%{transform:translate3d(0,10px,0) rotate(-2deg)}}
+@keyframes bob{0%,100%{transform:translateY(0) rotate(var(--rot,0deg))}50%{transform:translateY(-6px) rotate(var(--rot,0deg))}}
+
+/* 01 开篇：云、燕子、麦穗、花 */
+.s-cloud{width:30vmin;left:2vw;top:18vh;color:#8FA97A;opacity:.30;animation:drift 26s ease-in-out infinite}
+.s-bird1{width:12vmin;left:5vw;top:5vh;color:#3E5C42;opacity:.28;animation:fly1 15s ease-in-out infinite}
+.s-bird2{width:9vmin;right:24vw;top:20vh;color:#3E5C42;opacity:.18;animation:fly1 19s 1.6s ease-in-out infinite}
+.s-wheat{width:9vmin;left:5vw;bottom:8vh;color:#B8863B;opacity:.18;animation:sway 11s ease-in-out infinite;transform-origin:50% 100%}
+.s-flower{width:9vmin;right:7vw;bottom:10vh;color:#DD6E9B;opacity:.16;animation:sway 13s 1.2s ease-in-out infinite;transform-origin:50% 90%}
+
+/* 02 缘起：行李箱（出发）、远山（落在文字旁）、脚下的路 */
+.s2-hill{width:20vmin;right:3vw;top:25vh;color:#9DB07F;opacity:.10}
+.s2-road{width:70vmin;left:2vw;bottom:1.5vh;color:#A8B98C;opacity:.20}
+.s2-bag{width:11vmin;right:5vw;top:20vh;color:#B8863B;opacity:.16;--rot:-4deg;animation:bob 9s ease-in-out infinite}
+
+/* 03 相册：相机、相纸、花枝（都收在标题上方的空白带） */
+.s3-cam{width:13vmin;right:4vw;top:21vh;color:#3E5C42;opacity:.09;--rot:-6deg;animation:bob 10s ease-in-out infinite}
+.s3-print{width:11vmin;left:3vw;top:25vh;color:#C98A2E;opacity:.12;--rot:7deg}
+.s3-flower{width:8vmin;right:24vw;top:7vh;color:#DD6E9B;opacity:.20;animation:sway 12s ease-in-out infinite;transform-origin:50% 80%}
+@media(max-width:560px){.s3-print{display:none}}
+
+/* 04 十五天：日历、牵手的小孩（都在标题与段落右侧的空白里） */
+.s4-cal{width:15vmin;right:4vw;top:24vh;color:#C98A2E;opacity:.10;--rot:-5deg}
+.s4-kids{width:12vmin;right:7vw;top:29vh;color:#3E5C42;opacity:.10}
+
+/* 05 手记：铅笔（标题旁）、笔记本（右下角空白）、一条路（页尾已有手绘场景，这里不重复） */
+.s5-book{width:16vmin;right:3vw;bottom:7vh;color:#3E5C42;opacity:.12}
+.s5-road{display:none}
+
+/* 手记页尾：路上的简笔 */
+.road-scene{max-width:520px;margin:clamp(16px,4vh,34px) auto 0;color:#3E5C42;opacity:.5}
+.road-scene svg{width:100%;height:auto;display:block}
+.wl-done{opacity:.35}
+.wl1{stroke-dasharray:108;animation:w1 6s ease-in-out infinite}
+.wl2{stroke-dasharray:96;animation:w2 6s ease-in-out infinite}
+.wl3{stroke-dasharray:102;animation:w3 6s ease-in-out infinite}
+@keyframes w1{0%{stroke-dashoffset:108}18%,90%{stroke-dashoffset:0}96%,100%{stroke-dashoffset:108}}
+@keyframes w2{0%,24%{stroke-dashoffset:96}42%,90%{stroke-dashoffset:0}96%,100%{stroke-dashoffset:96}}
+@keyframes w3{0%,48%{stroke-dashoffset:102}66%,90%{stroke-dashoffset:0}96%,100%{stroke-dashoffset:102}}
+.pen-g{animation:penPath 6s ease-in-out infinite}
+@keyframes penPath{
+  0%{transform:translate(46px,54px)}
+  18%{transform:translate(154px,54px)}
+  24%{transform:translate(46px,76px)}
+  42%{transform:translate(142px,76px)}
+  48%{transform:translate(46px,98px)}
+  66%{transform:translate(148px,98px)}
+  76%{transform:translate(156px,38px)}
+  92%,100%{transform:translate(46px,54px)}
+}
+@media (prefers-reduced-motion:reduce){
+  .wl1,.wl2,.wl3,.pen-g{animation:none}
+  .wl1,.wl2,.wl3{stroke-dashoffset:0}
+}
+
+/* 每套图形的浓度：画出来之后按这个值显现 */
+.s-cloud{--dsop:.34}.s-bird1{--dsop:.34}.s-bird2{--dsop:.24}.s-wheat{--dsop:.30}.s-flower{--dsop:.26}
+.s2-hill{--dsop:.26}.s2-road{--dsop:.32}.s2-bag{--dsop:.30}
+.s3-cam{--dsop:.26}.s3-print{--dsop:.28}.s3-flower{--dsop:.30}
+.s4-cal{--dsop:.34}.s4-kids{--dsop:.32}
+.s5-book{--dsop:.28}.s5-road{--dsop:.30}
+.s6-news{--dsop:.32}.s6-wave{--dsop:.30}
+.s7-hands{--dsop:.30}.s7-kid{--dsop:.32}.s7-arrow{--dsop:.30}
+
+/* 精简：宁少勿多，只留落在真实空白区、读起来自然的图标 */
+.s-bird2,.s-wheat,.s-flower,
+.s2-hill,.s2-road,
+.s3-flower,
+.s4-kids,
+.s5-book,
+.s6-wave,
+.s7-arrow,.s7-kid{display:none!important}
+
+/* 画完之后才动起来 */
+.dc-set.drawn .s-bird1{animation:fly1 15s ease-in-out infinite}
+.dc-set.drawn .s-bird2{animation:fly1 19s 1.4s ease-in-out infinite}
+.dc-set.drawn .s-wheat{animation:sway 11s ease-in-out infinite;transform-origin:50% 100%}
+.dc-set.drawn .s-flower{animation:sway 13s 1.1s ease-in-out infinite;transform-origin:50% 90%}
+.dc-set.drawn .s3-flower{animation:sway 12s ease-in-out infinite;transform-origin:50% 80%}
+.dc-set.drawn .s2-bag{animation:bob 9s ease-in-out infinite}
+.dc-set.drawn .s3-cam{animation:bob 10s ease-in-out infinite}
+.dc-set.drawn .s7-kid{animation:bob 8s ease-in-out infinite}
+.dc-set.drawn .s4-kids{animation:hop 2.6s ease-in-out infinite}
+.dc-set.drawn .s6-wave{animation:pulse 4.2s ease-in-out infinite;transform-origin:22% 50%}
+.dc-set.drawn .s5-book{animation:bob 12s ease-in-out infinite}
+@keyframes hop{0%,100%{transform:translateY(0)}28%{transform:translateY(-5px)}44%{transform:translateY(0)}62%{transform:translateY(-3px)}}
+@keyframes pulse{0%,100%{transform:scale(1);opacity:var(--dsop,.12)}50%{transform:scale(1.06);opacity:calc(var(--dsop,.12) * 1.7)}}
+
+/* 06 留痕：报纸、声波 */
+.s6-news{width:24vmin;right:3vw;top:24vh;color:#3E5C42;opacity:.10}
+.s6-wave{width:13vmin;right:5vw;top:42vh;color:#C98A2E;opacity:.12}
+
+/* 07 加入：箭头（顶部空白带）、举手的人（标题旁）、招手的小孩（二维码右侧） */
+.s7-hands{width:12vmin;right:4vw;top:24vh;color:#3E5C42;opacity:.10}
+.s7-kid{width:10vmin;right:5vw;bottom:6vh;color:#DD6E9B;opacity:.16;animation:bob 8s ease-in-out infinite}
+.s7-arrow{width:11vmin;left:3vw;top:7vh;color:#C98A2E;opacity:.16}
+
+body.album-open .deco,body.dc-off .deco{opacity:0}
+
+/* 画笔层：一页里所有的线都由它画出来 */
+.inkfx{position:fixed;inset:0;width:100%;height:100%;z-index:29;pointer-events:none;
+  color:#435E3D;opacity:.5;transition:opacity .45s var(--ease)}
+body.album-open .inkfx{opacity:0}
+.pendot{position:fixed;left:0;top:0;width:4px;height:4px;margin:-2px 0 0 -2px;border-radius:50%;
+  z-index:46;pointer-events:none;opacity:0;transition:opacity .18s linear;background:rgba(67,94,61,.45)}
+#curtain{display:none}
+
+/* 换页：整页左右平滑横移，装饰跟着一起走 */
+body.fp .fp-panel{
+  opacity:1;visibility:hidden;pointer-events:none;
+  transform:translate3d(100%,0,0);
+  transition:transform .92s cubic-bezier(.4,.05,.2,1),visibility .92s;
+  will-change:transform;
+}
+body.fp .fp-panel.after{visibility:visible;transform:translate3d(100%,0,0)}
+body.fp .fp-panel.before{visibility:visible;transform:translate3d(-100%,0,0)}
+body.fp .fp-panel.is-on{opacity:1;visibility:visible;pointer-events:auto;transform:translate3d(0,0,0)}
+body.fp .fp-panel.is-on .wrap > *{animation:none!important}
+.sc-fresh{animation:sceneSoft .62s var(--ease) both}
+@keyframes sceneSoft{from{opacity:.001;filter:blur(1.4px)}
+  to{opacity:1;filter:blur(0)}}
+@media(max-width:520px){
+  .s5-road{width:80vmin;right:-22vw}
+}
+
+/* 3.2 翻章过渡：七章七种走法 */
+.curtain{position:fixed;inset:0;z-index:130;pointer-events:none;opacity:0;visibility:hidden;overflow:hidden;
+  transition:opacity .12s linear,visibility .12s}
+.curtain.on{opacity:1;visibility:visible}
+.curtain>span,.curtain>b{will-change:transform,opacity}
+.ct-a,.ct-b{position:absolute;left:-14%;right:-14%;top:-6%;height:126%;transform:translateY(104%)}
+.ct-b{background:linear-gradient(190deg,#FFEBC4,#FFF6E4 60%,#FFFCF6)}
+.ct-a{background:linear-gradient(164deg,#FFFDF8,#FBF6EC 54%,#F5EBD7)}
+.ct-beam,.ct-glow,.ct-iris,.ct-seam,.ct-bars,.ct-bird,.ct-num,.ct-wn,.ct-ring{opacity:0}
+
+/* 01 开篇 · 目光睁开：一圈暖光从下方涨开 */
+.ct-iris{position:absolute;left:50%;top:70%;width:150vmax;height:150vmax;margin:-75vmax;border-radius:50%;transform:scale(.02);
+  background:radial-gradient(circle,rgba(255,248,232,.99),rgba(255,239,208,.97) 40%,rgba(255,232,192,.86) 62%,rgba(255,232,192,0) 77%)}
+.curtain[data-v="0"].on .ct-iris{animation:irisOpen .9s cubic-bezier(.3,.75,.2,1) forwards}
+@keyframes irisOpen{0%{opacity:0;transform:scale(.02)}16%{opacity:1}58%{opacity:1;transform:scale(1)}100%{opacity:0;transform:scale(1.08)}}
+
+/* 02 缘起 · 写信：两页纸往上翻 */
+.ct-beam{position:absolute;inset:-25%;
+  background:linear-gradient(102deg,transparent 38%,rgba(255,206,120,.55) 50%,transparent 62%)}
+.curtain[data-v="1"].on .ct-b{animation:ctUp .74s cubic-bezier(.22,.9,.18,1) forwards}
+.curtain[data-v="1"].on .ct-a{animation:ctUp .74s .06s cubic-bezier(.22,.9,.18,1) forwards}
+@keyframes ctUp{0%{transform:translateY(104%)}52%{transform:translateY(0)}100%{transform:translateY(-106%)}}
+.curtain[data-v="1"].on .ct-beam{animation:ctBeam .86s .04s ease-out}
+@keyframes ctBeam{0%{opacity:0;transform:translateX(-55%)}30%{opacity:.9}100%{opacity:0;transform:translateX(58%)}}
+.ct-bird{position:absolute;left:16%;top:38%;width:13vmin;color:#3E5C42}
+.curtain[data-v="1"].on .ct-bird{animation:ctBird .82s .1s cubic-bezier(.3,.7,.3,1)}
+@keyframes ctBird{0%{opacity:0;transform:translate3d(-10vw,26px,0) rotate(-6deg)}
+  25%{opacity:.55}70%{opacity:.45;transform:translate3d(38vw,-22px,0) rotate(4deg)}
+  100%{opacity:0;transform:translate3d(52vw,-40px,0) rotate(8deg)}}
+
+/* 03 相册 · 翻页：一整页纸从右侧掀开，第二页跟上 */
+.curtain[data-v="2"] .ct-a,.curtain[data-v="2"] .ct-b{left:0;right:0;top:0;height:100%;
+  transform-origin:left center;transform:none}
+.curtain[data-v="2"] .ct-a{background:linear-gradient(96deg,#FFFDF8,#FBF3E4 58%,#F1E4CB);
+  box-shadow:30px 0 70px -34px rgba(90,70,40,.6)}
+.curtain[data-v="2"] .ct-b{background:linear-gradient(96deg,#FFF7E6,#F6EAD4);box-shadow:-30px 0 60px -40px rgba(90,70,40,.45)}
+.curtain[data-v="2"].on .ct-a{animation:flipOut .66s cubic-bezier(.55,.05,.25,1) forwards}
+.curtain[data-v="2"].on .ct-b{animation:flipIn .6s .34s cubic-bezier(.4,.05,.2,1) forwards}
+@keyframes flipOut{0%{transform:perspective(1500px) rotateY(0)}90%{transform:perspective(1500px) rotateY(-94deg);opacity:1}
+  100%{transform:perspective(1500px) rotateY(-96deg);opacity:0}}
+@keyframes flipIn{0%{transform:perspective(1500px) rotateY(-96deg);opacity:0}10%{opacity:1}
+  78%{transform:perspective(1500px) rotateY(0);opacity:1}100%{transform:perspective(1500px) rotateY(0);opacity:0}}
+
+/* 04 十五天 · 推门：两块深色门板合上再拉开，中间一线光 */
+.curtain[data-v="3"] .ct-a,.curtain[data-v="3"] .ct-b{top:0;height:100%;transform:none}
+.curtain[data-v="3"] .ct-a{left:-1%;right:50.3%;background:linear-gradient(100deg,#1B2A19,#2A3B2B)}
+.curtain[data-v="3"] .ct-b{left:50.3%;right:-1%;background:linear-gradient(260deg,#162114,#223226)}
+.curtain[data-v="3"].on .ct-a{animation:doorL .84s cubic-bezier(.6,.02,.28,1) forwards}
+.curtain[data-v="3"].on .ct-b{animation:doorR .84s cubic-bezier(.6,.02,.28,1) forwards}
+@keyframes doorL{0%{transform:translateX(-102%)}34%,66%{transform:translateX(0)}100%{transform:translateX(-102%)}}
+@keyframes doorR{0%{transform:translateX(102%)}34%,66%{transform:translateX(0)}100%{transform:translateX(102%)}}
+.curtain[data-v="3"] .ct-seam{position:absolute;left:50%;top:0;width:2px;height:100%;margin-left:-1px;
+  background:linear-gradient(180deg,transparent,rgba(255,214,150,.95),transparent);transform:scaleY(0)}
+.curtain[data-v="3"].on .ct-seam{animation:seamY .84s ease-out}
+@keyframes seamY{0%{opacity:0;transform:scaleY(0)}30%{opacity:1;transform:scaleY(1)}100%{opacity:0;transform:scaleY(1)}}
+.curtain[data-v="3"] .ct-num{color:rgba(255,246,230,.16)}
+.curtain[data-v="3"] .ct-wn{color:rgba(255,240,220,.52)}
+.curtain[data-v="3"]::after{opacity:0}
+
+/* 05 手记 · 落笔：纸面淡入，一道墨线从左划到右 */
+.curtain[data-v="4"] .ct-a{left:0;right:0;top:0;height:100%;transform:none;
+  background:linear-gradient(180deg,#FFFDF8,#FBF5E9)}
+.curtain[data-v="4"].on .ct-a{animation:fadePaper .92s ease forwards}
+@keyframes fadePaper{0%{opacity:0}30%,58%{opacity:.95}100%{opacity:0}}
+.curtain[data-v="4"] .ct-seam{position:absolute;left:12%;right:12%;top:52%;height:3px;transform:scaleX(0);transform-origin:left center;
+  background:linear-gradient(90deg,transparent,rgba(31,42,33,.82),rgba(31,42,33,.82),transparent)}
+.curtain[data-v="4"] .ct-ring{left:12%;top:calc(52% + 1.5px);width:9px;height:9px;margin:-4.5px 0 0 -4.5px;border:0;border-radius:50%;
+  background:#26341F;box-shadow:0 0 10px rgba(31,42,33,.35);transform:none}
+.curtain[data-v="4"].on .ct-ring{animation:penDot .92s cubic-bezier(.45,.05,.85,.55)}
+@keyframes penDot{0%{opacity:0;left:12%}14%{opacity:1}70%{opacity:.9;left:74%}100%{opacity:0;left:76%}}
+.curtain[data-v="4"].on .ct-seam{animation:inkLine .92s cubic-bezier(.3,.6,.2,1)}
+@keyframes inkLine{0%{opacity:0;transform:scaleX(0)}15%{opacity:1}75%{opacity:.75;transform:scaleX(1)}100%{opacity:0;transform:scaleX(1)}}
+.curtain[data-v="4"] .ct-bars{position:absolute;inset:0;
+  background:repeating-linear-gradient(180deg,transparent 0 26px,rgba(31,42,33,.09) 26px 27px);
+  -webkit-mask-image:linear-gradient(180deg,transparent,#000 22%,#000 74%,transparent);mask-image:linear-gradient(180deg,transparent,#000 22%,#000 74%,transparent)}
+.curtain[data-v="4"].on .ct-bars{animation:ruleIn .92s ease-out}
+@keyframes ruleIn{0%{opacity:0;transform:translateY(12px)}18%{opacity:.9;transform:none}70%{opacity:.9}100%{opacity:0;transform:none}}
+
+/* 06 留痕 · 回声：一圈圈荡出去，纸面轻轻压一层 */
+.curtain[data-v="5"] .ct-a{left:0;right:0;top:0;height:100%;transform:none;
+  background:radial-gradient(circle at 50% 46%,rgba(255,246,226,.96),rgba(251,246,236,.88))}
+.curtain[data-v="5"].on .ct-a{animation:fadeVeil .94s ease forwards}
+@keyframes fadeVeil{0%{opacity:0}34%,60%{opacity:.9}100%{opacity:0}}
+.curtain[data-v="5"] .ct-ring{position:absolute;left:50%;top:46%;width:34vmin;height:34vmin;margin:-17vmin;
+  border-radius:50%;border:1.5px solid rgba(206,140,40,.5);transform:scale(.3)}
+.curtain[data-v="5"].on .ct-ring{animation:ringOut .94s ease-out forwards}
+@keyframes ringOut{0%{opacity:0;transform:scale(.3)}24%{opacity:.85}100%{opacity:0;transform:scale(3.2)}}
+.curtain[data-v="5"] .ct-ring::after{content:"";position:absolute;inset:-16%;border-radius:50%;
+  border:1px solid rgba(206,140,40,.32);transform:scale(1)}
+.curtain[data-v="5"].on .ct-ring::after{animation:ringOut2 1.06s .1s ease-out}
+@keyframes ringOut2{0%{opacity:0;transform:scale(1)}32%{opacity:.7}100%{opacity:0;transform:scale(1.85)}}
+
+/* 07 加入 · 升起：暖光柱子往上长，整页化开 */
+.curtain[data-v="6"] .ct-a{left:0;right:0;top:0;height:100%;transform:none;
+  background:linear-gradient(180deg,#FFF8EA,#FFEFD2)}
+.curtain[data-v="6"].on .ct-a{animation:fadeWarm .92s ease forwards}
+@keyframes fadeWarm{0%{opacity:0}32%,58%{opacity:1}100%{opacity:0}}
+.curtain[data-v="6"] .ct-glow{top:auto;right:auto;left:50%;bottom:-24vmin;margin-left:-32vmin;width:64vmin;height:64vmin;
+  background:radial-gradient(circle,rgba(255,212,138,.8),rgba(255,212,138,0) 70%)}
+.curtain[data-v="6"].on .ct-glow{animation:glowRise 1s ease-out}
+@keyframes glowRise{0%{opacity:0;transform:translateY(18vmin) scale(.7)}40%{opacity:1}100%{opacity:0;transform:translateY(-6vmin) scale(1.25)}}
+.curtain[data-v="6"] .ct-bars{position:absolute;left:0;right:0;bottom:-10%;height:120%;
+  background:
+    repeating-linear-gradient(90deg,transparent 0 7%,rgba(255,196,110,.34) 7% 9.4%,transparent 9.4% 17%),
+    repeating-linear-gradient(90deg,transparent 0 11%,rgba(255,208,130,.28) 11% 12.2%,transparent 12.2% 23%);
+  -webkit-mask-image:linear-gradient(0deg,#000 18%,transparent 86%);mask-image:linear-gradient(0deg,#000 18%,transparent 86%)}
+.curtain[data-v="6"].on .ct-bars{animation:barsRise .94s ease-out}
+@keyframes barsRise{0%{opacity:0;transform:translateY(26%) scaleY(.4)}40%{opacity:.9}100%{opacity:0;transform:translateY(-10%) scaleY(1.08)}}
+
+/* 章节号 / 竖排小字（所有变体共用） */
+.ct-num{position:absolute;left:26px;bottom:14vh;z-index:3;font-family:var(--serif);font-weight:900;
+  font-size:clamp(64px,20vw,150px);line-height:.9;letter-spacing:-.02em;color:rgba(31,42,33,.10)}
+.curtain.on .ct-num{animation:ctNum .8s .06s var(--ease)}
+@keyframes ctNum{0%{opacity:0;transform:translateY(16px)}40%{opacity:1;transform:none}100%{opacity:0;transform:translateY(-12px)}}
+.ct-wn{position:absolute;right:24px;bottom:12vh;z-index:3;font-size:11px;letter-spacing:.34em;
+  color:rgba(31,42,33,.34);writing-mode:vertical-rl}
+.curtain.on .ct-wn{animation:ctWn .8s .1s var(--ease)}
+@keyframes ctWn{0%{opacity:0;transform:translateY(10px)}45%{opacity:1}100%{opacity:0}}
+
+/* 3.3 章内元素错位进场 */
+body.fp .fp-panel.is-on .wrap > *{animation:riseIn .78s cubic-bezier(.16,.9,.2,1) both;
+  animation-delay:calc(var(--i,0) * 62ms)}
+@keyframes riseIn{from{opacity:.001;transform:translate3d(0,26px,0)}to{opacity:1;transform:none}}
+body.fp .fp-panel.is-on .shot{animation:shotRise .8s var(--ease) both;animation-delay:calc(var(--i,0) * 40ms)}
+@keyframes shotRise{from{opacity:.001;transform:translate3d(0,20px,0) scale(.99)}to{opacity:1;transform:none}}
+
+/* 3.4 相册动感 */
+.al-shot{animation:none}
+.al-leaf .al-shot{animation:flyIn .78s cubic-bezier(.16,.9,.2,1) both,kenShot 3.3s .78s ease-out both}
+@keyframes flyIn{from{opacity:0;transform:translate3d(calc(var(--fx,1) * 34px),14px,0) rotate(calc(var(--fx,1) * 2deg)) scale(.96)}
+  to{opacity:1;transform:rotate(var(--r,0deg))}}
+@keyframes kenShot{from{transform:rotate(var(--r,0deg)) scale(1)}
+  to{transform:rotate(var(--r,0deg)) scale(var(--kz,1.08))}}
+.al-leaf .al-shot img{animation:none}
+.al-turn{position:absolute;inset:0;z-index:2;pointer-events:none;opacity:0;
+  background:linear-gradient(96deg,rgba(255,255,255,.92),rgba(255,252,244,.35) 46%,rgba(255,255,255,0));
+  transform-origin:left center}
+.al-turn.go{animation:pageTurn .72s cubic-bezier(.4,.05,.2,1)}
+@keyframes pageTurn{0%{opacity:0;transform:perspective(1400px) rotateY(0deg)}
+  18%{opacity:.85}100%{opacity:0;transform:perspective(1400px) rotateY(-72deg)}}
+.al-mote{position:absolute;z-index:1;width:5px;height:5px;border-radius:50%;pointer-events:none;
+  background:radial-gradient(circle,rgba(255,198,110,.9),rgba(255,198,110,0) 70%);
+  animation:mote 9s linear infinite}
+@keyframes mote{0%{transform:translate3d(0,0,0);opacity:0}
+  12%{opacity:.75}70%{opacity:.4}100%{transform:translate3d(14px,-46vh,0);opacity:0}}
+.al-dots i.on{position:relative;overflow:hidden}
+.al-dots i.on::after{content:"";position:absolute;inset:0;transform-origin:left;
+  background:rgba(255,255,255,.6);animation:dotFill 3.3s linear forwards}
+@keyframes dotFill{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@media(prefers-reduced-motion:reduce){
+  .deco .dc,.deco .dc-dots,.al-mote{animation:none!important}
+}
+</style>
+<style>
+/* ================= v19：配色统一（十五天 / 招新 不再整块深绿） ================= */
+.day-sec{background:linear-gradient(178deg,#FBF6EC,#F8F0DF 62%,#F4E9D4);color:var(--ink)}
+.day-sec::before{background:radial-gradient(circle,rgba(255,184,64,.20),transparent 62%)}
+.day-sec::after{content:none}
+.day-sec .sec-title{color:var(--ink)}
+.day-sec .sec-title em{color:#C4741A}
+.day-sec .sec-desc{color:var(--ink70)}
+.day-sec .sec-no{color:#B8863B}
+.day-sec .sec-no::before{background:#B8863B}
+.cal-week span{color:rgba(31,42,33,.38)}
+.daycard{border-color:rgba(31,42,33,.12);background:#EFE7D6}
+.daycard:hover,.daycard:focus-visible{border-color:rgba(206,125,18,.55);
+  box-shadow:0 20px 34px -26px rgba(60,50,30,.5)}
+.cal-sum{border-color:rgba(31,42,33,.22);color:rgba(31,42,33,.5)}
+.cal-sum b{color:#B8863B}
+.cal-hint{color:rgba(31,42,33,.42)}
+.cal-hint::before{background:rgba(31,42,33,.24)}
+
+.join2{background:radial-gradient(120% 130% at 10% 0%,#FFFDF6,#FBF3E2 62%,#F6EBD6);
+  color:var(--ink);border:1px solid rgba(31,42,33,.10);
+  box-shadow:0 30px 60px -44px rgba(60,50,30,.45)}
+.join2::before{background:radial-gradient(circle,rgba(255,196,110,.32),transparent 68%)}
+.join2::after{content:none}
+.join2 h3 em{color:#C4741A}
+.join2 .jlead{color:var(--ink70)}
+.jrows{background:rgba(31,42,33,.09)}
+.jrow{background:rgba(255,255,255,.74);color:rgba(31,42,33,.88)}
+.jrow i{color:#B8863B}
+.jrow a{color:#BC6E14}
+.jback{color:rgba(31,42,33,.56)}
+.jback span{border-color:rgba(31,42,33,.16)}
+.qr-card{box-shadow:0 22px 40px -30px rgba(60,50,30,.55);border:1px solid rgba(31,42,33,.08)}
+</style>
+
+<style>
+/* ===== v20：散落灵动 + 音乐开关 ===== */
+/* —— P3 相册：照片松散、轻转、浮动、图内慢推 —— */
+.gallery{gap:clamp(18px,2.6vw,30px) clamp(14px,2vw,24px)}
+.shot{--rot:-2deg;--fd:0s;position:relative;transform:rotate(var(--rot));
+  transition:transform .5s cubic-bezier(.16,.9,.2,1);z-index:1}
+.shot:nth-of-type(4n+1){--rot:-2.3deg}
+.shot:nth-of-type(4n+2){--rot:1.7deg;margin-top:16px}
+.shot:nth-of-type(4n+3){--rot:2.5deg}
+.shot:nth-of-type(4n+4){--rot:-1.3deg;margin-top:8px}
+.shot.wide{--rot:-.8deg}
+.shot:nth-of-type(3n+1){--fd:0s}
+.shot:nth-of-type(3n+2){--fd:1.3s}
+.shot:nth-of-type(3n){--fd:2.5s}
+.shot:hover,.shot:focus-within{transform:rotate(0) translateY(-6px);z-index:6}
+.shot .media{border-radius:12px;background:transparent;
+  box-shadow:0 18px 38px -20px rgba(31,42,33,.45),0 2px 6px rgba(31,42,33,.08);
+  animation:mediaFloat 7s ease-in-out var(--fd) infinite}
+.shot:hover .media{animation-play-state:paused}
+.shot .media img{animation:kbA 14s ease-in-out infinite alternate}
+.shot:nth-of-type(3n+2) .media img{animation-name:kbB;animation-duration:17s}
+.shot:nth-of-type(3n) .media img{animation-name:kbC;animation-duration:12s}
+.shot:hover .media img{animation-play-state:paused}
+@keyframes mediaFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+@keyframes kbA{0%{transform:scale(1.02) translate(0,0)}100%{transform:scale(1.12) translate(-2%,-1.5%)}}
+@keyframes kbB{0%{transform:scale(1.05) translate(1%,1%)}100%{transform:scale(1.14) translate(1.5%,-2%)}}
+@keyframes kbC{0%{transform:scale(1) translate(0,1%)}100%{transform:scale(1.1) translate(-1.5%,1.5%)}}
+
+/* —— P4 日历卡片：去框、轻转、慢推 —— */
+.daycard{--rot:1deg;transform:rotate(var(--rot));border:none;
+  transition:transform .5s cubic-bezier(.16,.9,.2,1),box-shadow .5s}
+.daycard:nth-of-type(4n+1){--rot:-1.8deg}
+.daycard:nth-of-type(4n+2){--rot:1.5deg}
+.daycard:nth-of-type(4n+3){--rot:2.2deg}
+.daycard:nth-of-type(4n+4){--rot:-1.2deg}
+.daycard:hover,.daycard:focus-visible{transform:rotate(0) translateY(-5px)}
+.daycard img{animation:kbA 16s ease-in-out infinite alternate}
+.daycard:nth-of-type(3n+2) img{animation-name:kbB}
+.daycard:nth-of-type(3n) img{animation-name:kbC;animation-duration:13s}
+
+/* —— P4 打开后：照片散落 —— */
+.dv-photo{--rot:-1.2deg;transform:rotate(var(--rot));transition:transform .5s cubic-bezier(.16,.9,.2,1)}
+.dv-photo:nth-of-type(even){--rot:1.4deg}
+.dv-photo:nth-of-type(3n){--rot:2deg;margin-top:14px}
+.dv-photo:hover{transform:rotate(0)}
+.dv-photo .media{border-radius:12px;background:transparent;
+  box-shadow:0 18px 36px -22px rgba(31,42,33,.4);
+  animation:mediaFloat 8s ease-in-out infinite}
+.dv-photo:nth-of-type(even) .media{animation-delay:1.4s;animation-duration:9s}
+.dv-photo .media img{animation:kbA 15s ease-in-out infinite alternate}
+.dv-photo:nth-of-type(3n+2) .media img{animation-name:kbB}
+
+/* —— 音乐开关 —— */
+.music-btn{position:fixed;right:14px;top:66px;z-index:70;width:42px;height:42px;border-radius:50%;
+  display:grid;place-items:center;border:1px solid rgba(31,42,33,.12);
+  background:rgba(255,253,246,.72);backdrop-filter:blur(10px);
+  box-shadow:0 10px 24px -14px rgba(31,42,33,.5);padding:0}
+.music-btn .note{font-size:17px;color:var(--ink);line-height:1}
+.music-btn .eq{display:none;gap:3px;align-items:flex-end;height:16px}
+.music-btn .eq i{width:3px;border-radius:2px;background:var(--ink);height:100%;
+  transform-origin:bottom;animation:eqB 1s ease-in-out infinite}
+.music-btn .eq i:nth-child(2){animation-delay:.25s}
+.music-btn .eq i:nth-child(3){animation-delay:.5s}
+.music-btn.playing .note{display:none}
+.music-btn.playing .eq{display:flex}
+@keyframes eqB{0%,100%{transform:scaleY(.35)}50%{transform:scaleY(1)}}
+
+.join-dl{display:flex;align-items:center;gap:12px;margin-top:18px;padding:14px 20px;
+  border-radius:14px;background:rgba(31,42,33,.06);border:1px solid rgba(31,42,33,.12);
+  transition:transform .35s var(--ease),background .3s,border-color .3s}
+.join-dl:hover{transform:translateY(-2px);background:rgba(255,184,64,.16);
+  border-color:rgba(184,134,59,.5)}
+.join-dl b{font-size:14px;color:var(--ink);letter-spacing:.04em}
+.join-dl span{font-size:11.5px;color:var(--ink50)}
+@media(max-width:520px){.join-dl{flex-wrap:wrap;gap:4px;padding:13px 16px}}
+/* —— 尊重系统减弱动效 —— */
+@media (prefers-reduced-motion:reduce){
+  .shot .media,.daycard img,.dv-photo .media,.dv-photo .media img{animation:none!important}
+  .shot,.daycard,.dv-photo{transform:none!important;margin-top:0!important}
+  .music-btn .eq i{animation:none}
+}
+</style>
+
+<style>
+/* ===== v22：大小错落、相互遮挡 ===== */
+/* —— P3 相册 —— */
+.shot{--sc:1;transform:rotate(var(--rot)) scale(var(--sc))}
+.shot:nth-of-type(5n+1){--sc:1.1;z-index:3}
+.shot:nth-of-type(5n+2){--sc:.88;margin-top:26px}
+.shot:nth-of-type(5n+3){--sc:1.03}
+.shot:nth-of-type(5n+4){--sc:1.14;margin-left:-16px;z-index:5}
+.shot:nth-of-type(5n){--sc:.92;margin-top:14px}
+.shot.wide{--sc:1;margin-left:0}
+.shot:hover,.shot:focus-within{transform:rotate(0) scale(1.16);z-index:20}
+
+/* —— P4 日视图照片 —— */
+.dv-photo{--sc:1;transform:rotate(var(--rot)) scale(var(--sc))}
+.dv-photo:nth-of-type(4n+1){--sc:1.08}
+.dv-photo:nth-of-type(4n+2){--sc:.9;margin-top:18px}
+.dv-photo:nth-of-type(4n+3){--sc:1.12;margin-left:-10px}
+.dv-photo:nth-of-type(4n){--sc:.95}
+.dv-photo:hover{transform:rotate(0) scale(1.1);z-index:10}
+
+/* —— 手机端：保留大小差异，收窄遮挡避免压住文字 —— */
+@media(max-width:520px){
+  .shot{margin-left:0!important}
+  .shot:nth-of-type(5n+1){--sc:1.06}
+  .shot:nth-of-type(5n+2){--sc:.94;margin-top:18px}
+  .shot:nth-of-type(5n+3){--sc:1}
+  .shot:nth-of-type(5n+4){--sc:1.08}
+  .shot:nth-of-type(5n){--sc:.96;margin-top:10px}
+}
+@media(max-width:640px){
+  .dv-photo{margin-left:0!important}
+  .dv-photo:nth-of-type(4n+1){--sc:1.05}
+  .dv-photo:nth-of-type(4n+2){--sc:.94;margin-top:12px}
+  .dv-photo:nth-of-type(4n+3){--sc:1.07}
+  .dv-photo:nth-of-type(4n){--sc:.97}
+}
 </style>
 </head>
 <body class="locked hold">
+<audio id="bgm" src="assets/bgm.mp3" loop preload="none"></audio>
+<button class="music-btn" id="musicBtn" type="button" title="背景音乐：一直很安静（弦乐）" aria-label="背景音乐开关">
+  <span class="note">♪</span>
+  <span class="eq" aria-hidden="true"><i></i><i></i><i></i></span>
+</button>
+
 
 <!-- ===== 封面 ===== -->
 <div class="cover" id="cover">
@@ -894,11 +1390,161 @@ body.album-open .nav{opacity:.25}
     <p class="cover-k">华中农业大学 · 拾光支教队</p>
     <h1 class="cover-t">梅铺村的<br><em>那个夏天</em></h1>
     <button class="cover-btn" id="coverBtn">点击打开拾光在梅铺村的时光 <span>▸</span></button>
-    <p class="cover-f">15 天 · 10 个人 · 100 张照片</p>
+    <p class="cover-f">15 天 · 11 名队员 · 90 张照片</p>
   </div>
 </div>
 
 <div class="progress" id="progress"></div>
+
+<!-- ===== 平面装饰层：太阳常驻，其余按章换 ===== -->
+<div class="deco" id="deco" aria-hidden="true">
+  <svg class="dc dc-sun" viewBox="0 0 200 200" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round">
+    <circle cx="100" cy="100" r="52"/>
+    <circle cx="100" cy="100" r="40" stroke-dasharray="6 14"/>
+    <path d="M100 22V6M100 178v16M22 100H6M178 100h16M45 45L33 33M155 155l12 12M155 45l12-12M45 155l-12 12"/>
+  </svg>
+  <span class="dc-dots"></span>
+
+  <div class="dc-set" data-set="0">
+    <svg class="ds s-cloud" viewBox="0 0 240 120" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M30 92c-11 0-20-8-20-19s9-19 20-19c1-14 13-25 28-25 11 0 21 6 25 15 3-2 7-3 11-3 12 0 21 9 21 20 0 2-.4 4-1 6h8"/>
+      <path d="M58 92h108"/>
+      <path d="M96 56c5-6 12-9 20-9"/>
+    </svg>
+    <svg class="ds s-bird1" viewBox="0 0 80 40" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round">
+      <path d="M6 28C18 10 32 10 41 24M45 24C54 10 67 10 78 20"/>
+      <path d="M41 24l4 7"/>
+    </svg>
+    <svg class="ds s-bird2" viewBox="0 0 80 40" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+      <path d="M6 28C18 10 32 10 41 24M45 24C54 10 67 10 78 20"/>
+      <path d="M41 24l4 7"/>
+    </svg>
+    <svg class="ds s-wheat" viewBox="0 0 120 220" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M60 208V34"/>
+      <path d="M60 34l-6-10M60 34l6-10"/>
+      <path d="M60 56c-10-6-22-2-26 8 8 8 20 6 26-8z"/>
+      <path d="M60 56c10-6 22-2 26 8-8 8-20 6-26-8z"/>
+      <path d="M60 96c-10-6-22-2-26 8 8 8 20 6 26-8z"/>
+      <path d="M60 96c10-6 22-2 26 8-8 8-20 6-26-8z"/>
+      <path d="M60 136c-10-6-22-2-26 8 8 8 20 6 26-8z"/>
+      <path d="M60 136c10-6 22-2 26 8-8 8-20 6-26-8z"/>
+      <path d="M60 168c14 4 22 14 24 26-14 2-22-10-24-26z"/>
+    </svg>
+    <svg class="ds s-flower" viewBox="0 0 120 120" fill="none" stroke="currentColor" stroke-width="2">
+      <circle cx="60" cy="32" r="11"/><circle cx="87" cy="52" r="11"/><circle cx="77" cy="84" r="11"/>
+      <circle cx="43" cy="84" r="11"/><circle cx="33" cy="52" r="11"/>
+      <circle cx="60" cy="62" r="6"/>
+    </svg>
+  </div>
+
+  <div class="dc-set" data-set="1">
+    <svg class="ds s2-hill" viewBox="0 0 300 140" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M4 122c30-46 52-64 76-58 18 4 26 20 40 26 16 6 30-4 46-12 28-14 56-8 80 10"/>
+      <path d="M52 122c16-22 32-30 50-26"/>
+      <path d="M236 66V50M236 50l-7-7M236 50l7-9"/>
+    </svg>
+    <svg class="ds s2-road" viewBox="0 0 340 120" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+      <path d="M2 100c44-4 72-24 116-24s72 16 112 10 74-16 108-20"/>
+      <path d="M26 118c44-4 68-20 108-20s74 12 108 8 58-10 86-14" stroke-dasharray="9 12"/>
+    </svg>
+    <svg class="ds s2-bag" viewBox="0 0 80 104" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <rect x="10" y="30" width="60" height="62" rx="6"/>
+      <path d="M28 30V18h24v12"/>
+      <path d="M10 52h60"/>
+      <path d="M26 52v40M54 52v40"/>
+      <circle cx="24" cy="94" r="3.2"/><circle cx="56" cy="94" r="3.2"/>
+    </svg>
+  </div>
+
+  <div class="dc-set" data-set="2">
+    <svg class="ds s3-cam" viewBox="0 0 130 92" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <rect x="8" y="26" width="114" height="56" rx="10"/>
+      <path d="M34 26v-9h28v9"/>
+      <circle cx="62" cy="54" r="18"/>
+      <circle cx="62" cy="54" r="9"/>
+      <circle cx="104" cy="39" r="2.8"/>
+      <path d="M96 66h14"/>
+    </svg>
+    <svg class="ds s3-print" viewBox="0 0 72 94" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <rect x="5" y="5" width="62" height="68"/>
+      <rect x="11" y="11" width="50" height="42"/>
+      <path d="M11 53l16-14 11 9 12-13 11 8"/>
+      <circle cx="24" cy="22" r="4.4"/>
+      <path d="M14 66h38M14 76h24"/>
+    </svg>
+    <svg class="ds s3-flower" viewBox="0 0 120 120" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+      <path d="M18 106c22-8 34-26 38-46"/>
+      <circle cx="72" cy="44" r="7"/><circle cx="92" cy="62" r="5.6"/><circle cx="56" cy="26" r="5"/>
+      <path d="M40 78c-8-4-16 0-18 8 8 4 16 0 18-8z"/>
+    </svg>
+  </div>
+
+  <div class="dc-set" data-set="3">
+    <svg class="ds s4-cal" viewBox="0 0 110 112" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+      <rect x="6" y="18" width="98" height="86" rx="8"/>
+      <path d="M6 44h98"/>
+      <path d="M30 8v18M80 8v18"/>
+      <circle cx="26" cy="60" r="2"/><circle cx="46" cy="60" r="2"/><circle cx="66" cy="60" r="2"/><circle cx="86" cy="60" r="2"/>
+      <circle cx="26" cy="80" r="2"/><circle cx="46" cy="80" r="2"/><circle cx="66" cy="80" r="2"/>
+      <path d="M76 84l6 7 13-15"/>
+    </svg>
+    <svg class="ds s4-kids" viewBox="0 0 150 110" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+      <circle cx="46" cy="18" r="8"/>
+      <path d="M46 26v22M46 32L32 24M46 32l14 6M46 48l-8 20M46 48l9 19"/>
+      <circle cx="92" cy="22" r="7"/>
+      <path d="M92 29v19M92 34l-12 4M92 34l11-10M92 48l-7 18M92 48l8 17"/>
+      <path d="M60 38h6"/>
+      <circle cx="122" cy="74" r="6"/>
+      <path d="M10 92h130" stroke-dasharray="4 10"/>
+    </svg>
+  </div>
+
+  <div class="dc-set" data-set="4">
+    <svg class="ds s5-book" viewBox="0 0 300 180" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M150 156c-28-18-62-22-96-18V30c34-4 68 0 96 18 28-18 62-22 96-18v108c-34-4-68 0-96 18z"/>
+      <path d="M150 48v108"/>
+      <path d="M76 56h54M76 74h54M76 92h38M170 56h54M170 74h54M170 92h38"/>
+      <path d="M54 42v104M246 42v104"/>
+    </svg>
+  </div>
+
+  <div class="dc-set" data-set="5">
+    <svg class="ds s6-news" viewBox="0 0 130 100" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <rect x="8" y="10" width="114" height="80"/>
+      <path d="M8 28h114"/>
+      <path d="M18 38h44M18 46h44"/>
+      <rect x="18" y="52" width="44" height="22"/>
+      <path d="M72 38h38M72 46h38M72 54h38M72 62h38M72 70h22"/>
+    </svg>
+    <svg class="ds s6-wave" viewBox="0 0 120 120" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+      <circle cx="30" cy="60" r="5"/>
+      <path d="M44 44a22 22 0 010 32M60 32a40 40 0 010 56M76 20a58 58 0 010 80"/>
+    </svg>
+  </div>
+
+  <div class="dc-set" data-set="6">
+    <svg class="ds s7-hands" viewBox="0 0 150 120" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+      <circle cx="40" cy="20" r="8"/>
+      <path d="M40 28v26M40 34L26 22M40 34l13 4M40 54l-9 22M40 54l9 20"/>
+      <circle cx="96" cy="24" r="7"/>
+      <path d="M96 31v22M96 36l14-22M96 36l-12 6M96 53l-8 20M96 53l8 18"/>
+      <path d="M22 96h110" stroke-dasharray="4 10"/>
+    </svg>
+    <svg class="ds s7-kid" viewBox="0 0 90 110" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+      <circle cx="44" cy="18" r="8"/>
+      <path d="M44 26v28M44 32l-14-8M44 32l18-14M44 54l-9 24M44 54l9 22"/>
+      <path d="M66 8l6-6M74 14l8-4"/>
+    </svg>
+    <svg class="ds s7-arrow" viewBox="0 0 120 100" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M10 78c24-6 42-20 56-40 5-8 11-15 18-21"/>
+      <path d="M70 16l16-4-3 15"/>
+    </svg>
+  </div>
+</div>
+
+<!-- ===== 画笔：一条线从空白里画出这一页的边框和图形 ===== -->
+<svg class="inkfx" id="inkFx" aria-hidden="true"><g id="inkLayer"></g></svg>
+<i class="pendot" id="penDot" aria-hidden="true"></i>
 
 <!-- ===== 导航 ===== -->
 <nav class="nav" id="nav">
@@ -922,7 +1568,7 @@ body.album-open .nav{opacity:.25}
       <div class="hero-meta reveal" style="--d:220ms">
         <span>2026 暑期支教</span>
         <span>黄冈 · 蕲春 · 梅铺村</span>
-        <span>15 天 · 10 人</span>
+        <span>15 天 · 11 人</span>
       </div>
       <div class="hero-acts reveal" style="--d:270ms">
         <a class="btn btn-cta" href="#story">开始翻阅 <span>→</span></a>
@@ -970,17 +1616,17 @@ body.album-open .nav{opacity:.25}
         <span class="sec-no">02 / 缘起</span>
         <h2 class="sec-title">我们不是摄影师，<br>只是刚好带着相机</h2>
       </div>
-      <p class="sec-desc">十个人，十五天，一个村子。照片大多是那几天里，被谁随手揣在兜里的手机拍的。</p>
+      <p class="sec-desc">十一个人，十五天，一个村子。那些天的照片，大部分是用相机拍的。</p>
     </div>
 
     <div class="intro-body">
       <p class="reveal">去之前我们查过一组数字：蕲春县到 2025 年，仍有 <b>2289 人次</b>留守儿童；暑期课业辅导和素质教育资源，都还有缺口。所以我们去了梅铺村。</p>
-      <p class="reveal" style="--d:110ms">2026 年 7 月 5 日早上七点，十个人拖着行李箱、扛着装满教具的编织袋从华农出发。傍晚雨停，推开后门是一整片火烧的天，我们坐在楼前石阶上，看它一点点暗下去。</p>
+      <p class="reveal" style="--d:110ms">2026 年 7 月 5 日早上七点，队员们拖着行李箱、扛着装满教具的编织袋从华农出发。傍晚雨停，推开后门是一整片火烧的天，我们坐在楼前石阶上，看它一点点暗下去。</p>
     </div>
 
     <div class="stats reveal" style="--d:150ms">
       <div class="stat"><div class="stat-num" data-num="15">0</div><div class="stat-label">天 · 驻扎</div></div>
-      <div class="stat"><div class="stat-num" data-num="10">0</div><div class="stat-label">名 · 队员</div></div>
+      <div class="stat"><div class="stat-num" data-num="11">0</div><div class="stat-label">名 · 队员（1 人线上）</div></div>
       <div class="stat"><div class="stat-num" data-num="2">0</div><div class="stat-label">场 · 特色主题日</div></div>
       <div class="stat"><div class="stat-num" data-num="14">0</div><div class="stat-label">篇 · 媒体报道</div></div>
     </div>
@@ -994,13 +1640,6 @@ body.album-open .nav{opacity:.25}
       <div>
         <span class="sec-no">03 / 相册</span>
         <h2 class="sec-title">光落下的地方</h2>
-      </div>
-      <div class="filters reveal">
-        <button class="on" data-f="all">全部</button>
-        <button data-f="class">拾光入课</button>
-        <button data-f="together">连心入村</button>
-        <button data-f="daily">微光成炬</button>
-        <button data-f="elder">爷爷奶奶</button>
       </div>
     </div>
 
@@ -1053,7 +1692,7 @@ body.album-open .nav{opacity:.25}
         <figcaption><span class="cap-title">举着旗往回走</span><span class="cap-sub">夕阳 · 旗子比人还显眼</span></figcaption>
       </figure>
 
-      <div class="gal-sep"><i>II</i><b>午间，他们总是先到</b><span>课在下午，人中午就到了</span></div>
+      <div class="gal-sep"><i>II</i><b>午间，总有人先到</b><span>课在下午，个别孩子早早就到了</span></div>
 
       <figure class="shot reveal" data-cat="daily">
         <div class="media">
@@ -1131,151 +1770,133 @@ body.album-open .nav{opacity:.25}
 
       <div class="gal-sep"><i>IV</i><b>给爷爷奶奶拍的照</b><span>停课那几天，相机带去了老人家门口</span></div>
 
-      <p class="gal-lead">台风停课的那几天，我们拿着相机在村里转，见着老人就拍一张。照片后来洗出来打印好，一份份送回他们手上——他们中的很多人，这辈子头一回拿到自己的实体照片。</p>
+      <p class="gal-lead">停课那几天，相机在村里转，见着老人就拍一张，洗出来一份份送回他们手上。</p>
 
       <figure class="shot reveal" data-cat="elder">
         <div class="media">
           <img src="assets/photo19.jpg" alt="小卖部 · 碎花衬衫" loading="lazy">
           <span class="peek">↗</span>
         </div>
-        <figcaption><span class="cap-title">小卖部里</span><span class="cap-sub">小卖部 · 碎花衬衫</span></figcaption>
-      </figure>
+        </figure>
 
       <figure class="shot reveal" data-cat="elder">
         <div class="media">
           <img src="assets/photo20.jpg" alt="红衣服 · 站得很直" loading="lazy">
           <span class="peek">↗</span>
         </div>
-        <figcaption><span class="cap-title">红衣服</span><span class="cap-sub">红衣服 · 站得很直</span></figcaption>
-      </figure>
+        </figure>
 
       <figure class="shot reveal" data-cat="elder">
         <div class="media">
           <img src="assets/photo21.jpg" alt="柜台后面 · 蓝衬衫" loading="lazy">
           <span class="peek">↗</span>
         </div>
-        <figcaption><span class="cap-title">柜台后</span><span class="cap-sub">柜台后面 · 蓝衬衫</span></figcaption>
-      </figure>
+        </figure>
 
       <figure class="shot reveal" data-cat="elder">
         <div class="media">
           <img src="assets/photo22.jpg" alt="门口 · 格子上衣" loading="lazy">
           <span class="peek">↗</span>
         </div>
-        <figcaption><span class="cap-title">店门口</span><span class="cap-sub">门口 · 格子上衣</span></figcaption>
-      </figure>
+        </figure>
 
       <figure class="shot reveal" data-cat="elder">
         <div class="media">
           <img src="assets/photo23.jpg" alt="木梯旁边 · 白 T 恤" loading="lazy">
           <span class="peek">↗</span>
         </div>
-        <figcaption><span class="cap-title">梯子边</span><span class="cap-sub">木梯旁边 · 白 T 恤</span></figcaption>
-      </figure>
+        </figure>
 
       <figure class="shot reveal" data-cat="elder">
         <div class="media">
           <img src="assets/photo24.jpg" alt="路上 · 草帽压得很低" loading="lazy">
           <span class="peek">↗</span>
         </div>
-        <figcaption><span class="cap-title">路上遇见</span><span class="cap-sub">路上 · 草帽压得很低</span></figcaption>
-      </figure>
+        </figure>
 
       <figure class="shot reveal" data-cat="elder">
         <div class="media">
           <img src="assets/photo25.jpg" alt="货架前 · 一身黑" loading="lazy">
           <span class="peek">↗</span>
         </div>
-        <figcaption><span class="cap-title">货架前</span><span class="cap-sub">货架前 · 一身黑</span></figcaption>
-      </figure>
+        </figure>
 
       <figure class="shot reveal" data-cat="elder">
         <div class="media">
           <img src="assets/photo26.jpg" alt="柜台里 · 红上衣" loading="lazy">
           <span class="peek">↗</span>
         </div>
-        <figcaption><span class="cap-title">柜台里</span><span class="cap-sub">柜台里 · 红上衣</span></figcaption>
-      </figure>
+        </figure>
 
       <figure class="shot reveal" data-cat="elder">
         <div class="media">
           <img src="assets/photo27.jpg" alt="田边 · 草帽下在笑" loading="lazy">
           <span class="peek">↗</span>
         </div>
-        <figcaption><span class="cap-title">草帽下</span><span class="cap-sub">田边 · 草帽下在笑</span></figcaption>
-      </figure>
+        </figure>
 
       <figure class="shot reveal" data-cat="elder">
         <div class="media">
           <img src="assets/photo28.jpg" alt="蓝花纹 · 手垂在身侧" loading="lazy">
           <span class="peek">↗</span>
         </div>
-        <figcaption><span class="cap-title">蓝花纹</span><span class="cap-sub">蓝花纹 · 手垂在身侧</span></figcaption>
-      </figure>
+        </figure>
 
       <figure class="shot reveal" data-cat="elder">
         <div class="media">
           <img src="assets/photo29.jpg" alt="绿上衣 · 不知手往哪放" loading="lazy">
           <span class="peek">↗</span>
         </div>
-        <figcaption><span class="cap-title">绿上衣</span><span class="cap-sub">绿上衣 · 不知手往哪放</span></figcaption>
-      </figure>
+        </figure>
 
       <figure class="shot reveal" data-cat="elder">
         <div class="media">
           <img src="assets/photo30.jpg" alt="撞色毛衣 · 全村最鲜艳" loading="lazy">
           <span class="peek">↗</span>
         </div>
-        <figcaption><span class="cap-title">撞色</span><span class="cap-sub">撞色毛衣 · 全村最鲜艳</span></figcaption>
-      </figure>
+        </figure>
 
       <figure class="shot reveal" data-cat="elder">
         <div class="media">
           <img src="assets/photo31.jpg" alt="粉色 · 手里的水壶没放下" loading="lazy">
           <span class="peek">↗</span>
         </div>
-        <figcaption><span class="cap-title">粉色</span><span class="cap-sub">粉色 · 手里的水壶没放下</span></figcaption>
-      </figure>
+        </figure>
 
       <figure class="shot reveal" data-cat="elder">
         <div class="media">
           <img src="assets/photo32.jpg" alt="门槛上 · 浅绿衬衫" loading="lazy">
           <span class="peek">↗</span>
         </div>
-        <figcaption><span class="cap-title">门槛上</span><span class="cap-sub">门槛上 · 浅绿衬衫</span></figcaption>
-      </figure>
+        </figure>
 
       <figure class="shot reveal" data-cat="elder">
         <div class="media">
           <img src="assets/photo33.jpg" alt="白 T 恤 · 坐着拍的一张" loading="lazy">
           <span class="peek">↗</span>
         </div>
-        <figcaption><span class="cap-title">坐着</span><span class="cap-sub">白 T 恤 · 坐着拍的一张</span></figcaption>
-      </figure>
+        </figure>
 
       <figure class="shot reveal" data-cat="elder">
         <div class="media">
           <img src="assets/photo34.jpg" alt="紫条纹 · 站在货架前" loading="lazy">
           <span class="peek">↗</span>
         </div>
-        <figcaption><span class="cap-title">紫条纹</span><span class="cap-sub">紫条纹 · 站在货架前</span></figcaption>
-      </figure>
+        </figure>
 
       <figure class="shot reveal" data-cat="elder">
         <div class="media">
           <img src="assets/photo35.jpg" alt="从屋里走出来 · 还没站定" loading="lazy">
           <span class="peek">↗</span>
         </div>
-        <figcaption><span class="cap-title">屋里出来</span><span class="cap-sub">从屋里走出来 · 还没站定</span></figcaption>
-      </figure>
+        </figure>
 
       <figure class="shot reveal" data-cat="elder">
         <div class="media">
           <img src="assets/photo36.jpg" alt="夜里 · 开着闪光灯的一张" loading="lazy">
           <span class="peek">↗</span>
         </div>
-        <figcaption><span class="cap-title">夜里</span><span class="cap-sub">夜里 · 开着闪光灯的一张</span></figcaption>
-      </figure>
+        </figure>
 
     </div>
 
@@ -1339,6 +1960,25 @@ body.album-open .nav{opacity:.25}
         <p>文化的传承，从来不只是书本上的文字，更是一次亲身体验、一份动手实践、一缕萦绕鼻尖的草木清香。</p>
       </div>
     </div>
+
+    <div class="road-scene reveal" aria-hidden="true">
+      <svg viewBox="0 0 340 160" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+        <rect x="30" y="26" width="140" height="108" rx="8"/>
+        <rect x="170" y="26" width="140" height="108" rx="8"/>
+        <path d="M170 28v104"/>
+        <g class="wl-done">
+          <path d="M186 54h108"/><path d="M186 76h96"/><path d="M186 98h102"/><path d="M186 120h88"/>
+        </g>
+        <path class="wl wl1" d="M46 54h108"/>
+        <path class="wl wl2" d="M46 76h96"/>
+        <path class="wl wl3" d="M46 98h102"/>
+        <g class="pen-g">
+          <path d="M0 0 L8 -8 L30 -30 L36 -24 L14 -2 Z"/>
+          <path d="M8 -8 L14 -2"/>
+          <path d="M30 -30 L36 -24"/>
+        </g>
+      </svg>
+    </div>
   </div>
 </section>
 
@@ -1381,16 +2021,39 @@ body.album-open .nav{opacity:.25}
       <div class="badge"><b>建成"大学生社会实践基地"</b></div>
       <div class="badge"><b>团队立项获校级优秀</b></div>
     </div>
+<!-- ===== 媒体报道与平台入口 ===== -->
+<div class="media-block reveal">
+  <div class="mb-head">
+    <span class="sec-no">媒体报道 · 点击查看详情</span>
+    <p>14 篇报道，每一条都能点进原文页面</p>
+  </div>
+  <div class="mb-social">
+    <a class="mb-btn mb-xhs" href="https://xhslink.com/o/6ydkhFnMnWO" target="_blank" rel="noopener">
+      <b>小红书</b><span>@HZAU拾光菌</span>
+    </a>
+    <a class="mb-btn mb-dy" href="https://v.douyin.com/z8V7xkIKGyI/" target="_blank" rel="noopener">
+      <b>抖音</b><span>查看拾光的更多作品</span>
+    </a>
+  </div>
+  <div class="mb-list">
+<a class="mb-item" href="https://news.hubeidaily.net/hbrbsharenew/news_detail/5/5735910/5172141/0?w=1783653239009&amp;uik=f9513baa&amp;share_plat=android&amp;sec=f1ff3f05&amp;historyback=1" target="_blank" rel="noopener"><span class="mb-plat">湖北日报</span><span class="mb-text"><b>“长大后我也要当农业科学家”</b><em>2026-07-10</em></span><span class="mb-go">↗</span></a>
+<a class="mb-item" href="https://jms.ctdsb.net/jmythshare/#/news_detail?contentType=5&amp;contentId=2794754&amp;cId=0&amp;uik=206814c8&amp;share_plat=android&amp;sec=cacfbce1&amp;tencentShare=1" target="_blank" rel="noopener"><span class="mb-plat">极目新闻</span><span class="mb-text"><b>趣味科普润童心！华农大拾光支教队携“大食物观”走进乡村课堂</b><em>2026-07-10</em></span><span class="mb-go">↗</span></a>
+<a class="mb-item" href="https://news.hubeidaily.net/hbrbsharenew/news_detail/5/5737143/5173294/0?w=1783652373987&amp;uik=v2PsaL9j&amp;share_plat=ios&amp;sec=257e5ebd&amp;historyback=1" target="_blank" rel="noopener"><span class="mb-plat">湖北日报</span><span class="mb-text"><b>“大食物观” 赋能乡村支教新课堂</b><em>2026-07-10</em></span><span class="mb-go">↗</span></a>
+<a class="mb-item" href="https://news.hubeidaily.net/hbrbsharenew/news_detail/5/831000/831000/1?w=1783694292410&amp;uik=231b29f4&amp;share_plat=android&amp;sec=6930f224&amp;historyback=1" target="_blank" rel="noopener"><span class="mb-plat">湖北日报</span><span class="mb-text"><b>“插秧好累，以后不剩饭了！” 华中农大支教队把“大食物观”带到蕲春</b><em>2026-07-10</em></span><span class="mb-go">↗</span></a>
+<a class="mb-item" href="https://ncxbepaper.hubeidaily.net/pad/content/202607/15/content_353247.html" target="_blank" rel="noopener"><span class="mb-plat">农村新报</span><span class="mb-text"><b>华农拾光支教队 梅铺村里传播大食物观</b><em>2026-07-15</em></span><span class="mb-go">↗</span></a>
+<a class="mb-item" href="https://news.hubeidaily.net/hbrbsharenew/news_detail/5/5767119/5200685/0?w=1784280929268&amp;uik=124fdab2&amp;share_plat=android&amp;sec=9f36f42a&amp;tencentShare=1&amp;historyback=1" target="_blank" rel="noopener"><span class="mb-plat">湖北日报</span><span class="mb-text"><b>蕲春县青石镇：校地共建实践基地 科教赋能乡村振兴</b><em>2026-07-17</em></span><span class="mb-go">↗</span></a>
+<a class="mb-item" href="https://jms.ctdsb.net/jmythshare/#/news_detail?contentType=5&amp;contentId=2803813&amp;cId=0&amp;uik=483bc5ca&amp;share_plat=android&amp;sec=6f58a40e&amp;tencentShare=1" target="_blank" rel="noopener"><span class="mb-plat">极目新闻</span><span class="mb-text"><b>趣味科普启新思，华农大拾光支教队携科研先锋走进蕲春乡村课堂</b><em>2026-07-18</em></span><span class="mb-go">↗</span></a>
+<a class="mb-item" href="https://news.hubeidaily.net/hbrbsharenew/news_detail/5/5768456/5201900/0?w=1784361939243&amp;uik=uxwyM0ch&amp;share_plat=ios&amp;sec=4858fdbe&amp;tencentShare=1&amp;historyback=1" target="_blank" rel="noopener"><span class="mb-plat">湖北日报</span><span class="mb-text"><b>解锁科学家三重密码！蕲春梅铺村孩童近距离对话科研先锋</b><em>2026-07-18</em></span><span class="mb-go">↗</span></a>
+<a class="mb-item" href="https://jms.ctdsb.net/jmythshare/#/news_detail?contentType=5&amp;contentId=2807138&amp;cId=0&amp;uik=a47749ff&amp;share_plat=android&amp;sec=28078898&amp;tencentShare=1" target="_blank" rel="noopener"><span class="mb-plat">极目新闻</span><span class="mb-text"><b>蕲春本草入课堂，华农大拾光支教队中医药科普点亮乡村七彩假期</b><em>2026-07-21</em></span><span class="mb-go">↗</span></a>
+<a class="mb-item" href="https://news.hubeidaily.net/hbrbsharenew/news_detail/5/5778915/5211477/0?w=1784631578832&amp;uik=RRE8KFCt&amp;share_plat=ios&amp;sec=c675d2c1&amp;historyback=1" target="_blank" rel="noopener"><span class="mb-plat">湖北日报</span><span class="mb-text"><b>本草润童心 五禽养身心 华农拾光支教队蕲春开设中医药特色暑期课堂</b><em>2026-07-21</em></span><span class="mb-go">↗</span></a>
+<a class="mb-item" href="http://www.chinareports.org.cn/index/news/113670.html" target="_blank" rel="noopener"><span class="mb-plat">中国报道</span><span class="mb-text"><b>拾光赴乡润童心 七彩假期筑振兴—— 华中农大生科院支教队深耕乡土开展暑期实践</b><em>2026-08-06</em></span><span class="mb-go">↗</span></a>
+<a class="mb-item" href="https://m.life.china.com/2026-08/24/content_621606.html" target="_blank" rel="noopener"><span class="mb-plat">中华网</span><span class="mb-text"><b>十五天乡土支教行：华中农大拾光支教点亮乡村少年科学梦</b><em>2026-08-24</em></span><span class="mb-go">↗</span></a>
+<a class="mb-item" href="https://news.hzau.edu.cn/info/1013/79688.htm" target="_blank" rel="noopener"><span class="mb-plat">南湖新闻网</span><span class="mb-text"><b>【耕读路上】生命科学技术学院在蕲春梅铺村挂牌成立大学生社会实践基地</b><em>2026-07-19</em></span><span class="mb-go">↗</span></a>
+<a class="mb-item" href="https://www.hgdaily.com.cn/w/3/ciye/4O1184O218678O0O1.html" target="_blank" rel="noopener"><span class="mb-plat">黄冈新闻网</span><span class="mb-text"><b>梅铺村里传播大食物观</b><em>2026-07-21</em></span><span class="mb-go">↗</span></a>
+  </div>
+</div>
   </div>
 </section>
-
-<!-- ===== 照片横幅 ===== -->
-<div class="strip reveal" aria-hidden="true">
-  <figure><img src="assets/day/d01_03.jpg" alt="到村第一天的火烧云" loading="lazy"></figure>
-  <figure><img src="assets/day/d06_03.jpg" alt="家访时为阿婆拍的肖像" loading="lazy"></figure>
-  <figure><img src="assets/day/d13_01.jpg" alt="第一次升旗" loading="lazy"></figure>
-  <figure><img src="assets/day/d11_01.jpg" alt="红横幅下的合影" loading="lazy"></figure>
-</div>
 
 <!-- ===== 招新 ===== -->
 <section class="sec" id="join" style="padding-top:0">
@@ -1408,6 +2071,7 @@ body.album-open .nav{opacity:.25}
           <div class="jrow"><i>二队</i><span>7 月中旬出发 · 约 15 天 · 课程延续与乡土产业调研</span></div>
           <div class="jrow"><i>面试</i><span>看意愿与时间、课程设计想法、个人特长、吃苦与协作</span></div>
           <div class="jrow"><i>QQ</i><span>群 945580026 · 队长 <a href="tencent://message/?uin=3299104771">3299104771</a></span></div>
+          <div class="jrow"><i>邮箱</i><span><a href="mailto:3299104771@qq.com">3299104771@qq.com</a></span></div>
           <div class="jrow"><i>电话</i><span><a href="tel:15706819603">157-0681-9603</a>（微信同号）</span></div>
           <div class="jrow"><i>支教点</i><span>湖北省黄冈市蕲春县青石镇梅铺村</span></div>
         </div>
@@ -1419,6 +2083,10 @@ body.album-open .nav{opacity:.25}
           <div class="qr-hint">长按识别 · 备注「姓名 + 学院」</div>
         </div>
       </div>
+
+<a class="join-dl" href="assets/2026拾光支教队报名表.doc" download>
+        <b>下载报名表</b><span>Word 文档 · 填好后发送至 QQ 邮箱</span>
+      </a>
 
       <div class="jback">
         <span>华中农业大学生命科学技术学院</span>
@@ -1658,7 +2326,7 @@ lightbox.addEventListener('touchend', function(e){
   if (Math.abs(dx) > 46 && Math.abs(dx) > Math.abs(dy)) step(dx > 0 ? -1 : 1);
 }, {passive:true});
 
-var DAYS=[{"n":"01","date":"7/5","wd":"周日","full":"2026 · 07 · 05","title":"抵达","lead":"雨里进村，扫净教室、烧火做饭，傍晚等来一整片火烧云。","cover":"assets/day/d01_03.jpg","photos":[["assets/day/d01_01.jpg","出发前，十个人的第一张合影",1265,949],["assets/day/d01_02.jpg","扛着教具进村",1500,1000],["assets/day/d01_03.jpg","那天傍晚的火烧云",1500,1124],["assets/day/d01_04.jpg","有人举着手机拍天",1500,1123],["assets/day/d01_05.jpg","行李和编织袋卸在院子里",1500,1089],["assets/day/d01_06.jpg","第一顿饭是自己做的",1500,995],["assets/day/d01_07.jpg","十个碗，十双筷子",1500,1004],["assets/day/d01_08.jpg","村委会腾出来的宿舍",1500,1126],["assets/day/d01_09.jpg","队员围坐在一起核对课程",1270,905],["assets/day/d01_10.jpg","第二天要用的教室",1500,1125],["assets/day/d01_11.jpg","从车窗望出去的稻田",1500,810]],"text":"清晨七点，拾光支教团十位队员拖着行李箱，扛着装满教具的编织袋，从华农校园出发，经过两个小时车程和几段泥泞小路，大家抵达黄冈市梅铺村。天正下着雨，雨不大，细细密密，把远处的山都笼成淡灰色。空气里有股土腥味，混着草叶折断后散出来的气息。 一进村委给我们腾出来的屋子，队员们分头行动，整理床铺，打扫会议间，烧火做饭……忙到傍晚，雨停了。\n\n推开后门是一整片火烧的天空，好像被打翻的调色盘，橘红、绛紫、浅金层层晕染。 我们十个人就坐在楼栋门前的石阶上，看那片颜色一点点暗下去。风从山谷那边吹上来，凉凉的，带着山野的味道。 晚上，队员们围着一盏灯开备课会。一样一样清点教具和上课规划。\n\n窗外蛙声一片，偶尔传来几声狗吠。 我在日记本上写下第一行字：梅铺村的第一天，我们扫净了灰尘，也等到了天晴。明天，等孩子们来。 晚安，梅铺，明天见。"},{"n":"02","date":"7/6","wd":"周一","full":"2026 · 07 · 06","title":"见面","lead":"破冰、击鼓传花、你划我猜。一声「老师好」，种子落地。","cover":"assets/day/d02_01.jpg","photos":[["assets/day/d02_01.jpg","第一次把队旗撑开",1500,984],["assets/day/d02_02.jpg","镇里和村里的书记来看我们",1500,999],["assets/day/d02_03.jpg","孩子们一个一个站起来介绍自己",1080,723],["assets/day/d02_04.jpg","有人大方，有人红了脸",1080,717],["assets/day/d02_05.jpg","写着自己名字的桌牌",1080,723],["assets/day/d02_06.jpg","游戏环节，被点到的孩子",809,544],["assets/day/d02_07.jpg","把缠住的国旗重新升起来",1080,717],["assets/day/d02_08.jpg","黑板上画满了「拾光」",1080,723]],"text":"今天，拾光支教队真正落地生根，我们在这个雨后放晴的下午，与一群清澈的孩童相遇。 这不是一场简单的见面，而是一段美好缘分的序章。从紧张到放松，从陌生到相视一笑，破冰的旅程在我们心间悄然开启。我们正式向大家介绍了自己，青石镇张书记、梅铺村吴书记莅临慰问指导，暖心助力我们的支教活动。\n\n孩子们自我介绍时，那份纯真填满了整个教室——有的大方展示自我，有的羞红了脸却依然努力表达。在他们的声音里，我们听见了种子落地的声音，那是比夏日更绵长的希望，是在尘埃里静静待发的幼芽。 游戏环节点燃了这份温柔的互动。击鼓传花时，拿到花的孩子脸上既有紧张又有兴奋；你划我猜时，大家手舞足蹈的可爱模样，让笑声在屋檐下久久回荡。\n\n那一刻，笑声成了我们共同的语言，连接起每一颗跳动的心。 我们总在想，教育是什么？ 是孩子们或开朗或腼腆的笑，是声音像檐下风铃撞破气氛的薄冰； 是村委会那面耐心解开缠绕的国旗，那一抹红得以在风中自由呼吸的舒展； 是孩子们带着发自内心的笑容，在离别时刻对我们说出的那句充满期盼的“明天见“； 我想到舒婷曾说：“我如果爱你，绝不学痴情的鸟儿，为绿荫重复单调的歌曲。\n\n” 而我们，也不愿做那单纯的施予者。在这漫长的夏日里，我们互相照亮，彼此成就。 夜色已深，星光落在肩头 愿明日，光更强，风更柔"},{"n":"03","date":"7/7","wd":"周二","full":"2026 · 07 · 07","title":"开课","lead":"蝴蝶标本、光的七彩、安全课，午后在「拍拍操」里笑作一团。","cover":"assets/day/d03_05.jpg","photos":[["assets/day/d03_01.jpg","屏幕上的第一句「Hello」",523,717],["assets/day/d03_02.jpg","开课前调设备",556,722],["assets/day/d03_03.jpg","开课前把桌椅摆好",1079,719],["assets/day/d03_04.jpg","举起手，也举起作品",1079,720],["assets/day/d03_05.jpg","被夸到不好意思",1079,719],["assets/day/d03_06.jpg","一笔一笔跟着写",1079,720],["assets/day/d03_07.jpg","「七彩假期，拾光筑梦」",538,723],["assets/day/d03_08.jpg","放学后田坎上的水塘",1079,720],["assets/day/d03_09.jpg","画完最后一个格子",1079,719]],"text":"我们的课堂在孩子们好奇的注视中展开。 定格蝴蝶的斑斓，小赵老师带领孩子们在标本制作中给与它另一种展翅。大家屏住呼吸，固定蝴蝶轻薄的羽翼，在最细微的震颤中看见生命的壮丽；推开光科学的大门，小朱老师讲光的七彩，讲天空为何蓝得深邃，红得热烈，讲荧光为何别样生辉。\n\n原本晦涩的物理名词随着瓶中的液体折射流转，顺着孩子们的眼眸淌进心里。 当然，所有的自由都生长在安全的土壤之上。小王老师不厌其烦地夯实着安全的基石，那是让大家能放心飞翔的风。午后，小张老师带着大家在“拍拍操”里唤醒身体，在“数字抱团”中笑作一团。\n\n一句句口令漾开满屋笑的涟漪。 放学与孩子们一一告别后，队员们散步于田坎之上，看夕阳从远山落下，野花在河边舒展，这慢下来的时光，我们与梅铺村同频呼吸，欣赏自然的舒卷。 暮色四合，夕照萦空。 在每一个平凡的时刻，我们和孩子们共同在纯粹中成长。"},{"n":"04","date":"7/8","wd":"周三","full":"2026 · 07 · 08","title":"粮食安全主题日","lead":"二十四节气、插秧模拟、五谷丰收、膳食宝塔，唱《劳动最光荣》。","cover":"assets/day/d04_02.jpg","photos":[["assets/day/d04_01.jpg","主题日结束，所有人挤进一张照片",1079,717],["assets/day/d04_02.jpg","趣味插秧：把彩圈当田垄",1079,720],["assets/day/d04_03.jpg","粮食搬运，一篮一篮往回捡",1079,719],["assets/day/d04_04.jpg","课间在院子里跑",1080,811],["assets/day/d04_05.jpg","读卡片上的字",1079,720],["assets/day/d04_06.jpg","把作品举给老师看",1079,720],["assets/day/d04_07.jpg","桌上摊着孩子们的作品",1080,717],["assets/day/d04_08.jpg","手里的作品还没放下",1079,720]],"text":"时间在指缝间悄悄流淌，支教已经来到第四天。今天我们开展了“粮食安全·树立大食物观”主题活动日。以丰富多彩的课程和生动有趣的活动，把农耕智慧、劳动价值与关乎国家发展的粮食议题，带进孩子们的课堂。 第一堂课，我们从二十四节气开启学习。二十四节气是古人观察自然总结出的农耕时间表，春耕、夏耘、秋收、冬藏，什么时候播种、何时收割都藏在节气之中。\n\n通过小孙老师的讲解孩子们由此明白，每一粒粮食都顺应天时、历经劳作，来之不易，敬畏自然、珍惜粮食是代代相传的朴素智慧。 热闹的综合游戏紧随其后。在老师们的带领下，孩子们依次进行了播种模拟、趣味插秧、粮食搬运、光盘行动挑战、五谷丰收、膳食宝塔闯关等活动，在沉浸式游戏里完整体验粮食从田间走上餐桌的全过程，直观体会耕种辛劳，也初步了解均衡膳食的重要意义，让节约粮食不再只是一句口号。\n\n重头戏是下午的粮食安全主题宣讲会。小曾老师用通俗易懂的语言，向孩子们科普大食物观：保障吃饭问题不能只盯着主粮，要在守住耕地、稳固粮食基本盘的基础上，向草原、森林、江河湖海要食物，向动植物微生物要热量与蛋白，肉蛋奶、果蔬水产同样是重要食物来源。\n\n粮食安全是国之大者，中国人的饭碗要牢牢端在自己手中，树立大食物观、构建多元化食物供给体系，正是全方位筑牢食物安全防线的重要举措。 活动日接近尾声，小张老师带领孩子们一同唱响《劳动最光荣》。铿锵质朴的曲调，让大家感受劳动者的力量与喜悦，懂得丰足的餐桌，依靠着一代又一代人脚踏实地的耕耘。\n\n民以食为天，粮食安全连着万家灯火，关乎国家长治久安。我们希望借这次主题日，在孩童心底种下两颗种子：一是崇尚劳动、厉行节约；二是跳出单一认知，理解新时代粮食安全的丰富内涵。期待孩子们带着今天的收获，好好吃饭、尊重劳动，长大后共同守护大国粮仓。"},{"n":"05","date":"7/9","wd":"周四","full":"2026 · 07 · 09","title":"风雨骤起","lead":"台风「巴威」，全市托管机构停课，课程连夜重排。","cover":"assets/day/d05_04.jpg","photos":[["assets/day/d05_01.jpg","队旗下的全体",1500,1124],["assets/day/d05_02.jpg","孩子把刚摘的花递过来",1500,1004],["assets/day/d05_03.jpg","花挡不住的那张脸",1448,1086],["assets/day/d05_04.jpg","旗子在夕阳里",1266,846],["assets/day/d05_05.jpg","捧着一束花，也举起拳头",1266,846],["assets/day/d05_06.jpg","沿着田埂走回驻地",1270,846],["assets/day/d05_07.jpg","把被打乱的课重排一遍",1265,949],["assets/day/d05_08.jpg","台阶下的抱抱",792,1067]],"text":"支教的第五天，突如其来的台风“巴威”，让原本充满读书声的教室按下了暂停键。为保障孩子们安全，全市托管机构自7月9日上午起暂停课程。消息来得仓促，原先排定的课程、活动与期待，仿佛都要在一夜之间重新书写。 夜色渐浓，梅铺村的教室却始终亮着。临时会议匆忙召开，队员们围坐在桌前，将被打乱的课程重新编排，把家访、为村中老人拍照留念等计划一一纳入新的日程。\n\n纸页翻动，笔尖沙沙，大家在一件件新的事情中寻找新的秩序。直到凌晨，窗外仍是一片沉静，我们却已在灯下等来了清晨的第一缕微光。 本以为今日的波折已足够多，中午，一则新的消息再次抵达：镇里基地即将搬迁升级，硬件设施的改善将为后续活动解去燃眉之急。\n\n会议刚刚结束，新的会议又随即开始。命运似乎总喜欢在猝不及防处设下转折，而我们能做的，便是在每一次变化来临时，依旧握紧手中的笔，守住心中的方向。 台风改变了课程的节奏，却没有吹散我们奔赴梅铺的初衷。没有孩子们的课堂里，仍有为孩子们准备的课程；没有如期开展的活动中，仍有我们对乡村、对教育、对相遇的郑重回应。\n\n支教的意义，从不只在一堂课顺利结束的掌声里，也在计划被打乱后，依然愿意为下一次相见做好准备的深夜灯火中。 忙碌间隙，大家也完成了视频素材拍摄，将笑声、汗水与期待留在镜头里。夕阳西下，余晖映红了脸颊；夜色渐深，蛙声从田野间传来。带着一日的辗转与收获，给今天画上了圆满的句号。\n\n风雨会来，路也会有转弯。 但只要教室的灯还亮着，心中的那束光，便不会熄灭。"},{"n":"06","date":"7/10","wd":"周五","full":"2026 · 07 · 10","title":"一纸回响","lead":"登上极目新闻和湖北日报；同一天家访，给村里老人拍肖像。","cover":"assets/day/d06_03.jpg","photos":[["assets/day/d06_01.jpg","湖北日报客户端的推送",948,866],["assets/day/d06_02.jpg","极目新闻的报道",948,819],["assets/day/d06_03.jpg","阿婆笑得眼睛都弯了",1500,999],["assets/day/d06_04.jpg","镜头前有点拘谨的爷爷",1500,1000],["assets/day/d06_05.jpg","小卖部里的阿婆",1500,999],["assets/day/d06_06.jpg","梅铺小学的路牌",1266,846],["assets/day/d06_07.jpg","家访路上",1483,832],["assets/day/d06_08.jpg","推开一扇门",1267,713]],"text":"今天是来支教的第六天，也是因为台风停课的第二天，梅铺村的清晨却传来了一份格外明亮的消息：我们的支教故事登上了极目新闻和湖北日报。 屏幕上的文字，像一束穿过阴雨的光。那些整理材料的深夜、反复修改的字句、奔走忙碌的身影，忽然都有了回响。原来，认真走过的路不会白费；原来，我们在梅铺村的每一份努力，也正被更多人看见。\n\n短暂的欣喜过后，队员们带着几位同学的信息，踏上了家访的路。推开一扇门，便走近了一段沉默而真实的生活：简陋的屋舍里，爷爷与姑姑撑起日常，父亲常年在外务工。孩子的笑容依旧清澈，却让人更明白，有些成长并不总是被丰足托举。 家访的同时，我们走进村中，为老人拍下一张张肖像；镜头前，他们或许有些拘谨，却也在一句句问候里舒展笑意。\n\n我们想把岁月刻在脸上的故事留住，也想为这段相遇，留下一个温柔的注脚。 “麻绳专挑细处断，厄运偏寻苦命人。” 这句感慨落在心头，久久未散。我们无法替他们改变所有困境，却希望一次家访、一堂课、一句认真倾听，能让孩子知道：有人愿意走近他们，也有人相信他们的未来。\n\n这一天没有太多波澜。喜悦与牵挂交织在一起，像梅铺村傍晚的天色，温柔，却也带着一点沉静。 愿所有被生活暂时困住的孩子，都能在某个明亮的时刻，等来属于自己的光。"},{"n":"07","date":"7/11","wd":"周六","full":"2026 · 07 · 11","title":"教室换了使命","lead":"托管班基地改成台风应急安置点，课桌重新摆过。","cover":"assets/day/d07_01.jpg","photos":[["assets/day/d07_01.jpg","课桌重新摆过，教室成了安置点",1500,1124],["assets/day/d07_02.jpg","队长做的一桌饭",1500,1124]],"text":"因为“巴威”停课的第三天，梅铺村依旧安静。没有课堂上的欢声笑语，也没有孩子们奔跑的身影，生活仿佛慢了下来。 上午，一则紧急通知打破了平静。为应对台风可能带来的影响，爱心托管班基地临时改造为应急安置点，迎接周边居住条件较差的老人集中入住，为他们提供更加安全的避风场所。\n\n一张张课桌被重新摆放，一件件物资被整理归位，原本熟悉的教室有了新的使命。此刻，它不仅承载着孩子们的梦想，也成为守护老人平安的一方港湾。 支教，从来不只是站上讲台。课堂暂停了，可责任没有暂停；课程延期了，可守护仍在继续。当村庄需要时，我们愿意成为其中一份微小却坚定的力量。\n\n忙碌告一段落，队长精心准备的午餐和晚餐，为平淡的一天添上了一抹暖意。热气腾腾的饭菜驱散了连日备课与筹备的疲惫，也让远离校园的我们，在这个夏天多了一份家的味道。 风雨终会过去，而善意总会留下。 愿这间教室，既能装下孩子们琅琅的书声，也能在风雨来临时，为更多人点亮一盏安心的灯。"},{"n":"08–09","date":"7/12 — 7/13","wd":"周日—周一","full":"2026 · 07 · 12 — 13","title":"等待","lead":"改课件、对环节、每晚试讲。没有孩子的日子，反而更忙。","cover":"assets/day/d08_01.jpg","photos":[["assets/day/d08_01.jpg","雨停后的一道彩虹",1500,1125],["assets/day/d08_02.jpg","试讲，一遍一遍",1500,1004],["assets/day/d08_03.jpg","屏幕上的课程表改了又改",1500,1000]],"text":"因台风“巴威”影响，停课的日子仍在继续。梅铺村的教室少了孩子们清脆的问候声，也少了课堂上此起彼伏的欢笑声，往日热闹的空间，暂时归于安静。 但安静并不意味着停下。 趁着难得充裕的时间，队员们将更多精力投入到课程准备之中。一张张PPT被重新设计，一处处教学环节被反复推敲。\n\n从课堂内容到互动设计，从知识讲解到活动安排，大家不断调整、完善，只为等孩子们再次坐回教室时，能够带给他们更好的课堂体验。 每天夜晚，熟悉的灯光再次亮起。队员们围坐在一起，对第二天的课程进行试讲与演练。一遍遍模拟课堂，一次次提出建议，在不断修改中让课程变得更加生动，也让最初的想法逐渐变成真正适合孩子们的课堂。\n\n没有孩子们的日子，少了几分热闹，却多了一份沉淀；没有站上讲台的时刻，却依然在为下一次相遇积蓄力量。 窗外的风雨终会停歇，而我们也在这段等待里，把热爱写进每一堂课程，把期待藏进每一次准备。 待云开雨散，再见梅铺，再见孩子们。"},{"n":"10","date":"7/14","wd":"周二","full":"2026 · 07 · 14","title":"复课","lead":"比原计划提前，下午孩子们就回来了。剪纸、唱歌，教室重新热闹。","cover":"assets/day/d10_03.jpg","photos":[["assets/day/d10_01.jpg","剪纸课，纸屑落在桌上",1500,1124],["assets/day/d10_02.jpg","一个教一个",1265,949],["assets/day/d10_03.jpg","复课第一天的笑",1280,960],["assets/day/d10_04.jpg","「我在…很想你」的视频通话",1124,1500],["assets/day/d10_05.jpg","自己做的面具",1500,995]],"text":"今天是来蕲春县的第十天，梅铺村终于迎来了久违的好消息——今天下午，孩子们可以回到熟悉的教室，重新开启课堂。原定16日复课的安排提前到来，这份意外的惊喜，让等待已久的我们瞬间充满期待。 消息传来，队员们迅速召开会议，重新调整今明两日的课程安排。\n\n时间虽紧，准备却一刻未停。课程准备被重新翻阅，活动流程被再次梳理，大家在忙碌中为孩子们精心准备着这场久别后的重逢。 下午，沉寂多日的教室终于再次热闹起来。手工剪纸课上，孩子们用灵巧的小手裁剪出五彩的图案，纸张翻飞之间，童真的想象悄然绽放。随后，张老师带领大家唱起歌曲，清亮的歌声穿过教室，再次回荡在梅铺村的夏日午后。\n\n那一刻，熟悉的笑脸、清脆的歌声，让我们忽然感受到：这些日子里反复打磨的课件、无数次的课堂演练，都在这一刻有了意义。 风雨暂歇，课堂重启。一切都在朝着更好的方向前进。 愿这间小小的教室，继续见证孩子们的欢笑与成长。"},{"n":"11","date":"7/15","wd":"周三","full":"2026 · 07 · 15","title":"笑声渐满","lead":"严顺平老师专程赶来上了一堂科学课；下午体育课，操场活了。","cover":"assets/day/d11_01.jpg","photos":[["assets/day/d11_01.jpg","红横幅下的合影",1266,846],["assets/day/d11_02.jpg","「大学生社会实践基地」挂牌",1500,1000],["assets/day/d11_03.jpg","严顺平老师的科学课",1500,999],["assets/day/d11_04.jpg","体育课，圈成一个圆",633,476],["assets/day/d11_05.jpg","跑起来就停不下",632,473],["assets/day/d11_06.jpg","坐在台阶上的四个男孩",633,473],["assets/day/d11_07.jpg","抱着新书不肯撒手",797,721],["assets/day/d11_08.jpg","捐书之后",803,758],["assets/day/d11_09.jpg","和村镇领导聊乡村教育",632,473]],"text":"复课后的第二天，来到教室的孩子明显多了起来。熟悉的笑脸再次聚在一起，原本安静了几日的教室，又恢复了往日的生机。孩子们一句句清脆的“老师好”，也让我们的心情随着夏日的阳光一同明朗起来。 上午，曾老师带领孩子们走近中国桥梁之美。从赵州桥到港珠澳大桥，一座座桥梁不仅跨越山河，更凝聚着中国智慧。\n\n随后，孩子们用筷子和皮筋搭建属于自己的“小桥”，在一次次承重实验中感受科学与创造的魅力。另一堂心理课上，赵老师用温暖的话语引导大家认识爱、理解爱，也学会与自己的情绪温柔相处。 中午，又一份惊喜如约而至。严顺平老师百忙之中专程来到梅铺村，为孩子们带来一堂生动有趣的科学课堂，也为我们的支教工作给予了悉心指导。\n\n随后，团队与村镇领导共聚一堂，围绕乡村教育的发展深入交流，共同期待梅铺村教育拥有更加美好的未来。 下午，孩子们最期待的体育课如约而至。奔跑、欢笑、呐喊，久违的活力重新充满整个操场，也让这个夏天再次有了最鲜活的模样。 夜幕降临，一桌热气腾腾的饭菜驱散了一天的疲惫。\n\n雷队长亲自下厨，与严顺平老师、康凡导员围坐一桌，在欢声笑语中结束了充实而美好的一天。 课堂渐渐恢复了往日的模样，笑声也越来越多。我们相信，这个关于盛夏、关于梅铺、关于成长的故事，正在朝着更美好的方向缓缓铺展。"},{"n":"12","date":"7/16","wd":"周四","full":"2026 · 07 · 16","title":"眼中有光","lead":"护眼课、地质课的小火山、音乐课的《小美满》。","cover":"assets/day/d12_01.jpg","photos":[["assets/day/d12_01.jpg","对着镜头比心",1440,960],["assets/day/d12_02.jpg","课上分到的饮料",1268,844],["assets/day/d12_03.jpg","那杯粉色的是她的",1266,846],["assets/day/d12_04.jpg","两小只凑在一起",1266,846],["assets/day/d12_05.jpg","「小地质学家」课堂",1266,846],["assets/day/d12_06.jpg","护眼课，一起做眼保健操",1500,911]],"text":"今天，是我们来到梅铺村支教的第十二天。夏日的风轻轻掠过窗边，熟悉的教室里依旧回荡着孩子们清脆的问候声。在一堂堂课程、一阵阵欢笑中，我们陪伴着孩子们认识世界，也悄悄收藏着这个夏天的美好。 上午，吴老师带来了一堂生动的视力保护课。从认识眼睛的重要作用，到学习日常护眼小知识，孩子们认真聆听、积极互动，还和老师一起重温了正确的眼保健操。\n\n一双双小手随着节拍轻轻按压，一双双明亮的眼睛里，也多了一份对健康的珍视。我们希望，这份关于爱眼护眼的小小提醒，能够陪伴他们看见更广阔的世界。 随后，孙老师带领大家走进奇妙的地质课堂。从台风、地震到海底火山，原本陌生的自然现象，在通俗有趣的讲解中渐渐变得生动起来。\n\n当小苏打与白醋相遇，一场小小的“海底火山喷发”实验精彩上演。伴随着翻涌而出的泡沫，教室里响起一阵阵惊叹与欢呼。孩子们睁大眼睛，认真观察着实验的每一个变化，那份藏不住的好奇与求知欲，也让这个夏日的课堂充满了探索的光亮。 下午，完成作业辅导后，大家迎来了最期待的音乐课。\n\n熟悉的旋律缓缓响起，《小美满》的歌声在教室里轻轻流淌。老师与孩子们一同放声歌唱，清澈的童声交织着欢快的笑意，仿佛连窗外的风也放慢了脚步。那一刻，快乐不再只停留在课堂，而是随着歌声飞向远方，在梅铺村的天空久久回荡。 教育，或许正是在这样一个个平凡而温暖的日子里悄然发生。\n\n一次护眼知识的学习，一场关于地球奥秘的探索，一首共同唱起的歌曲，都在孩子们心中留下属于成长的印记。 愿每一双眼睛都始终闪烁着求知的光芒，愿每一颗童心都伴着歌声自由生长。这个关于盛夏、关于梅铺、关于成长的故事，也将在欢笑与陪伴中，继续缓缓书写。"},{"n":"13","date":"7/17","wd":"周五","full":"2026 · 07 · 17","title":"一面旗帜","lead":"第一次升旗；男生女生分开的「悄悄话」；下午手作显微镜。","cover":"assets/day/d13_01.jpg","photos":[["assets/day/d13_01.jpg","第一次升旗，全体敬礼",1500,1000],["assets/day/d13_02.jpg","旗杆下",1500,999],["assets/day/d13_03.jpg","系上红领巾",1500,999],["assets/day/d13_04.jpg","红领巾在风里",1500,1000],["assets/day/d13_05.jpg","举起自己做的小装置",1266,846],["assets/day/d13_06.jpg","拿着显微镜的小男孩",1500,999],["assets/day/d13_07.jpg","一起拼装",633,476],["assets/day/d13_08.jpg","一桌子成品",1266,846]],"text":"今天，是我们来到梅铺村支教的第十三天。清晨的阳光洒落校园，伴随着庄严的国歌声，五星红旗在孩子们的注视中缓缓升起。第一次升旗仪式，也让这个普通的夏日清晨，多了一份庄重与温暖。 当国旗迎风展开的那一刻，我们仿佛看见了孩子们眼中的光芒，也感受到肩上的责任与期待。\n\n每一个站在操场上的身影，都是正在成长的少年；每一张稚嫩的面庞，都藏着未来无限的可能。小小的升旗台，连接着孩子们与更广阔的世界，也承载着我们对他们成长的美好祝愿。 升旗仪式结束后，课堂继续展开。面对成长过程中那些悄然发生的变化，老师们带领孩子们开启了一场特别的“悄悄话”。\n\n男生和女生分别在老师的陪伴下，认识身体的变化，学习如何正确面对成长中的困惑。那些平时羞于表达的话题，在温暖而坦诚的交流中变得自然起来。我们希望，每一个孩子都能在理解自己、保护自己的过程中，更从容地走向成长。 上午的课程在悠扬的音乐声中缓缓落下帷幕。\n\n熟悉的旋律响起，孩子们与老师一起歌唱，笑容再次填满整个教室。歌声与夏日的风交织，也成为这个上午最温柔的注脚。 下午，赵老师带领孩子们走进奇妙的生物世界。从细胞的奥秘到生命的微观结构，原本遥远的科学知识，在课堂上变得触手可及。最令人惊喜的是，赵老师利用身边常见的材料，带领孩子们亲手制作简易显微镜。\n\n当孩子们透过镜片，第一次尝试观察微小世界时，眼神中满是惊奇与期待。那一刻，科学不再只是课本上的文字，而成为一扇通往未知的大门。 临近分别的日子越来越近，我们也更加珍惜与孩子们相处的每一刻。镜头记录下课堂上的认真、笑容里的灿烂，也记录下这个夏天里一段珍贵的相遇。\n\n愿孩子们始终怀揣探索世界的好奇，也愿那面迎风飘扬的旗帜，陪伴他们奔向更加辽阔的未来。"},{"n":"14","date":"7/18","wd":"周六","full":"2026 · 07 · 18","title":"纸短情长","lead":"绘本、明信片、给一年后的自己写信，还有一堂拼贴诗。","cover":"assets/day/d14_05.jpg","photos":[["assets/day/d14_01.jpg","清早的跳操",633,476],["assets/day/d14_02.jpg","伸到最高的那一下",632,473],["assets/day/d14_03.jpg","抽到的明信片",1266,846],["assets/day/d14_04.jpg","写给一年后的自己",1266,846],["assets/day/d14_05.jpg","写完了，举起来",1266,846],["assets/day/d14_06.jpg","分享会，抢着说",1500,999]],"text":"今天，是我们来到梅铺村支教的第十四天。相比往日多了几分热闹，今天的课堂浸润着浓浓的文学与艺术气息。一本书、一封信、一首诗，串联起孩子们纯真的心灵，也让这个盛夏多了一份关于表达与倾听的温柔。 上午，吴老师带领大家走进绘本《活了一百万次的猫》。\n\n故事里的相遇与离别、爱与自由，让孩子们随着情节时而欢笑、时而沉思。一本薄薄的绘本，承载着关于成长的思考，也让大家在故事中学会珍惜、学会爱，更懂得生命真正的意义。有些道理无需刻意讲述，它们会随着故事，悄悄落进孩子们的心里。 书香未散，一场特别的分享会接续展开。\n\n此前，我们向许多大学生征集了一张张写满真诚话语的明信片。课堂上，孩子们抽取这些来自远方的文字，认真回答那些跨越年龄与距离的问题。一张张明信片，像一座小小的桥梁，让大学生与孩子们完成了一场跨越时空的对话。不同的人生经历，在这一刻相互映照；不同年龄的心灵，也因为真诚而彼此靠近。\n\n随后，老师们向孩子们讲解了书信的格式。从称呼、问候到落款，一笔一画间，大家认真写下属于自己的第一封信。我们希望，在支教结束后的日子里，即使相隔千里，这一纸书信依然能够承载思念，让彼此始终保持联系。 课堂的最后，我们邀请孩子们写下一封寄给一年后自己的信。\n\n有人写下自己的梦想，有人记录今天的快乐，也有人悄悄写下心里的小烦恼。老师和孩子们围坐在一起，分享彼此的故事，也倾听彼此的心声。那些落在纸上的文字，不只是给未来的自己，更是这个夏天最真挚的纪念。 下午，蒋老师带来了一堂充满创意的拼贴诗课堂。孩子们翻阅报纸与杂志，从一张张纸页中寻找喜欢的词语，再将它们裁剪、拼贴，组成属于自己的诗歌。\n\n零散的文字，在孩子们天马行空的想象里重新生长；平凡的纸张，也因此拥有了新的生命。每一首诗，都藏着一个独一无二的故事；每一份作品，都映照着一颗纯净而鲜活的童心。 文字记录生活，也连接心灵；艺术表达情感，也点亮想象。愿孩子们始终保持阅读世界的热情，也始终拥有书写自己的勇气。\n\n期待未来的某一天，当他们再次打开今天写下的那封信时，依然会记得这个盛夏，记得梅铺村，记得这段彼此陪伴、共同成长的时光。"},{"n":"15","date":"7/19","wd":"周日","full":"2026 · 07 · 19","title":"草木有香","lead":"中医药主题日：认草药、写自己的《本草纲目》、做香囊。","cover":"assets/day/d15_03.jpg","photos":[["assets/day/d15_01.jpg","「白芷，根，气味芳香」",1266,846],["assets/day/d15_02.jpg","分好的药材，一人一格",1266,846],["assets/day/d15_03.jpg","闻香识药",632,473],["assets/day/d15_04.jpg","举着「炮制」卡片",1266,846],["assets/day/d15_05.jpg","装香囊",1266,846],["assets/day/d15_06.jpg","发到手里的那一个",1266,846],["assets/day/d15_07.jpg","「一叶知草木」",1266,846],["assets/day/d15_08.jpg","摊在桌上的药材",1266,846],["assets/day/d15_09.jpg","她挑中的那味药",1266,846]],"text":"今天，是我们来到梅铺村支教的第十五天，也是拾光支教队精心策划的中医药文化主题日。草木有灵，药香悠远。这个夏天，我们希望孩子们不仅认识一株株中草药，更能触摸中华优秀传统文化的脉搏，在一缕缕药香中读懂传承的意义。 上午，我们从蕲春最熟悉的名字——李时珍讲起。\n\n一部《本草纲目》，凝聚着这位医药大家毕生求索的智慧，也记录着中华民族对生命与自然的深刻理解。老师带领孩子们走近李时珍的故事，了解他辨药、识药、尝药的研究方法，也让大家明白，每一味草药背后，都藏着一段跨越千年的探索与坚守。 随后，王老师带领孩子们认识了十种常见的中草药。\n\n从艾草、薄荷到白芷、藿香，每一种草药都有属于自己的模样与气息。尤其当介绍到蕲春最具代表性的蕲艾时，孩子们眼中流露出的自豪，也让我们更加真切地感受到，家乡的文化早已悄然扎根在他们心里。 认识草药之后，课堂变成了一场妙趣横生的中医药探索之旅。孩子们化身一个个“小小中药师”，在“火眼金睛”中辨认草药外形，在“闻香识药”里感受不同草木的清香，又在“妙手抓药”中触摸每一种药材独特的纹理。\n\n看一看、闻一闻、摸一摸，原本停留在书本里的中医药知识，也随着一次次体验变得鲜活起来。欢笑声伴着阵阵药香，让整个教室都充满了探索的乐趣。 下午，是收获与创造的时刻。孩子们首先当了一回“小小李时珍”，根据上午学习的内容，认真编写属于自己的《本草纲目》。\n\n一页页稚嫩的笔迹，记录着他们眼中的草木世界，也记录着一天学习后的成长与收获。 随后，大家迎来了最期待的香囊制作环节。孩子们细心挑选自己喜欢的中草药，认真搭配、装填、系绳，一个个独一无二的香囊渐渐成形。有的希望它驱赶蚊虫，有的希望它安神助眠，也有的希望它能提神醒脑。\n\n大家捧着亲手制作的香囊，相互分享着自己的创意与心意，淡淡药香萦绕在教室里，也悄悄留在这个盛夏的记忆中。 文化的传承，从来不只是书本上的文字，更是一次亲身体验、一份动手实践、一缕萦绕鼻尖的草木清香。我们希望，这场关于中医药的相遇，能够在孩子们心中播下一颗热爱中华优秀传统文化的种子。\n\n愿未来的某一天，当他们再次闻到熟悉的药香时，依然会想起这个夏天，想起梅铺村，想起那段与草木相伴、与文化同行的美好时光"}];
+var DAYS=[{"n":"01","date":"7/5","wd":"周日","full":"2026 · 07 · 05","title":"抵达","lead":"雨里进村，扫净教室、烧火做饭，傍晚等来一整片火烧云。","cover":"assets/day/d01_03.jpg","photos":[["assets/day/d01_01.jpg","到村那天晚上，十个人的第一张合影",1265,949],["assets/day/d01_03.jpg","那天傍晚的火烧云",1500,1124],["assets/day/d01_04.jpg","有人举着手机拍天",1500,1123],["assets/day/d01_05.jpg","行李和编织袋卸在院子里",1500,1089],["assets/day/d01_06.jpg","第一顿饭是自己做的",1500,995],["assets/day/d01_07.jpg","十个碗，十双筷子",1500,1004],["assets/day/d01_08.jpg","村委会腾出来的宿舍",1500,1126],["assets/day/d01_09.jpg","队员围坐在一起核对课程",1270,905],["assets/day/d01_10.jpg","第二天要用的教室",1500,1125],["assets/day/d01_11.jpg","从车窗望出去的稻田",1500,810]],"text":"清晨七点，拾光支教队的队员们拖着行李箱，扛着装满教具的编织袋，从华农校园出发，经过两个小时车程和几段泥泞小路，大家抵达黄冈市梅铺村。天正下着雨，雨不大，细细密密，把远处的山都笼成淡灰色。空气里有股土腥味，混着草叶折断后散出来的气息。 一进村委给我们腾出来的屋子，队员们分头行动，整理床铺，打扫会议间，烧火做饭……忙到傍晚，雨停了。\n\n推开后门是一整片火烧的天空，好像被打翻的调色盘，橘红、绛紫、浅金层层晕染。 我们十个人就坐在楼栋门前的石阶上，看那片颜色一点点暗下去。风从山谷那边吹上来，凉凉的，带着山野的味道。 晚上，队员们围着一盏灯开备课会。一样一样清点教具和上课规划。\n\n窗外蛙声一片，偶尔传来几声狗吠。 我在日记本上写下第一行字：梅铺村的第一天，我们扫净了灰尘，也等到了天晴。明天，等孩子们来。 晚安，梅铺，明天见。"},{"n":"02","date":"7/6","wd":"周一","full":"2026 · 07 · 06","title":"见面","lead":"破冰、击鼓传花、你划我猜。一声「老师好」，种子落地。","cover":"assets/day/d02_01.jpg","photos":[["assets/day/d02_01.jpg","第一次把队旗撑开",1500,984],["assets/day/d02_02.jpg","镇里和村里的书记来看我们",1500,999],["assets/day/d02_03.jpg","孩子们一个一个站起来介绍自己",1080,723],["assets/day/d02_04.jpg","有人大方，有人红了脸",1080,717],["assets/day/d02_05.jpg","写着自己名字的桌牌",1080,723],["assets/day/d02_06.jpg","游戏环节，被点到的孩子",809,544],["assets/day/d02_07.jpg","把缠住的国旗重新升起来",1080,717],["assets/day/d02_08.jpg","黑板上画满了「拾光」",1080,723]],"text":"今天，拾光支教队真正落地生根，我们在这个雨后放晴的下午，与一群清澈的孩童相遇。 这不是一场简单的见面，而是一段美好缘分的序章。从紧张到放松，从陌生到相视一笑，破冰的旅程在我们心间悄然开启。我们正式向大家介绍了自己，青石镇张书记、梅铺村吴书记莅临慰问指导，暖心助力我们的支教活动。\n\n孩子们自我介绍时，那份纯真填满了整个教室——有的大方展示自我，有的羞红了脸却依然努力表达。在他们的声音里，我们听见了种子落地的声音，那是比夏日更绵长的希望，是在尘埃里静静待发的幼芽。 游戏环节点燃了这份温柔的互动。击鼓传花时，拿到花的孩子脸上既有紧张又有兴奋；你划我猜时，大家手舞足蹈的可爱模样，让笑声在屋檐下久久回荡。\n\n那一刻，笑声成了我们共同的语言，连接起每一颗跳动的心。 我们总在想，教育是什么？ 是孩子们或开朗或腼腆的笑，是声音像檐下风铃撞破气氛的薄冰； 是村委会那面耐心解开缠绕的国旗，那一抹红得以在风中自由呼吸的舒展； 是孩子们带着发自内心的笑容，在离别时刻对我们说出的那句充满期盼的“明天见“； 我想到舒婷曾说：“我如果爱你，绝不学痴情的鸟儿，为绿荫重复单调的歌曲。\n\n” 而我们，也不愿做那单纯的施予者。在这漫长的夏日里，我们互相照亮，彼此成就。 夜色已深，星光落在肩头 愿明日，光更强，风更柔"},{"n":"03","date":"7/7","wd":"周二","full":"2026 · 07 · 07","title":"开课","lead":"蝴蝶标本、光的七彩、安全课，午后在「拍拍操」里笑作一团。","cover":"assets/day/d03_05.jpg","photos":[["assets/day/d03_01.jpg","屏幕上的第一句「Hello」",523,717],["assets/day/d03_03.jpg","开课前把桌椅摆好",1079,719],["assets/day/d03_04.jpg","举起手，也举起作品",1079,720],["assets/day/d03_05.jpg","她主动向镜头展示",1079,719],["assets/day/d03_06.jpg","在标本旁写下自己的名字",1079,720],["assets/day/d03_07.jpg","体育课",538,723],["assets/day/d03_08.jpg","放学后田坎上的水塘",1079,720]],"text":"我们的课堂在孩子们好奇的注视中展开。 定格蝴蝶的斑斓，小赵老师带领孩子们在标本制作中给与它另一种展翅。大家屏住呼吸，固定蝴蝶轻薄的羽翼，在最细微的震颤中看见生命的壮丽；推开光科学的大门，小朱老师讲光的七彩，讲天空为何蓝得深邃，红得热烈，讲荧光为何别样生辉。\n\n原本晦涩的物理名词随着瓶中的液体折射流转，顺着孩子们的眼眸淌进心里。 当然，所有的自由都生长在安全的土壤之上。小王老师不厌其烦地夯实着安全的基石，那是让大家能放心飞翔的风。午后，小张老师带着大家在“拍拍操”里唤醒身体，在“数字抱团”中笑作一团。\n\n一句句口令漾开满屋笑的涟漪。 放学与孩子们一一告别后，队员们散步于田坎之上，看夕阳从远山落下，野花在河边舒展，这慢下来的时光，我们与梅铺村同频呼吸，欣赏自然的舒卷。 暮色四合，夕照萦空。 在每一个平凡的时刻，我们和孩子们共同在纯粹中成长。"},{"n":"04","date":"7/8","wd":"周三","full":"2026 · 07 · 08","title":"粮食安全主题日","lead":"二十四节气、插秧模拟、五谷丰收、膳食宝塔，唱《劳动最光荣》。","cover":"assets/day/d04_02.jpg","photos":[["assets/day/d04_01.jpg","主题日结束，所有人挤进一张照片",1079,717],["assets/day/d04_02.jpg","趣味插秧：把彩圈当田垄",1079,720],["assets/day/d04_03.jpg","粮食搬运，一篮一篮往回捡",1079,719],["assets/day/d04_04.jpg","课间在院子里跑",1080,811],["assets/day/d04_05.jpg","读卡片上的字",1079,720],["assets/day/d04_06.jpg","把作品举给老师看",1079,720]],"text":"时间在指缝间悄悄流淌，支教已经来到第四天。今天我们开展了“粮食安全·树立大食物观”主题活动日。以丰富多彩的课程和生动有趣的活动，把农耕智慧、劳动价值与关乎国家发展的粮食议题，带进孩子们的课堂。 第一堂课，我们从二十四节气开启学习。二十四节气是古人观察自然总结出的农耕时间表，春耕、夏耘、秋收、冬藏，什么时候播种、何时收割都藏在节气之中。\n\n通过小孙老师的讲解孩子们由此明白，每一粒粮食都顺应天时、历经劳作，来之不易，敬畏自然、珍惜粮食是代代相传的朴素智慧。 热闹的综合游戏紧随其后。在老师们的带领下，孩子们依次进行了播种模拟、趣味插秧、粮食搬运、光盘行动挑战、五谷丰收、膳食宝塔闯关等活动，在沉浸式游戏里完整体验粮食从田间走上餐桌的全过程，直观体会耕种辛劳，也初步了解均衡膳食的重要意义，让节约粮食不再只是一句口号。\n\n重头戏是下午的粮食安全主题宣讲会。小曾老师用通俗易懂的语言，向孩子们科普大食物观：保障吃饭问题不能只盯着主粮，要在守住耕地、稳固粮食基本盘的基础上，向草原、森林、江河湖海要食物，向动植物微生物要热量与蛋白，肉蛋奶、果蔬水产同样是重要食物来源。\n\n粮食安全是国之大者，中国人的饭碗要牢牢端在自己手中，树立大食物观、构建多元化食物供给体系，正是全方位筑牢食物安全防线的重要举措。 活动日接近尾声，小张老师带领孩子们一同唱响《劳动最光荣》。铿锵质朴的曲调，让大家感受劳动者的力量与喜悦，懂得丰足的餐桌，依靠着一代又一代人脚踏实地的耕耘。\n\n民以食为天，粮食安全连着万家灯火，关乎国家长治久安。我们希望借这次主题日，在孩童心底种下两颗种子：一是崇尚劳动、厉行节约；二是跳出单一认知，理解新时代粮食安全的丰富内涵。期待孩子们带着今天的收获，好好吃饭、尊重劳动，长大后共同守护大国粮仓。"},{"n":"05","date":"7/9","wd":"周四","full":"2026 · 07 · 09","title":"风雨骤起","lead":"台风「巴威」，全市托管机构停课，课程连夜重排。","cover":"assets/day/d05_04.jpg","photos":[["assets/day/d05_01.jpg","队旗下的全体",1500,1124],["assets/day/d05_02.jpg","孩子把刚摘的花递过来",1500,1004],["assets/day/d05_03.jpg","花挡不住的那张脸",1448,1086],["assets/day/d05_04.jpg","旗子在夕阳里",1266,846],["assets/day/d05_05.jpg","捧着一束花，也举起拳头",1266,846],["assets/day/d05_06.jpg","沿着田埂走回驻地",1270,846],["assets/day/d05_07.jpg","把被打乱的课重排一遍",1265,949],["assets/day/d05_08.jpg","一个结结实实的抱抱",1440,1080]],"text":"支教的第五天，突如其来的台风“巴威”，让原本充满读书声的教室按下了暂停键。为保障孩子们安全，全市托管机构自7月9日上午起暂停课程。消息来得仓促，原先排定的课程、活动与期待，仿佛都要在一夜之间重新书写。 夜色渐浓，梅铺村的教室却始终亮着。临时会议匆忙召开，队员们围坐在桌前，将被打乱的课程重新编排，把家访、为村中老人拍照留念等计划一一纳入新的日程。\n\n纸页翻动，笔尖沙沙，大家在一件件新的事情中寻找新的秩序。直到凌晨，窗外仍是一片沉静，我们却已在灯下等来了清晨的第一缕微光。 本以为今日的波折已足够多，中午，一则新的消息再次抵达：镇里基地即将搬迁升级，硬件设施的改善将为后续活动解去燃眉之急。\n\n会议刚刚结束，新的会议又随即开始。命运似乎总喜欢在猝不及防处设下转折，而我们能做的，便是在每一次变化来临时，依旧握紧手中的笔，守住心中的方向。 台风改变了课程的节奏，却没有吹散我们奔赴梅铺的初衷。没有孩子们的课堂里，仍有为孩子们准备的课程；没有如期开展的活动中，仍有我们对乡村、对教育、对相遇的郑重回应。\n\n支教的意义，从不只在一堂课顺利结束的掌声里，也在计划被打乱后，依然愿意为下一次相见做好准备的深夜灯火中。 忙碌间隙，大家也完成了视频素材拍摄，将笑声、汗水与期待留在镜头里。夕阳西下，余晖映红了脸颊；夜色渐深，蛙声从田野间传来。带着一日的辗转与收获，给今天画上了圆满的句号。\n\n风雨会来，路也会有转弯。 但只要教室的灯还亮着，心中的那束光，便不会熄灭。"},{"n":"06","date":"7/10","wd":"周五","full":"2026 · 07 · 10","title":"一纸回响","lead":"登上极目新闻和湖北日报；同一天家访，给村里老人拍肖像。","cover":"assets/day/d06_03.jpg","photos":[["assets/day/d06_03.jpg","阿婆笑得眼睛都弯了",1500,999],["assets/day/d06_04.jpg","镜头前有点拘谨的爷爷",1500,1000],["assets/day/d06_05.jpg","小卖部里的阿婆",1500,999],["assets/day/d06_06.jpg","梅铺小学的路牌",1266,846],["assets/day/d06_07.jpg","家访路上",1483,832],["assets/day/d06_08.jpg","推开一扇门",1267,713]],"text":"今天是来支教的第六天，也是因为台风停课的第二天，梅铺村的清晨却传来了一份格外明亮的消息：我们的支教故事登上了极目新闻和湖北日报。 屏幕上的文字，像一束穿过阴雨的光。那些整理材料的深夜、反复修改的字句、奔走忙碌的身影，忽然都有了回响。原来，认真走过的路不会白费；原来，我们在梅铺村的每一份努力，也正被更多人看见。\n\n短暂的欣喜过后，队员们带着几位同学的信息，踏上了家访的路。推开一扇门，便走近了一段沉默而真实的生活：简陋的屋舍里，爷爷与姑姑撑起日常，父亲常年在外务工。孩子的笑容依旧清澈，却让人更明白，有些成长并不总是被丰足托举。 家访的同时，我们走进村中，为老人拍下一张张肖像；镜头前，他们或许有些拘谨，却也在一句句问候里舒展笑意。\n\n我们想把岁月刻在脸上的故事留住，也想为这段相遇，留下一个温柔的注脚。 “麻绳专挑细处断，厄运偏寻苦命人。” 这句感慨落在心头，久久未散。我们无法替他们改变所有困境，却希望一次家访、一堂课、一句认真倾听，能让孩子知道：有人愿意走近他们，也有人相信他们的未来。\n\n这一天没有太多波澜。喜悦与牵挂交织在一起，像梅铺村傍晚的天色，温柔，却也带着一点沉静。 愿所有被生活暂时困住的孩子，都能在某个明亮的时刻，等来属于自己的光。"},{"n":"07","date":"7/11","wd":"周六","full":"2026 · 07 · 11","title":"教室换了使命","lead":"托管班基地改成台风应急安置点，课桌重新摆过。","cover":"assets/day/d07_01.jpg","photos":[["assets/day/d07_01.jpg","课桌重新摆过，教室成了安置点",1500,1124],["assets/day/d07_02.jpg","队长做的一桌饭",1500,1124]],"text":"因为“巴威”停课的第三天，梅铺村依旧安静。没有课堂上的欢声笑语，也没有孩子们奔跑的身影，生活仿佛慢了下来。 上午，一则紧急通知打破了平静。为应对台风可能带来的影响，爱心托管班基地临时改造为应急安置点，迎接周边居住条件较差的老人集中入住，为他们提供更加安全的避风场所。\n\n一张张课桌被重新摆放，一件件物资被整理归位，原本熟悉的教室有了新的使命。此刻，它不仅承载着孩子们的梦想，也成为守护老人平安的一方港湾。 支教，从来不只是站上讲台。课堂暂停了，可责任没有暂停；课程延期了，可守护仍在继续。当村庄需要时，我们愿意成为其中一份微小却坚定的力量。\n\n忙碌告一段落，队长精心准备的午餐和晚餐，为平淡的一天添上了一抹暖意。热气腾腾的饭菜驱散了连日备课与筹备的疲惫，也让远离校园的我们，在这个夏天多了一份家的味道。 风雨终会过去，而善意总会留下。 愿这间教室，既能装下孩子们琅琅的书声，也能在风雨来临时，为更多人点亮一盏安心的灯。"},{"n":"08–09","date":"7/12 — 7/13","wd":"周日—周一","full":"2026 · 07 · 12 — 13","title":"等待","lead":"改课件、对环节、每晚试讲。没有孩子的日子，反而更忙。","cover":"assets/day/d08_01.jpg","photos":[["assets/day/d08_01.jpg","雨停后的一道彩虹",1500,1125],["assets/day/d08_02.jpg","试讲，一遍一遍",1500,1004],["assets/day/d08_03.jpg","屏幕上的课程表改了又改",1500,1000]],"text":"因台风“巴威”影响，停课的日子仍在继续。梅铺村的教室少了孩子们清脆的问候声，也少了课堂上此起彼伏的欢笑声，往日热闹的空间，暂时归于安静。 但安静并不意味着停下。 趁着难得充裕的时间，队员们将更多精力投入到课程准备之中。一张张PPT被重新设计，一处处教学环节被反复推敲。\n\n从课堂内容到互动设计，从知识讲解到活动安排，大家不断调整、完善，只为等孩子们再次坐回教室时，能够带给他们更好的课堂体验。 每天夜晚，熟悉的灯光再次亮起。队员们围坐在一起，对第二天的课程进行试讲与演练。一遍遍模拟课堂，一次次提出建议，在不断修改中让课程变得更加生动，也让最初的想法逐渐变成真正适合孩子们的课堂。\n\n没有孩子们的日子，少了几分热闹，却多了一份沉淀；没有站上讲台的时刻，却依然在为下一次相遇积蓄力量。 窗外的风雨终会停歇，而我们也在这段等待里，把热爱写进每一堂课程，把期待藏进每一次准备。 待云开雨散，再见梅铺，再见孩子们。"},{"n":"10","date":"7/14","wd":"周二","full":"2026 · 07 · 14","title":"复课","lead":"比原计划提前，下午孩子们就回来了。剪纸、唱歌，教室重新热闹。","cover":"assets/day/d10_03.jpg","photos":[["assets/day/d10_01.jpg","剪纸课，纸屑落在桌上",1500,1124],["assets/day/d10_02.jpg","一个教一个",1265,949],["assets/day/d10_03.jpg","复课第一天的笑",1280,960],["assets/day/d10_05.jpg","自己做的面具",1500,995]],"text":"今天是来蕲春县的第十天，梅铺村终于迎来了久违的好消息——今天下午，孩子们可以回到熟悉的教室，重新开启课堂。原定16日复课的安排提前到来，这份意外的惊喜，让等待已久的我们瞬间充满期待。 消息传来，队员们迅速召开会议，重新调整今明两日的课程安排。\n\n时间虽紧，准备却一刻未停。课程准备被重新翻阅，活动流程被再次梳理，大家在忙碌中为孩子们精心准备着这场久别后的重逢。 下午，沉寂多日的教室终于再次热闹起来。手工剪纸课上，孩子们用灵巧的小手裁剪出五彩的图案，纸张翻飞之间，童真的想象悄然绽放。随后，张老师带领大家唱起歌曲，清亮的歌声穿过教室，再次回荡在梅铺村的夏日午后。\n\n那一刻，熟悉的笑脸、清脆的歌声，让我们忽然感受到：这些日子里反复打磨的课件、无数次的课堂演练，都在这一刻有了意义。 风雨暂歇，课堂重启。一切都在朝着更好的方向前进。 愿这间小小的教室，继续见证孩子们的欢笑与成长。"},{"n":"11","date":"7/15","wd":"周三","full":"2026 · 07 · 15","title":"笑声渐满","lead":"和科学家面对面聊了一堂课；下午体育课，操场活了。","cover":"assets/day/d11_01.jpg","photos":[["assets/day/d11_01.jpg","红横幅下的合影",1266,846],["assets/day/d11_02.jpg","「大学生社会实践基地」挂牌",1500,1000],["assets/day/d11_03.jpg","对话科学家",1500,999],["assets/day/d11_04.jpg","体育课，圈成一个圆",633,476],["assets/day/d11_06.jpg","坐在台阶上的四个男孩",633,473],["assets/day/d11_07.jpg","测试自己搭的桥",797,721],["assets/day/d11_09.jpg","和村镇领导聊乡村教育",632,473]],"text":"复课后的第二天，来到教室的孩子明显多了起来。熟悉的笑脸再次聚在一起，原本安静了几日的教室，又恢复了往日的生机。孩子们一句句清脆的“老师好”，也让我们的心情随着夏日的阳光一同明朗起来。 上午，曾老师带领孩子们走近中国桥梁之美。从赵州桥到港珠澳大桥，一座座桥梁不仅跨越山河，更凝聚着中国智慧。\n\n随后，孩子们用筷子和皮筋搭建属于自己的“小桥”，在一次次承重实验中感受科学与创造的魅力。另一堂心理课上，赵老师用温暖的话语引导大家认识爱、理解爱，也学会与自己的情绪温柔相处。 中午，又一份惊喜如约而至。严顺平老师百忙之中专程来到梅铺村，为孩子们带来一堂生动有趣的科学课堂，也为我们的支教工作给予了悉心指导。\n\n随后，团队与村镇领导共聚一堂，围绕乡村教育的发展深入交流，共同期待梅铺村教育拥有更加美好的未来。 下午，孩子们最期待的体育课如约而至。奔跑、欢笑、呐喊，久违的活力重新充满整个操场，也让这个夏天再次有了最鲜活的模样。 夜幕降临，一桌热气腾腾的饭菜驱散了一天的疲惫。\n\n雷队长亲自下厨，与严顺平老师、康凡导员围坐一桌，在欢声笑语中结束了充实而美好的一天。 课堂渐渐恢复了往日的模样，笑声也越来越多。我们相信，这个关于盛夏、关于梅铺、关于成长的故事，正在朝着更美好的方向缓缓铺展。"},{"n":"12","date":"7/16","wd":"周四","full":"2026 · 07 · 16","title":"眼中有光","lead":"护眼课、地质课的小火山、音乐课的《小美满》。","cover":"assets/day/d12_01.jpg","photos":[["assets/day/d12_01.jpg","对着镜头比心",1440,960],["assets/day/d12_02.jpg","火山爆发",1268,844],["assets/day/d12_03.jpg","粉色小火山",1266,846],["assets/day/d12_04.jpg","两小只凑在一起",1266,846],["assets/day/d12_05.jpg","「小地质学家」课堂",1266,846],["assets/day/d12_06.jpg","护眼课，一起做眼保健操",1500,911]],"text":"今天，是我们来到梅铺村支教的第十二天。夏日的风轻轻掠过窗边，熟悉的教室里依旧回荡着孩子们清脆的问候声。在一堂堂课程、一阵阵欢笑中，我们陪伴着孩子们认识世界，也悄悄收藏着这个夏天的美好。 上午，吴老师带来了一堂生动的视力保护课。从认识眼睛的重要作用，到学习日常护眼小知识，孩子们认真聆听、积极互动，还和老师一起重温了正确的眼保健操。\n\n一双双小手随着节拍轻轻按压，一双双明亮的眼睛里，也多了一份对健康的珍视。我们希望，这份关于爱眼护眼的小小提醒，能够陪伴他们看见更广阔的世界。 随后，孙老师带领大家走进奇妙的地质课堂。从台风、地震到海底火山，原本陌生的自然现象，在通俗有趣的讲解中渐渐变得生动起来。\n\n当小苏打与白醋相遇，一场小小的“海底火山喷发”实验精彩上演。伴随着翻涌而出的泡沫，教室里响起一阵阵惊叹与欢呼。孩子们睁大眼睛，认真观察着实验的每一个变化，那份藏不住的好奇与求知欲，也让这个夏日的课堂充满了探索的光亮。 下午，完成作业辅导后，大家迎来了最期待的音乐课。\n\n熟悉的旋律缓缓响起，《小美满》的歌声在教室里轻轻流淌。老师与孩子们一同放声歌唱，清澈的童声交织着欢快的笑意，仿佛连窗外的风也放慢了脚步。那一刻，快乐不再只停留在课堂，而是随着歌声飞向远方，在梅铺村的天空久久回荡。 教育，或许正是在这样一个个平凡而温暖的日子里悄然发生。\n\n一次护眼知识的学习，一场关于地球奥秘的探索，一首共同唱起的歌曲，都在孩子们心中留下属于成长的印记。 愿每一双眼睛都始终闪烁着求知的光芒，愿每一颗童心都伴着歌声自由生长。这个关于盛夏、关于梅铺、关于成长的故事，也将在欢笑与陪伴中，继续缓缓书写。"},{"n":"13","date":"7/17","wd":"周五","full":"2026 · 07 · 17","title":"一面旗帜","lead":"第一次升旗；男生女生分开的「悄悄话」；下午手作显微镜。","cover":"assets/day/d13_01.jpg","photos":[["assets/day/d13_01.jpg","第一次升旗，全体敬礼",1500,1000],["assets/day/d13_02.jpg","旗杆下",1500,999],["assets/day/d13_03.jpg","系上红领巾",1500,999],["assets/day/d13_04.jpg","红领巾在风里",1500,1000],["assets/day/d13_05.jpg","举起自己做的小装置",1266,846],["assets/day/d13_06.jpg","拿着显微镜的小男孩",1500,999],["assets/day/d13_07.jpg","一起拼装",633,476],["assets/day/d13_08.jpg","一桌子成品",1266,846]],"text":"今天，是我们来到梅铺村支教的第十三天。清晨的阳光洒落校园，伴随着庄严的国歌声，五星红旗在孩子们的注视中缓缓升起。第一次升旗仪式，也让这个普通的夏日清晨，多了一份庄重与温暖。 当国旗迎风展开的那一刻，我们仿佛看见了孩子们眼中的光芒，也感受到肩上的责任与期待。\n\n每一个站在操场上的身影，都是正在成长的少年；每一张稚嫩的面庞，都藏着未来无限的可能。小小的升旗台，连接着孩子们与更广阔的世界，也承载着我们对他们成长的美好祝愿。 升旗仪式结束后，课堂继续展开。面对成长过程中那些悄然发生的变化，老师们带领孩子们开启了一场特别的“悄悄话”。\n\n男生和女生分别在老师的陪伴下，认识身体的变化，学习如何正确面对成长中的困惑。那些平时羞于表达的话题，在温暖而坦诚的交流中变得自然起来。我们希望，每一个孩子都能在理解自己、保护自己的过程中，更从容地走向成长。 上午的课程在悠扬的音乐声中缓缓落下帷幕。\n\n熟悉的旋律响起，孩子们与老师一起歌唱，笑容再次填满整个教室。歌声与夏日的风交织，也成为这个上午最温柔的注脚。 下午，赵老师带领孩子们走进奇妙的生物世界。从细胞的奥秘到生命的微观结构，原本遥远的科学知识，在课堂上变得触手可及。最令人惊喜的是，赵老师利用身边常见的材料，带领孩子们亲手制作简易显微镜。\n\n当孩子们透过镜片，第一次尝试观察微小世界时，眼神中满是惊奇与期待。那一刻，科学不再只是课本上的文字，而成为一扇通往未知的大门。 临近分别的日子越来越近，我们也更加珍惜与孩子们相处的每一刻。镜头记录下课堂上的认真、笑容里的灿烂，也记录下这个夏天里一段珍贵的相遇。\n\n愿孩子们始终怀揣探索世界的好奇，也愿那面迎风飘扬的旗帜，陪伴他们奔向更加辽阔的未来。"},{"n":"14","date":"7/18","wd":"周六","full":"2026 · 07 · 18","title":"纸短情长","lead":"绘本、明信片、给一年后的自己写信，还有一堂拼贴诗。","cover":"assets/day/d14_05.jpg","photos":[["assets/day/d14_04.jpg","写给一年后的自己",1266,846],["assets/day/d14_05.jpg","写完了，举起来",1266,846],["assets/day/d15_04.jpg","拼贴诗展示",1266,846],["assets/day/d15_09.jpg","她的那首拼贴诗",1266,846],["assets/day/d15_05.jpg","明信片活动",1266,846],["assets/day/d15_06.jpg","发到手里的明信片",1266,846]],"text":"今天，是我们来到梅铺村支教的第十四天。相比往日多了几分热闹，今天的课堂浸润着浓浓的文学与艺术气息。一本书、一封信、一首诗，串联起孩子们纯真的心灵，也让这个盛夏多了一份关于表达与倾听的温柔。 上午，吴老师带领大家走进绘本《活了一百万次的猫》。\n\n故事里的相遇与离别、爱与自由，让孩子们随着情节时而欢笑、时而沉思。一本薄薄的绘本，承载着关于成长的思考，也让大家在故事中学会珍惜、学会爱，更懂得生命真正的意义。有些道理无需刻意讲述，它们会随着故事，悄悄落进孩子们的心里。 书香未散，一场特别的分享会接续展开。\n\n此前，我们向许多大学生征集了一张张写满真诚话语的明信片。课堂上，孩子们抽取这些来自远方的文字，认真回答那些跨越年龄与距离的问题。一张张明信片，像一座小小的桥梁，让大学生与孩子们完成了一场跨越时空的对话。不同的人生经历，在这一刻相互映照；不同年龄的心灵，也因为真诚而彼此靠近。\n\n随后，老师们向孩子们讲解了书信的格式。从称呼、问候到落款，一笔一画间，大家认真写下属于自己的第一封信。我们希望，在支教结束后的日子里，即使相隔千里，这一纸书信依然能够承载思念，让彼此始终保持联系。 课堂的最后，我们邀请孩子们写下一封寄给一年后自己的信。\n\n有人写下自己的梦想，有人记录今天的快乐，也有人悄悄写下心里的小烦恼。老师和孩子们围坐在一起，分享彼此的故事，也倾听彼此的心声。那些落在纸上的文字，不只是给未来的自己，更是这个夏天最真挚的纪念。 下午，蒋老师带来了一堂充满创意的拼贴诗课堂。孩子们翻阅报纸与杂志，从一张张纸页中寻找喜欢的词语，再将它们裁剪、拼贴，组成属于自己的诗歌。\n\n零散的文字，在孩子们天马行空的想象里重新生长；平凡的纸张，也因此拥有了新的生命。每一首诗，都藏着一个独一无二的故事；每一份作品，都映照着一颗纯净而鲜活的童心。 文字记录生活，也连接心灵；艺术表达情感，也点亮想象。愿孩子们始终保持阅读世界的热情，也始终拥有书写自己的勇气。\n\n期待未来的某一天，当他们再次打开今天写下的那封信时，依然会记得这个盛夏，记得梅铺村，记得这段彼此陪伴、共同成长的时光。"},{"n":"15","date":"7/19","wd":"周日","full":"2026 · 07 · 19","title":"草木有香","lead":"中医药主题日：认草药、写自己的《本草纲目》、做香囊。","cover":"assets/day/d15_03.jpg","photos":[["assets/day/d14_01.jpg","五禽戏教学",633,476],["assets/day/d14_02.jpg","五禽戏，伸到最高那一下",632,473],["assets/day/d15_01.jpg","「白芷，根，气味芳香」",1266,846],["assets/day/d15_02.jpg","分好的药材，一人一格",1266,846],["assets/day/d15_03.jpg","闻香识药",632,473],["assets/day/d14_03.jpg","草药手册",1266,846],["assets/day/d15_07.jpg","「一叶知草木」",1266,846],["assets/day/d15_08.jpg","摊在桌上的药材",1266,846],["assets/day/d14_06.jpg","中草药香囊展示",1500,999]],"text":"今天，是我们来到梅铺村支教的第十五天，也是拾光支教队精心策划的中医药文化主题日。草木有灵，药香悠远。这个夏天，我们希望孩子们不仅认识一株株中草药，更能触摸中华优秀传统文化的脉搏，在一缕缕药香中读懂传承的意义。 上午，我们从蕲春最熟悉的名字——李时珍讲起。\n\n一部《本草纲目》，凝聚着这位医药大家毕生求索的智慧，也记录着中华民族对生命与自然的深刻理解。老师带领孩子们走近李时珍的故事，了解他辨药、识药、尝药的研究方法，也让大家明白，每一味草药背后，都藏着一段跨越千年的探索与坚守。 随后，王老师带领孩子们认识了十种常见的中草药。\n\n从艾草、薄荷到白芷、藿香，每一种草药都有属于自己的模样与气息。尤其当介绍到蕲春最具代表性的蕲艾时，孩子们眼中流露出的自豪，也让我们更加真切地感受到，家乡的文化早已悄然扎根在他们心里。 认识草药之后，课堂变成了一场妙趣横生的中医药探索之旅。孩子们化身一个个“小小中药师”，在“火眼金睛”中辨认草药外形，在“闻香识药”里感受不同草木的清香，又在“妙手抓药”中触摸每一种药材独特的纹理。\n\n看一看、闻一闻、摸一摸，原本停留在书本里的中医药知识，也随着一次次体验变得鲜活起来。欢笑声伴着阵阵药香，让整个教室都充满了探索的乐趣。 下午，是收获与创造的时刻。孩子们首先当了一回“小小李时珍”，根据上午学习的内容，认真编写属于自己的《本草纲目》。\n\n一页页稚嫩的笔迹，记录着他们眼中的草木世界，也记录着一天学习后的成长与收获。 随后，大家迎来了最期待的香囊制作环节。孩子们细心挑选自己喜欢的中草药，认真搭配、装填、系绳，一个个独一无二的香囊渐渐成形。有的希望它驱赶蚊虫，有的希望它安神助眠，也有的希望它能提神醒脑。\n\n大家捧着亲手制作的香囊，相互分享着自己的创意与心意，淡淡药香萦绕在教室里，也悄悄留在这个盛夏的记忆中。 文化的传承，从来不只是书本上的文字，更是一次亲身体验、一份动手实践、一缕萦绕鼻尖的草木清香。我们希望，这场关于中医药的相遇，能够在孩子们心中播下一颗热爱中华优秀传统文化的种子。\n\n愿未来的某一天，当他们再次闻到熟悉的药香时，依然会想起这个夏天，想起梅铺村，想起那段与草木相伴、与文化同行的美好时光"}];
 var CARDS=[{"di":0,"n":"01","date":"7/5"},{"di":1,"n":"02","date":"7/6"},{"di":2,"n":"03","date":"7/7"},{"di":3,"n":"04","date":"7/8"},{"di":4,"n":"05","date":"7/9"},{"di":5,"n":"06","date":"7/10"},{"di":6,"n":"07","date":"7/11"},{"di":7,"n":"08","date":"7/12"},{"di":7,"n":"09","date":"7/13"},{"di":8,"n":"10","date":"7/14"},{"di":9,"n":"11","date":"7/15"},{"di":10,"n":"12","date":"7/16"},{"di":11,"n":"13","date":"7/17"},{"di":12,"n":"14","date":"7/18"},{"di":13,"n":"15","date":"7/19"}];
 
 /* ---------- 6. 十五天 · 日历与日视图 ---------- */
@@ -1682,7 +2350,7 @@ var CARDS=[{"di":0,"n":"01","date":"7/5"},{"di":1,"n":"02","date":"7/6"},{"di":2
          + '<span><span class="dc-t">' + d.title + '</span><span class="dc-d">' + c.date + '</span></span>'
          + '</span></button>';
   });
-  html += '<div class="cal-sum"><b>7.05 — 7.19</b><span>15 天 · 10 个人 · 100 张照片</span></div>';
+  html += '<div class="cal-sum"><b>7.05 — 7.19</b><span>15 天 · 11 名队员 · 90 张照片</span></div>';
   cal.innerHTML = html;
 
   /* 打开某一天 */
@@ -1938,6 +2606,7 @@ if ('IntersectionObserver' in window){
   <div class="al-stage" id="alStage">
     <div class="al-leaf n1" id="alLeaf"></div>
     <div class="al-flip" id="alFlip"></div>
+    <span class="al-turn" id="alTurn"></span>
     <span class="al-stamp">梅铺 · 2026.07</span>
   </div>
   <div class="al-cap"><span class="hw" id="alCap"></span></div>
@@ -1953,7 +2622,18 @@ if ('IntersectionObserver' in window){
   <button class="pg-mid" id="pgMid" aria-label="章节目录"><b id="pgNow">01</b><i id="pgTotal">/ 07</i><em id="pgName">开篇</em></button>
   <button class="pg" id="pgNext" aria-label="下一章">›</button>
 </div>
-<div class="curtain" id="curtain"></div>
+<div class="curtain" id="curtain" data-v="0" aria-hidden="true">
+  <span class="ct-b"></span>
+  <span class="ct-a"></span>
+  <span class="ct-iris"></span>
+  <span class="ct-beam"></span>
+  <span class="ct-seam"></span>
+  <span class="ct-bars"></span>
+  <span class="ct-ring"></span>
+  <span class="ct-bird"><svg viewBox="0 0 80 40" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M4 30C16 12 30 12 40 26M44 26C54 12 66 12 76 24"/></svg></span>
+  <b class="ct-num" id="ctNum">01</b>
+  <span class="ct-wn" id="ctWn">拾光 · 梅铺</span>
+</div>
 <div class="sheet" id="sheet">
   <div class="sheet-in">
     <div class="sheet-h"><span>章 节 目 录</span><button id="sheetClose" aria-label="关闭">×</button></div>
@@ -1991,10 +2671,8 @@ if ('IntersectionObserver' in window){
   document.body.classList.add('fp');
   var ft = document.querySelector('footer');
   if (ft && els[6]) els[6].appendChild(ft);
-  var stripEl = document.querySelector('.strip');
-  if (stripEl && els[5]) els[5].appendChild(stripEl);
   /* 屏模式下页面不滚动：屏蔽旧脚本的滚动逻辑 */
-  window.addEventListener('scroll', function(e){ e.stopImmediatePropagation(); }, {capture:true, passive:true});
+  window.addEventListener('scroll', function(e){ if (e.target && e.target.classList && e.target.classList.contains('fp-panel')) return; e.stopImmediatePropagation(); }, {capture:true, passive:true});
   els.forEach(function(el, i){
     if (!el) return;
     el.classList.add('fp-panel');
@@ -2018,7 +2696,7 @@ if ('IntersectionObserver' in window){
   function syncNav(){
     var id = SCENES[cur][0];
     nav.classList.remove('hide');
-    var wantDark = id === 'day';
+    var wantDark = false;
     if (nav.classList.contains('dark') !== wantDark) nav.classList.toggle('dark', wantDark);
     var links = nav.querySelectorAll('.nav-links a');
     for (var j = 0; j < links.length; j++){
@@ -2051,26 +2729,289 @@ if ('IntersectionObserver' in window){
     pager.classList.add('show');
     pager.classList.remove('down');
   }
-  function activate(i){
+  var decoSets = document.querySelectorAll('.dc-set');
+  els.forEach(function(el){
+    if (!el) return;
+    el.addEventListener('scroll', function(){
+      document.body.classList.toggle('dc-off', el.scrollTop > 18);
+    }, { passive:true });
+  });
+  var lastOn = -1;
+  /* 装饰跟着页面一起横移：新的一页从一侧滑进来，再落笔 */
+  function slideDeco(i, dir){
+    var d = dir || 1;
+    for (var q = 0; q < decoSets.length; q++){
+      var s = decoSets[q];
+      s._st = (s._st || 0) + 1;
+      (function(node, tk){
+        if (q === i){
+          node.classList.add('on');
+          node.style.opacity = '';
+          if (dir){
+            node.style.transition = 'none';
+            node.style.transform = 'translate3d(' + (d * 100) + 'vw,0,0)';
+            void node.offsetWidth;
+            requestAnimationFrame(function(){
+              if (tk !== node._st || !node.classList.contains('on')) return;
+              node.style.transition = '';
+              node.style.transform = 'translate3d(0,0,0)';
+            });
+          } else {
+            node.style.transition = '';
+            node.style.transform = '';
+          }
+        } else if (node.classList.contains('on')){
+          /* 旧的一页带着自己的图标一起滑走，滑完才熄掉 */
+          node.style.transition = '';
+          node.style.transform = 'translate3d(' + (-d * 100) + 'vw,0,0)';
+          setTimeout(function(){
+            if (tk !== node._st) return;
+            node.classList.remove('on');
+            node.style.transition = 'none';
+            node.style.transform = '';
+            void node.offsetWidth;
+            node.style.transition = '';
+          }, 960);
+        }
+      })(s, s._st);
+    }
+  }
+  function activate(i, dir){
+    var d = dir || 1;
     els.forEach(function(el, k){
       if (!el) return;
-      if (k !== i) el.classList.remove('sc-fresh');
-      el.classList.toggle('is-on', k === i);
+      el.classList.remove('sc-fresh');
+      var on = k === i;
+      el.classList.toggle('is-on', on);
+      if (on){
+        el.classList.remove('before', 'after');
+        return;
+      }
+      var side;
+      if (k === lastOn) side = d === -1 ? 'after' : 'before';   /* 旧页退场方向跟按键一致 */
+      else side = k < i ? 'before' : 'after';
+      el.classList.toggle('before', side === 'before');
+      el.classList.toggle('after', side === 'after');
     });
+    lastOn = i;
+    slideDeco(i, dir);
+    document.body.classList.remove('dc-off');
+    if (dir && inkLayer) inkLayer.style.opacity = '0';   /* 旧笔画跟着旧页一起退场 */
+    if (typeof drawChapter === 'function' && drawFor !== i){
+      if (dir) setTimeout(function(){ if (cur === i) drawChapter(i); }, 880);   /* 停稳了再落笔 */
+      else drawChapter(i);
+    }
     var el = els[i];
     if (el){
       el.scrollTop = 0;
       el.classList.remove('sc-fresh'); void el.offsetWidth; el.classList.add('sc-fresh');
-      if (el.id === 'gallery' && !albumSeen){ albumSeen = true; setTimeout(openAlbum, 520); }
+      var kids = el.querySelectorAll('.wrap > *');
+      for (var z = 0; z < kids.length; z++) kids[z].style.setProperty('--i', Math.min(z, 8));
+      document.documentElement.style.setProperty('--dp', i);
+      if (el.id === 'gallery' && !albumSeen){
+        albumSeen = true;
+        openAlbum();
+      }
     }
     mark(i);
+  }
+  /* ============ 画笔引擎：一条线把每一页的边框和图形画出来 ============ */
+  var NS = 'http://www.w3.org/2000/svg';
+  var inkLayer = document.getElementById('inkLayer');
+  var penDot = document.getElementById('penDot');
+  var drawTok = 0, sunReady = false, pen = null, drawFor = -1, strokePace = 150;
+  var REDUCE = window.matchMedia('(prefers-reduced-motion:reduce)').matches;
+  function VW(){ return document.documentElement.clientWidth || window.innerWidth; }
+  function VH(){ return document.documentElement.clientHeight || window.innerHeight; }
+  function dotTo(x, y){
+    if (!penDot) return;
+    penDot.style.transform = 'translate3d(' + x.toFixed(1) + 'px,' + y.toFixed(1) + 'px,0)';
+    penDot.style.opacity = '0';
+  }
+  function dotOff(){ if (penDot) penDot.style.opacity = '0'; }
+  function seg(dur, fn, tok){
+    return new Promise(function(res){
+      if (REDUCE || dur <= 0){ fn(1, 1); res(); return; }
+      var t0 = performance.now();
+      (function step(now){
+        if (tok !== undefined && tok !== drawTok){ res(); return; }
+        var k = Math.min(1, (now - t0) / dur);
+        fn(k < .5 ? 2 * k * k : 1 - Math.pow(-2 * k + 2, 2) / 2, k);
+        if (k < 1) requestAnimationFrame(step); else res();
+      })(performance.now());
+    });
+  }
+  function elScreen(el, len){
+    var pt = el.getPointAtLength(len), m = el.getScreenCTM();
+    return { x: pt.x * m.a + pt.y * m.c + m.e, y: pt.x * m.b + pt.y * m.d + m.f };
+  }
+  /* 手绘边框：从画面外带进来，绕着页面走一圈，末尾还回勾一下 */
+  function frameD(){
+    var W = VW(), H = VH();
+    var m = Math.max(11, Math.min(W, H) * .032);
+    var x2 = W - m, y2 = H - m;
+    return [
+      'M -34 ' + (H * .56).toFixed(1),
+      'C 60 ' + (H * .44).toFixed(1) + ' ' + (m + 16).toFixed(1) + ' ' + (m + 76).toFixed(1) + ' ' + m.toFixed(1) + ' ' + (m + 15).toFixed(1),
+      'Q ' + ((m + x2) / 2).toFixed(1) + ' ' + (m - 5).toFixed(1) + ' ' + (x2 - 9).toFixed(1) + ' ' + (m - 2).toFixed(1),
+      'Q ' + x2.toFixed(1) + ' ' + (m - 1).toFixed(1) + ' ' + x2.toFixed(1) + ' ' + (m + 17).toFixed(1),
+      'Q ' + (x2 - 2).toFixed(1) + ' ' + ((m + y2) / 2).toFixed(1) + ' ' + (x2 + 1).toFixed(1) + ' ' + (y2 - 11).toFixed(1),
+      'Q ' + x2.toFixed(1) + ' ' + y2.toFixed(1) + ' ' + (x2 - 17).toFixed(1) + ' ' + y2.toFixed(1),
+      'Q ' + (W * .5).toFixed(1) + ' ' + (y2 + 4).toFixed(1) + ' ' + (m + 19).toFixed(1) + ' ' + (y2 + 1).toFixed(1),
+      'Q ' + m.toFixed(1) + ' ' + y2.toFixed(1) + ' ' + m.toFixed(1) + ' ' + (y2 - 17).toFixed(1),
+      'Q ' + (m - 2).toFixed(1) + ' ' + (H * .5).toFixed(1) + ' ' + (m - 1).toFixed(1) + ' ' + (m + 28).toFixed(1),
+      'Q ' + m.toFixed(1) + ' ' + (m + 5).toFixed(1) + ' ' + (m + 13).toFixed(1) + ' ' + (m - 3).toFixed(1)
+    ].join(' ');
+  }
+  /* 两点之间的一笔：先贴到页边的白边里走，再拐到图形上，尽量不压字 */
+  function linkD(a, b){
+    var ex = (b.x < VW() / 2) ? 6 : VW() - 6;
+    var dy = b.y - a.y;
+    return 'M ' + a.x.toFixed(1) + ' ' + a.y.toFixed(1) +
+      ' C ' + ex.toFixed(1) + ' ' + (a.y + dy * .3).toFixed(1) +
+      ' ' + ex.toFixed(1) + ' ' + (b.y - dy * .3).toFixed(1) +
+      ' ' + b.x.toFixed(1) + ' ' + b.y.toFixed(1);
+  }
+  function inkPath(d, dur, w, tok){
+    return new Promise(function(res){
+      if (!inkLayer){ res({ x: 0, y: 0 }); return; }
+      var p = document.createElementNS(NS, 'path');
+      p.setAttribute('d', d);
+      p.setAttribute('fill', 'none');
+      p.setAttribute('stroke', 'currentColor');
+      p.setAttribute('stroke-width', w || 2.4);
+      p.setAttribute('stroke-linecap', 'round');
+      p.setAttribute('stroke-linejoin', 'round');
+      p.setAttribute('vector-effect', 'non-scaling-stroke');
+      if ((w || 2.4) < 2) p.setAttribute('stroke-opacity', '.55');
+      inkLayer.appendChild(p);
+      var L = 0;
+      try { L = p.getTotalLength(); } catch (e) { L = 260; }
+      p.style.strokeDasharray = L + ' 99999';
+      p.style.strokeDashoffset = L;
+      seg(dur, function(e){
+        p.style.strokeDashoffset = String(L * (1 - e));
+        try { var pt = p.getPointAtLength(L * e); dotTo(pt.x, pt.y); } catch (err) {}
+      }, tok).then(function(){
+        p.style.strokeDashoffset = '0';
+        var end = { x: 0, y: 0 };
+        try { var q = p.getPointAtLength(L); end = { x: q.x, y: q.y }; } catch (e2) {}
+        res(end);
+      });
+    });
+  }
+  /* 把一个 svg 里的每一笔按顺序画出来 */
+  function drawKids(svg, tok){
+    var kids = svg.querySelectorAll('path,circle,rect,line,polyline,ellipse');
+    var arr = [].slice.call(kids), i = 0;
+    function next(){
+      if (tok !== drawTok) return Promise.resolve(false);
+      if (i >= arr.length) return Promise.resolve(true);
+      var el = arr[i++], L = 0;
+      try { L = el.getTotalLength(); } catch (e) { L = 0; }
+      if (!L) return next();
+      if (el.getAttribute('stroke-dasharray')){
+        el.style.opacity = '0';
+        return seg(180, function(e){ el.style.opacity = String(e); }, tok)
+          .then(function(){ el.style.opacity = ''; return next(); });
+      }
+      var d = Math.max(55, Math.min(strokePace, L * .8));
+      el.style.strokeDasharray = L + ' 99999';
+      el.style.strokeDashoffset = L;
+      return seg(d, function(e){
+        el.style.strokeDashoffset = String(L * (1 - e));
+        try { var pt = elScreen(el, L * e); dotTo(pt.x, pt.y); } catch (err) {}
+      }, tok).then(function(){
+        el.style.strokeDasharray = '';
+        el.style.strokeDashoffset = '';
+        return next();
+      });
+    }
+    return next();
+  }
+  function resetDraw(){
+    if (inkLayer) inkLayer.textContent = '';
+    for (var k = 0; k < decoSets.length; k++) decoSets[k].classList.remove('drawn');
+    var all = document.querySelectorAll('.dc-set .ds');
+    for (var z = 0; z < all.length; z++){
+      all[z].classList.remove('in');
+      var kids = all[z].querySelectorAll('path,circle,rect,line,polyline,ellipse');
+      for (var y = 0; y < kids.length; y++){
+        kids[y].style.strokeDasharray = '';
+        kids[y].style.strokeDashoffset = '';
+        kids[y].style.opacity = '';
+      }
+    }
+    dotOff();
+  }
+  function quickPaint(i){
+    var set = decoSets[i];
+    var sun = document.querySelector('.dc-sun');
+    if (sun && !sunReady){ sun.classList.add('drawn'); sunReady = true; }
+    if (!set) return;
+    var svgs = set.querySelectorAll('.ds');
+    for (var k = 0; k < svgs.length; k++) svgs[k].classList.add('in');
+    if (inkLayer) inkLayer.textContent = '';
+    set.classList.add('drawn');
+  }
+  function drawChapter(i){
+    var tok = ++drawTok;
+    drawFor = i;
+    resetDraw();
+    if (inkLayer) inkLayer.style.opacity = '';
+    if (REDUCE){ quickPaint(i); return; }
+    var set = decoSets[i];
+    if (!set) return;
+    set.classList.add('on');
+    var svgs = [].slice.call(set.querySelectorAll('.ds')).filter(function(sv){
+      return getComputedStyle(sv).display !== 'none';
+    });
+    var totalStrokes = 0;
+    svgs.forEach(function(sv){ totalStrokes += sv.querySelectorAll('path,circle,rect,line,polyline,ellipse').length; });
+    strokePace = Math.max(60, Math.min(240, Math.round(1600 / Math.max(1, totalStrokes))));
+    var chain = Promise.resolve();
+    /* 1. 太阳只在第一次画出来，之后一直留着 */
+    if (!sunReady){
+      var sun = document.querySelector('.dc-sun');
+      if (sun){
+        chain = chain.then(function(){
+          if (tok !== drawTok) return;
+          var sn = sun.querySelectorAll('path,circle,rect,line,polyline,ellipse').length;
+          strokePace = Math.max(60, Math.min(200, Math.round(1100 / Math.max(1, sn))));
+          return drawKids(sun, tok).then(function(){
+            if (tok !== drawTok) return;
+            sun.classList.add('drawn');
+            sunReady = true;
+          });
+        });
+      }
+    }
+    /* 2. 不再画从页边引入的弧线，画笔直接在第一个图形上落笔 */
+    /* 3. 这一页的图形：逐个画，不画图标之间的连线 */
+    svgs.forEach(function(svg){
+      chain = chain.then(function(){
+        if (tok !== drawTok) return;
+        svg.classList.add('in');
+        var kids = svg.querySelectorAll('path,circle,rect,line,polyline,ellipse');
+        var target = null;
+        for (var k = 0; k < kids.length; k++){
+          try { target = elScreen(kids[k], 0); break; } catch (e) {}
+        }
+        if (target) pen = target;
+        return drawKids(svg, tok);
+      });
+    });
+    chain.then(function(){
+      if (tok !== drawTok) return;
+      set.classList.add('drawn');
+      dotOff();
+    });
   }
   function goTo(i){
     if (i < 0 || i >= SCENES.length || busy || i === cur) return;
     busy = true;
-    curtain.classList.add('on');
-    setTimeout(function(){ activate(i); }, 200);
-    setTimeout(function(){ curtain.classList.remove('on'); busy = false; }, 600);
+    activate(i, i > cur ? 1 : -1);   /* 整页横移，装饰跟着走 */
+    setTimeout(function(){ busy = false; }, 1240);
   }
   prevBtn.addEventListener('click', function(){ goTo(cur - 1); });
   nextBtn.addEventListener('click', function(){ goTo(cur + 1); });
@@ -2128,7 +3069,7 @@ if ('IntersectionObserver' in window){
 })();
 
 /* ---------- 12. 翻相册 ---------- */
-var SPREADS = [{"n": 1, "p": ["assets/photo13.jpg"], "c": "停课那几天，梅铺的云低得能碰到屋顶。"}, {"n": 1, "p": ["assets/photo04.jpg"], "c": "傍晚我们沿着水泥路往村里走。"}, {"n": 2, "p": ["assets/photo01.jpg", "assets/photo08.jpg"], "c": "走着走着，手里就被塞满了花。"}, {"n": 2, "p": ["assets/photo09.jpg", "assets/photo17.jpg"], "c": "孩子们带路，谁捡到旗子谁举。"}, {"n": 2, "p": ["assets/photo03.jpg", "assets/photo10.jpg"], "c": "课在下午，人中午就到齐了。"}, {"n": 1, "p": ["assets/photo16.jpg"], "c": "一点钟的院子，等上课的比老师还早。"}, {"n": 2, "p": ["assets/photo02.jpg", "assets/photo05.jpg"], "c": "真正上课的时候，反而拍得最少。"}, {"n": 2, "p": ["assets/photo19.jpg", "assets/photo21.jpg"], "c": "后来，相机架到了老人家门口。"}, {"n": 2, "p": ["assets/photo27.jpg", "assets/photo24.jpg"], "c": "路上遇见的，草帽压得很低。"}, {"n": 2, "p": ["assets/photo26.jpg", "assets/photo30.jpg"], "c": "小卖部的柜台，成了临时摄影棚。"}, {"n": 2, "p": ["assets/photo20.jpg", "assets/photo31.jpg"], "c": "拍完打印出来，再一份份送回去。"}, {"n": 2, "p": ["assets/photo15.jpg", "assets/photo18.jpg"], "c": "照片留下来了，村子还是那个村子。"}, {"n": 0, "p": [], "c": "翻完了，下面可以自己慢慢看。"}];
+var SPREADS = [{"n": 1, "p": ["assets/photo13.jpg"], "c": "停课那几天，梅铺的云低得能碰到屋顶。"}, {"n": 1, "p": ["assets/photo04.jpg"], "c": "傍晚我们沿着水泥路往村里走。"}, {"n": 2, "p": ["assets/photo01.jpg", "assets/photo08.jpg"], "c": "走着走着，手里就被塞满了花。"}, {"n": 2, "p": ["assets/photo09.jpg", "assets/photo17.jpg"], "c": "孩子们带路，谁捡到旗子谁举。"}, {"n": 2, "p": ["assets/photo03.jpg", "assets/photo10.jpg"], "c": "课在下午，个别孩子早早就到了。"}, {"n": 1, "p": ["assets/photo16.jpg"], "c": "一点钟的院子，等上课的比老师还早。"}, {"n": 2, "p": ["assets/photo02.jpg", "assets/photo05.jpg"], "c": "真正上课的时候，反而拍得最少。"}, {"n": 2, "p": ["assets/photo19.jpg", "assets/photo21.jpg"], "c": "后来，相机架到了老人家门口。"}, {"n": 2, "p": ["assets/photo27.jpg", "assets/photo24.jpg"], "c": "路上遇见的，草帽压得很低。"}, {"n": 2, "p": ["assets/photo26.jpg", "assets/photo30.jpg"], "c": "小卖部的柜台，成了临时摄影棚。"}, {"n": 2, "p": ["assets/photo20.jpg", "assets/photo31.jpg"], "c": "拍完打印出来，再一份份送回去。"}, {"n": 2, "p": ["assets/photo15.jpg", "assets/photo18.jpg"], "c": "照片留下来了，村子还是那个村子。"}, {"n": 0, "p": [], "c": "翻完了，下面可以自己慢慢看。"}];
 var albumEl = document.getElementById('album');
 var alLeaf = document.getElementById('alLeaf');
 var alCap = document.getElementById('alCap');
@@ -2138,6 +3079,22 @@ var alIdx = 0, alTimer = null, albumSeen = false;
 
 alDots.innerHTML = SPREADS.map(function(){ return '<i></i>'; }).join('');
 
+/* 相册背景里的光尘 */
+(function(){
+  var stage = document.getElementById('alStage');
+  if (!stage) return;
+  for (var i = 0; i < 9; i++){
+    var m = document.createElement('span');
+    m.className = 'al-mote';
+    m.style.left = (8 + Math.random() * 84).toFixed(1) + '%';
+    m.style.top = (20 + Math.random() * 70).toFixed(1) + '%';
+    m.style.animationDelay = (Math.random() * 9).toFixed(1) + 's';
+    m.style.animationDuration = (7 + Math.random() * 6).toFixed(1) + 's';
+    m.style.opacity = (0.35 + Math.random() * 0.5).toFixed(2);
+    stage.appendChild(m);
+  }
+})();
+
 function alPaint(){
   var s = SPREADS[alIdx];
   var n = s.p.length || 1;
@@ -2145,7 +3102,10 @@ function alPaint(){
   if (s.p.length){
     alLeaf.innerHTML = s.p.map(function(src, i){
       var r = ((i % 2 ? 1 : -1) * (0.7 + Math.random() * 0.7)).toFixed(2);
-      return '<figure class="al-shot" style="--r:' + r + 'deg"><img src="' + src + '" alt=""></figure>';
+      var fx = (i % 2 ? 1 : -1);
+      var kz = (1.07 + Math.random() * 0.06).toFixed(3);
+      return '<figure class="al-shot" style="--r:' + r + 'deg;--fx:' + fx + ';--kz:' + kz + '">' +
+             '<img src="' + src + '" alt=""></figure>';
     }).join('');
   } else {
     alLeaf.innerHTML = '';
@@ -2154,7 +3114,7 @@ function alPaint(){
   Array.prototype.forEach.call(s.c, function(ch, i){
     var sp = document.createElement('span');
     sp.textContent = ch;
-    sp.style.animationDelay = (140 + i * 46) + 'ms';
+    sp.style.animationDelay = (80 + i * 32) + 'ms';
     alCap.appendChild(sp);
   });
   var pen = document.createElement('span');
@@ -2162,6 +3122,8 @@ function alPaint(){
   alCap.appendChild(pen);
   Array.prototype.forEach.call(alDots.children, function(d, i){ d.classList.toggle('on', i === alIdx); });
   alFlip.classList.remove('go'); void alFlip.offsetWidth; alFlip.classList.add('go');
+  var alTurn = document.getElementById('alTurn');
+  if (alTurn){ alTurn.classList.remove('go'); void alTurn.offsetWidth; alTurn.classList.add('go'); }
 }
 
 function alStop(){
@@ -2177,7 +3139,7 @@ function alGo(i){
   if (i >= SPREADS.length){ alStop(); return; }
   alIdx = i;
   alPaint();
-  alTimer = setTimeout(function(){ alGo(alIdx + 1); }, 3300);
+  alTimer = setTimeout(function(){ alGo(alIdx + 1); }, 3400);
 }
 
 function openAlbum(){
@@ -2309,5 +3271,34 @@ document.addEventListener('keydown', function(e){
     <img src="assets/day/d15_08.jpg" alt="" loading="lazy" decoding="async">
     <img src="assets/day/d15_09.jpg" alt="" loading="lazy" decoding="async">
   </div>
+
+<script>
+(function(){
+  var bgm = document.getElementById('bgm');
+  var btn = document.getElementById('musicBtn');
+  if(!bgm || !btn) return;
+  var started = false;
+  bgm.volume = 0.45;
+  function tryStart(){
+    if(started) return;
+    started = true;
+    var p = bgm.play();
+    if(p && p.then){ p.then(function(){ btn.classList.add('playing'); },
+      function(){ btn.classList.remove('playing'); }); }
+  }
+  btn.addEventListener('click', function(e){
+    e.stopPropagation();
+    if(bgm.paused){
+      var p = bgm.play();
+      if(p && p.then){ p.then(function(){ btn.classList.add('playing'); }, function(){}); }
+    }else{
+      bgm.pause(); btn.classList.remove('playing');
+    }
+  });
+  document.addEventListener('pointerdown', tryStart);
+  bgm.addEventListener('play', function(){ btn.classList.add('playing'); });
+  bgm.addEventListener('error', function(){ btn.style.display = 'none'; });
+})();
+</script>
 </body>
 </html>
