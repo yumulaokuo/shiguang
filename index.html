@@ -1387,7 +1387,7 @@ body.fp .fp-panel.is-on .shot{animation:shotRise .8s var(--ease) both;animation-
 </style>
 </head>
 <body class="locked hold">
-<audio id="bgm" src="assets/bgm.mp3" loop preload="none"></audio>
+<audio id="bgm" src="assets/bgm.mp3" loop preload="metadata" playsinline></audio>
 <button class="music-btn" id="musicBtn" type="button" title="背景音乐：一直很安静（弦乐）" aria-label="背景音乐开关">
   <span class="note">♪</span>
   <span class="eq" aria-hidden="true"><i></i><i></i><i></i></span>
@@ -2379,7 +2379,7 @@ var CARDS=[{"di":0,"n":"01","date":"7/5"},{"di":1,"n":"02","date":"7/6"},{"di":2
     h += '<div class="dv-photos">';
     d.photos.forEach(function(p, i){
       h += '<figure class="dv-photo"><div class="media" role="button" tabindex="0" data-i="' + i + '" aria-label="查看大图：' + p[1] + '">'
-        + '<img src="' + p[0] + '" width="' + p[2] + '" height="' + p[3] + '" alt="' + p[1] + '" loading="lazy"><span class="peek">↗</span></div>'
+        + '<img src="' + p[0] + '" width="' + p[2] + '" height="' + p[3] + '" alt="' + p[1] + '" loading="eager" decoding="async"><span class="peek">↗</span></div>'
         + '<figcaption><span class="cap-title">' + p[1] + '</span><span class="cap-sub">' + d.date + '</span></figcaption></figure>';
     });
     h += '</div>';
@@ -3184,133 +3184,134 @@ document.addEventListener('keydown', function(e){
 </script>
 
   <!-- 静态图片清单：让发布打包把 assets/day 全量带上（页面上不显示） -->
-  <div id="assetManifest" hidden aria-hidden="true">
-    <img src="assets/day/d01_01.jpg" alt="" loading="lazy" decoding="async">
-    <img src="assets/day/d01_02.jpg" alt="" loading="lazy" decoding="async">
-    <img src="assets/day/d01_03.jpg" alt="" loading="lazy" decoding="async">
-    <img src="assets/day/d01_04.jpg" alt="" loading="lazy" decoding="async">
-    <img src="assets/day/d01_05.jpg" alt="" loading="lazy" decoding="async">
-    <img src="assets/day/d01_06.jpg" alt="" loading="lazy" decoding="async">
-    <img src="assets/day/d01_07.jpg" alt="" loading="lazy" decoding="async">
-    <img src="assets/day/d01_08.jpg" alt="" loading="lazy" decoding="async">
-    <img src="assets/day/d01_09.jpg" alt="" loading="lazy" decoding="async">
-    <img src="assets/day/d01_10.jpg" alt="" loading="lazy" decoding="async">
-    <img src="assets/day/d01_11.jpg" alt="" loading="lazy" decoding="async">
-    <img src="assets/day/d02_01.jpg" alt="" loading="lazy" decoding="async">
-    <img src="assets/day/d02_02.jpg" alt="" loading="lazy" decoding="async">
-    <img src="assets/day/d02_03.jpg" alt="" loading="lazy" decoding="async">
-    <img src="assets/day/d02_04.jpg" alt="" loading="lazy" decoding="async">
-    <img src="assets/day/d02_05.jpg" alt="" loading="lazy" decoding="async">
-    <img src="assets/day/d02_06.jpg" alt="" loading="lazy" decoding="async">
-    <img src="assets/day/d02_07.jpg" alt="" loading="lazy" decoding="async">
-    <img src="assets/day/d02_08.jpg" alt="" loading="lazy" decoding="async">
-    <img src="assets/day/d03_01.jpg" alt="" loading="lazy" decoding="async">
-    <img src="assets/day/d03_02.jpg" alt="" loading="lazy" decoding="async">
-    <img src="assets/day/d03_03.jpg" alt="" loading="lazy" decoding="async">
-    <img src="assets/day/d03_04.jpg" alt="" loading="lazy" decoding="async">
-    <img src="assets/day/d03_05.jpg" alt="" loading="lazy" decoding="async">
-    <img src="assets/day/d03_06.jpg" alt="" loading="lazy" decoding="async">
-    <img src="assets/day/d03_07.jpg" alt="" loading="lazy" decoding="async">
-    <img src="assets/day/d03_08.jpg" alt="" loading="lazy" decoding="async">
-    <img src="assets/day/d03_09.jpg" alt="" loading="lazy" decoding="async">
-    <img src="assets/day/d04_01.jpg" alt="" loading="lazy" decoding="async">
-    <img src="assets/day/d04_02.jpg" alt="" loading="lazy" decoding="async">
-    <img src="assets/day/d04_03.jpg" alt="" loading="lazy" decoding="async">
-    <img src="assets/day/d04_04.jpg" alt="" loading="lazy" decoding="async">
-    <img src="assets/day/d04_05.jpg" alt="" loading="lazy" decoding="async">
-    <img src="assets/day/d04_06.jpg" alt="" loading="lazy" decoding="async">
-    <img src="assets/day/d04_07.jpg" alt="" loading="lazy" decoding="async">
-    <img src="assets/day/d04_08.jpg" alt="" loading="lazy" decoding="async">
-    <img src="assets/day/d05_01.jpg" alt="" loading="lazy" decoding="async">
-    <img src="assets/day/d05_02.jpg" alt="" loading="lazy" decoding="async">
-    <img src="assets/day/d05_03.jpg" alt="" loading="lazy" decoding="async">
-    <img src="assets/day/d05_04.jpg" alt="" loading="lazy" decoding="async">
-    <img src="assets/day/d05_05.jpg" alt="" loading="lazy" decoding="async">
-    <img src="assets/day/d05_06.jpg" alt="" loading="lazy" decoding="async">
-    <img src="assets/day/d05_07.jpg" alt="" loading="lazy" decoding="async">
-    <img src="assets/day/d05_08.jpg" alt="" loading="lazy" decoding="async">
-    <img src="assets/day/d06_01.jpg" alt="" loading="lazy" decoding="async">
-    <img src="assets/day/d06_02.jpg" alt="" loading="lazy" decoding="async">
-    <img src="assets/day/d06_03.jpg" alt="" loading="lazy" decoding="async">
-    <img src="assets/day/d06_04.jpg" alt="" loading="lazy" decoding="async">
-    <img src="assets/day/d06_05.jpg" alt="" loading="lazy" decoding="async">
-    <img src="assets/day/d06_06.jpg" alt="" loading="lazy" decoding="async">
-    <img src="assets/day/d06_07.jpg" alt="" loading="lazy" decoding="async">
-    <img src="assets/day/d06_08.jpg" alt="" loading="lazy" decoding="async">
-    <img src="assets/day/d07_01.jpg" alt="" loading="lazy" decoding="async">
-    <img src="assets/day/d07_02.jpg" alt="" loading="lazy" decoding="async">
-    <img src="assets/day/d08_01.jpg" alt="" loading="lazy" decoding="async">
-    <img src="assets/day/d08_02.jpg" alt="" loading="lazy" decoding="async">
-    <img src="assets/day/d08_03.jpg" alt="" loading="lazy" decoding="async">
-    <img src="assets/day/d10_01.jpg" alt="" loading="lazy" decoding="async">
-    <img src="assets/day/d10_02.jpg" alt="" loading="lazy" decoding="async">
-    <img src="assets/day/d10_03.jpg" alt="" loading="lazy" decoding="async">
-    <img src="assets/day/d10_04.jpg" alt="" loading="lazy" decoding="async">
-    <img src="assets/day/d10_05.jpg" alt="" loading="lazy" decoding="async">
-    <img src="assets/day/d11_01.jpg" alt="" loading="lazy" decoding="async">
-    <img src="assets/day/d11_02.jpg" alt="" loading="lazy" decoding="async">
-    <img src="assets/day/d11_03.jpg" alt="" loading="lazy" decoding="async">
-    <img src="assets/day/d11_04.jpg" alt="" loading="lazy" decoding="async">
-    <img src="assets/day/d11_05.jpg" alt="" loading="lazy" decoding="async">
-    <img src="assets/day/d11_06.jpg" alt="" loading="lazy" decoding="async">
-    <img src="assets/day/d11_07.jpg" alt="" loading="lazy" decoding="async">
-    <img src="assets/day/d11_08.jpg" alt="" loading="lazy" decoding="async">
-    <img src="assets/day/d11_09.jpg" alt="" loading="lazy" decoding="async">
-    <img src="assets/day/d12_01.jpg" alt="" loading="lazy" decoding="async">
-    <img src="assets/day/d12_02.jpg" alt="" loading="lazy" decoding="async">
-    <img src="assets/day/d12_03.jpg" alt="" loading="lazy" decoding="async">
-    <img src="assets/day/d12_04.jpg" alt="" loading="lazy" decoding="async">
-    <img src="assets/day/d12_05.jpg" alt="" loading="lazy" decoding="async">
-    <img src="assets/day/d12_06.jpg" alt="" loading="lazy" decoding="async">
-    <img src="assets/day/d13_01.jpg" alt="" loading="lazy" decoding="async">
-    <img src="assets/day/d13_02.jpg" alt="" loading="lazy" decoding="async">
-    <img src="assets/day/d13_03.jpg" alt="" loading="lazy" decoding="async">
-    <img src="assets/day/d13_04.jpg" alt="" loading="lazy" decoding="async">
-    <img src="assets/day/d13_05.jpg" alt="" loading="lazy" decoding="async">
-    <img src="assets/day/d13_06.jpg" alt="" loading="lazy" decoding="async">
-    <img src="assets/day/d13_07.jpg" alt="" loading="lazy" decoding="async">
-    <img src="assets/day/d13_08.jpg" alt="" loading="lazy" decoding="async">
-    <img src="assets/day/d14_01.jpg" alt="" loading="lazy" decoding="async">
-    <img src="assets/day/d14_02.jpg" alt="" loading="lazy" decoding="async">
-    <img src="assets/day/d14_03.jpg" alt="" loading="lazy" decoding="async">
-    <img src="assets/day/d14_04.jpg" alt="" loading="lazy" decoding="async">
-    <img src="assets/day/d14_05.jpg" alt="" loading="lazy" decoding="async">
-    <img src="assets/day/d14_06.jpg" alt="" loading="lazy" decoding="async">
-    <img src="assets/day/d15_01.jpg" alt="" loading="lazy" decoding="async">
-    <img src="assets/day/d15_02.jpg" alt="" loading="lazy" decoding="async">
-    <img src="assets/day/d15_03.jpg" alt="" loading="lazy" decoding="async">
-    <img src="assets/day/d15_04.jpg" alt="" loading="lazy" decoding="async">
-    <img src="assets/day/d15_05.jpg" alt="" loading="lazy" decoding="async">
-    <img src="assets/day/d15_06.jpg" alt="" loading="lazy" decoding="async">
-    <img src="assets/day/d15_07.jpg" alt="" loading="lazy" decoding="async">
-    <img src="assets/day/d15_08.jpg" alt="" loading="lazy" decoding="async">
-    <img src="assets/day/d15_09.jpg" alt="" loading="lazy" decoding="async">
-  </div>
+  <style id="assetManifest" hidden>
+.am000{background-image:url("assets/day/d01_01.jpg")}
+.am001{background-image:url("assets/day/d01_02.jpg")}
+.am002{background-image:url("assets/day/d01_03.jpg")}
+.am003{background-image:url("assets/day/d01_04.jpg")}
+.am004{background-image:url("assets/day/d01_05.jpg")}
+.am005{background-image:url("assets/day/d01_06.jpg")}
+.am006{background-image:url("assets/day/d01_07.jpg")}
+.am007{background-image:url("assets/day/d01_08.jpg")}
+.am008{background-image:url("assets/day/d01_09.jpg")}
+.am009{background-image:url("assets/day/d01_10.jpg")}
+.am010{background-image:url("assets/day/d01_11.jpg")}
+.am011{background-image:url("assets/day/d02_01.jpg")}
+.am012{background-image:url("assets/day/d02_02.jpg")}
+.am013{background-image:url("assets/day/d02_03.jpg")}
+.am014{background-image:url("assets/day/d02_04.jpg")}
+.am015{background-image:url("assets/day/d02_05.jpg")}
+.am016{background-image:url("assets/day/d02_06.jpg")}
+.am017{background-image:url("assets/day/d02_07.jpg")}
+.am018{background-image:url("assets/day/d02_08.jpg")}
+.am019{background-image:url("assets/day/d03_01.jpg")}
+.am020{background-image:url("assets/day/d03_02.jpg")}
+.am021{background-image:url("assets/day/d03_03.jpg")}
+.am022{background-image:url("assets/day/d03_04.jpg")}
+.am023{background-image:url("assets/day/d03_05.jpg")}
+.am024{background-image:url("assets/day/d03_06.jpg")}
+.am025{background-image:url("assets/day/d03_07.jpg")}
+.am026{background-image:url("assets/day/d03_08.jpg")}
+.am027{background-image:url("assets/day/d03_09.jpg")}
+.am028{background-image:url("assets/day/d04_01.jpg")}
+.am029{background-image:url("assets/day/d04_02.jpg")}
+.am030{background-image:url("assets/day/d04_03.jpg")}
+.am031{background-image:url("assets/day/d04_04.jpg")}
+.am032{background-image:url("assets/day/d04_05.jpg")}
+.am033{background-image:url("assets/day/d04_06.jpg")}
+.am034{background-image:url("assets/day/d04_07.jpg")}
+.am035{background-image:url("assets/day/d04_08.jpg")}
+.am036{background-image:url("assets/day/d05_01.jpg")}
+.am037{background-image:url("assets/day/d05_02.jpg")}
+.am038{background-image:url("assets/day/d05_03.jpg")}
+.am039{background-image:url("assets/day/d05_04.jpg")}
+.am040{background-image:url("assets/day/d05_05.jpg")}
+.am041{background-image:url("assets/day/d05_06.jpg")}
+.am042{background-image:url("assets/day/d05_07.jpg")}
+.am043{background-image:url("assets/day/d05_08.jpg")}
+.am044{background-image:url("assets/day/d06_01.jpg")}
+.am045{background-image:url("assets/day/d06_02.jpg")}
+.am046{background-image:url("assets/day/d06_03.jpg")}
+.am047{background-image:url("assets/day/d06_04.jpg")}
+.am048{background-image:url("assets/day/d06_05.jpg")}
+.am049{background-image:url("assets/day/d06_06.jpg")}
+.am050{background-image:url("assets/day/d06_07.jpg")}
+.am051{background-image:url("assets/day/d06_08.jpg")}
+.am052{background-image:url("assets/day/d07_01.jpg")}
+.am053{background-image:url("assets/day/d07_02.jpg")}
+.am054{background-image:url("assets/day/d08_01.jpg")}
+.am055{background-image:url("assets/day/d08_02.jpg")}
+.am056{background-image:url("assets/day/d08_03.jpg")}
+.am057{background-image:url("assets/day/d10_01.jpg")}
+.am058{background-image:url("assets/day/d10_02.jpg")}
+.am059{background-image:url("assets/day/d10_03.jpg")}
+.am060{background-image:url("assets/day/d10_04.jpg")}
+.am061{background-image:url("assets/day/d10_05.jpg")}
+.am062{background-image:url("assets/day/d11_01.jpg")}
+.am063{background-image:url("assets/day/d11_02.jpg")}
+.am064{background-image:url("assets/day/d11_03.jpg")}
+.am065{background-image:url("assets/day/d11_04.jpg")}
+.am066{background-image:url("assets/day/d11_05.jpg")}
+.am067{background-image:url("assets/day/d11_06.jpg")}
+.am068{background-image:url("assets/day/d11_07.jpg")}
+.am069{background-image:url("assets/day/d11_08.jpg")}
+.am070{background-image:url("assets/day/d11_09.jpg")}
+.am071{background-image:url("assets/day/d12_01.jpg")}
+.am072{background-image:url("assets/day/d12_02.jpg")}
+.am073{background-image:url("assets/day/d12_03.jpg")}
+.am074{background-image:url("assets/day/d12_04.jpg")}
+.am075{background-image:url("assets/day/d12_05.jpg")}
+.am076{background-image:url("assets/day/d12_06.jpg")}
+.am077{background-image:url("assets/day/d13_01.jpg")}
+.am078{background-image:url("assets/day/d13_02.jpg")}
+.am079{background-image:url("assets/day/d13_03.jpg")}
+.am080{background-image:url("assets/day/d13_04.jpg")}
+.am081{background-image:url("assets/day/d13_05.jpg")}
+.am082{background-image:url("assets/day/d13_06.jpg")}
+.am083{background-image:url("assets/day/d13_07.jpg")}
+.am084{background-image:url("assets/day/d13_08.jpg")}
+.am085{background-image:url("assets/day/d14_01.jpg")}
+.am086{background-image:url("assets/day/d14_02.jpg")}
+.am087{background-image:url("assets/day/d14_03.jpg")}
+.am088{background-image:url("assets/day/d14_04.jpg")}
+.am089{background-image:url("assets/day/d14_05.jpg")}
+.am090{background-image:url("assets/day/d14_06.jpg")}
+.am091{background-image:url("assets/day/d15_01.jpg")}
+.am092{background-image:url("assets/day/d15_02.jpg")}
+.am093{background-image:url("assets/day/d15_03.jpg")}
+.am094{background-image:url("assets/day/d15_04.jpg")}
+.am095{background-image:url("assets/day/d15_05.jpg")}
+.am096{background-image:url("assets/day/d15_06.jpg")}
+.am097{background-image:url("assets/day/d15_07.jpg")}
+.am098{background-image:url("assets/day/d15_08.jpg")}
+.am099{background-image:url("assets/day/d15_09.jpg")}
+  </style>
 
 <script>
 (function(){
   var bgm = document.getElementById('bgm');
   var btn = document.getElementById('musicBtn');
   if(!bgm || !btn) return;
-  var started = false;
+  var userPaused = false;
   bgm.volume = 0.45;
   function tryStart(){
-    if(started) return;
-    started = true;
-    var p = bgm.play();
-    if(p && p.then){ p.then(function(){ btn.classList.add('playing'); },
+    if(userPaused || !bgm.paused) return;
+    var pr = bgm.play();
+    if(pr && pr.then){ pr.then(function(){ btn.classList.add('playing'); },
       function(){ btn.classList.remove('playing'); }); }
   }
   btn.addEventListener('click', function(e){
     e.stopPropagation();
     if(bgm.paused){
-      var p = bgm.play();
-      if(p && p.then){ p.then(function(){ btn.classList.add('playing'); }, function(){}); }
+      userPaused = false;
+      tryStart();
     }else{
+      userPaused = true;
       bgm.pause(); btn.classList.remove('playing');
     }
   });
   document.addEventListener('pointerdown', tryStart);
+  document.addEventListener('touchstart', tryStart, {passive:true});
   bgm.addEventListener('play', function(){ btn.classList.add('playing'); });
   bgm.addEventListener('error', function(){ btn.style.display = 'none'; });
 })();
