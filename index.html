@@ -1387,7 +1387,7 @@ body.fp .fp-panel.is-on .shot{animation:shotRise .8s var(--ease) both;animation-
 </style>
 </head>
 <body class="locked hold">
-<audio id="bgm" src="assets/bgm.mp3" loop preload="metadata" playsinline></audio>
+<audio id="bgm" src="assets/bgm.mp3" loop preload="metadata" playsinline fetchpriority="high"></audio>
 <button class="music-btn" id="musicBtn" type="button" title="背景音乐：一直很安静（弦乐）" aria-label="背景音乐开关">
   <span class="note">♪</span>
   <span class="eq" aria-hidden="true"><i></i><i></i><i></i></span>
@@ -1396,7 +1396,7 @@ body.fp .fp-panel.is-on .shot{animation:shotRise .8s var(--ease) both;animation-
 
 <!-- ===== 封面 ===== -->
 <div class="cover" id="cover">
-  <div class="cover-bg"><img src="assets/photo01.jpg" alt=""></div>
+  <div class="cover-bg"><img src="assets/thumb/photo01.jpg" data-full="assets/photo01.jpg" alt=""></div>
   <div class="cover-scrim"></div>
   <canvas class="cover-fx" id="coverFx" aria-hidden="true"></canvas>
   <button class="cover-skip" id="coverSkip">跳过</button>
@@ -1601,24 +1601,24 @@ body.fp .fp-panel.is-on .shot{animation:shotRise .8s var(--ease) both;animation-
 <div class="mq" aria-hidden="true">
   <div class="mq-track">
     <div class="mq-set">
-      <div class="mq-item"><img src="assets/photo01.jpg" alt="孩子把花递给老师"></div>
-      <div class="mq-item"><img src="assets/photo08.jpg" alt="老师耳边插着一朵花和两个女孩笑"></div>
-      <div class="mq-item"><img src="assets/photo02.jpg" alt="课堂上有孩子举起手里的作品"></div>
-      <div class="mq-item"><img src="assets/photo11.jpg" alt="孩子们扑向老师"></div>
-      <div class="mq-item"><img src="assets/photo10.jpg" alt="孩子在操场上奔跑"></div>
-      <div class="mq-item"><img src="assets/photo05.jpg" alt="男孩举着自己拼贴的诗"></div>
-      <div class="mq-item"><img src="assets/photo12.jpg" alt="台阶上老师和学生坐着"></div>
-      <div class="mq-item"><img src="assets/photo09.jpg" alt="老师笑到低头，学生在一旁"></div>
+      <div class="mq-item"><img src="assets/thumb/photo01.jpg" data-full="assets/photo01.jpg" alt="孩子把花递给老师"></div>
+      <div class="mq-item"><img src="assets/thumb/photo08.jpg" data-full="assets/photo08.jpg" alt="老师耳边插着一朵花和两个女孩笑"></div>
+      <div class="mq-item"><img src="assets/thumb/photo02.jpg" data-full="assets/photo02.jpg" alt="课堂上有孩子举起手里的作品"></div>
+      <div class="mq-item"><img src="assets/thumb/photo11.jpg" data-full="assets/photo11.jpg" alt="孩子们扑向老师"></div>
+      <div class="mq-item"><img src="assets/thumb/photo10.jpg" data-full="assets/photo10.jpg" alt="孩子在操场上奔跑"></div>
+      <div class="mq-item"><img src="assets/thumb/photo05.jpg" data-full="assets/photo05.jpg" alt="男孩举着自己拼贴的诗"></div>
+      <div class="mq-item"><img src="assets/thumb/photo12.jpg" data-full="assets/photo12.jpg" alt="台阶上老师和学生坐着"></div>
+      <div class="mq-item"><img src="assets/thumb/photo09.jpg" data-full="assets/photo09.jpg" alt="老师笑到低头，学生在一旁"></div>
     </div>
     <div class="mq-set">
-      <div class="mq-item"><img src="assets/photo01.jpg" alt=""></div>
-      <div class="mq-item"><img src="assets/photo08.jpg" alt=""></div>
-      <div class="mq-item"><img src="assets/photo02.jpg" alt=""></div>
-      <div class="mq-item"><img src="assets/photo11.jpg" alt=""></div>
-      <div class="mq-item"><img src="assets/photo10.jpg" alt=""></div>
-      <div class="mq-item"><img src="assets/photo05.jpg" alt=""></div>
-      <div class="mq-item"><img src="assets/photo12.jpg" alt=""></div>
-      <div class="mq-item"><img src="assets/photo09.jpg" alt=""></div>
+      <div class="mq-item"><img src="assets/thumb/photo01.jpg" data-full="assets/photo01.jpg" alt=""></div>
+      <div class="mq-item"><img src="assets/thumb/photo08.jpg" data-full="assets/photo08.jpg" alt=""></div>
+      <div class="mq-item"><img src="assets/thumb/photo02.jpg" data-full="assets/photo02.jpg" alt=""></div>
+      <div class="mq-item"><img src="assets/thumb/photo11.jpg" data-full="assets/photo11.jpg" alt=""></div>
+      <div class="mq-item"><img src="assets/thumb/photo10.jpg" data-full="assets/photo10.jpg" alt=""></div>
+      <div class="mq-item"><img src="assets/thumb/photo05.jpg" data-full="assets/photo05.jpg" alt=""></div>
+      <div class="mq-item"><img src="assets/thumb/photo12.jpg" data-full="assets/photo12.jpg" alt=""></div>
+      <div class="mq-item"><img src="assets/thumb/photo09.jpg" data-full="assets/photo09.jpg" alt=""></div>
     </div>
   </div>
 </div>
@@ -1669,7 +1669,7 @@ body.fp .fp-panel.is-on .shot{animation:shotRise .8s var(--ease) both;animation-
 
       <figure class="shot reveal" data-cat="together">
         <div class="media">
-          <img src="assets/photo01.jpg" alt="孩子把刚摘的花塞到老师手里，逆光" loading="lazy">
+          <img src="assets/thumb/photo01.jpg" data-full="assets/photo01.jpg" alt="孩子把刚摘的花塞到老师手里，逆光" loading="lazy">
           <span class="peek">↗</span>
         </div>
         <figcaption><span class="cap-title">一束花</span><span class="cap-sub">傍晚 · 一路走一路有人塞花</span></figcaption>
@@ -1677,7 +1677,7 @@ body.fp .fp-panel.is-on .shot{animation:shotRise .8s var(--ease) both;animation-
 
       <figure class="shot reveal" data-cat="together">
         <div class="media">
-          <img src="assets/photo08.jpg" alt="老师耳边被插上一朵花，两个女孩在笑" loading="lazy">
+          <img src="assets/thumb/photo08.jpg" data-full="assets/photo08.jpg" alt="老师耳边被插上一朵花，两个女孩在笑" loading="lazy">
           <span class="peek">↗</span>
         </div>
         <figcaption><span class="cap-title">耳朵上的花</span><span class="cap-sub">土路上 · 老师被“打扮”了一下</span></figcaption>
@@ -1685,7 +1685,7 @@ body.fp .fp-panel.is-on .shot{animation:shotRise .8s var(--ease) both;animation-
 
       <figure class="shot wide reveal" data-cat="together">
         <div class="media">
-          <img src="assets/photo04.jpg" alt="队员们和孩子一起走在乡间的水泥路上" loading="lazy">
+          <img src="assets/thumb/photo04.jpg" data-full="assets/photo04.jpg" alt="队员们和孩子一起走在乡间的水泥路上" loading="lazy">
           <span class="peek">↗</span>
         </div>
         <figcaption><span class="cap-title">一起走的路</span><span class="cap-sub">散步那天 · 走的是他们每天走的路</span></figcaption>
@@ -1693,7 +1693,7 @@ body.fp .fp-panel.is-on .shot{animation:shotRise .8s var(--ease) both;animation-
 
       <figure class="shot reveal" data-cat="together">
         <div class="media">
-          <img src="assets/photo09.jpg" alt="老师笑着抓头发，旁边两个女孩也在笑" loading="lazy">
+          <img src="assets/thumb/photo09.jpg" data-full="assets/photo09.jpg" alt="老师笑着抓头发，旁边两个女孩也在笑" loading="lazy">
           <span class="peek">↗</span>
         </div>
         <figcaption><span class="cap-title">笑到抬不起头</span><span class="cap-sub">田埂边 · 那种停不下来的笑</span></figcaption>
@@ -1701,7 +1701,7 @@ body.fp .fp-panel.is-on .shot{animation:shotRise .8s var(--ease) both;animation-
 
       <figure class="shot reveal" data-cat="together">
         <div class="media">
-          <img src="assets/photo17.jpg" alt="夕阳下一群人举着旗走在田埂上" loading="lazy">
+          <img src="assets/thumb/photo17.jpg" data-full="assets/photo17.jpg" alt="夕阳下一群人举着旗走在田埂上" loading="lazy">
           <span class="peek">↗</span>
         </div>
         <figcaption><span class="cap-title">举着旗往回走</span><span class="cap-sub">夕阳 · 旗子比人还显眼</span></figcaption>
@@ -1711,7 +1711,7 @@ body.fp .fp-panel.is-on .shot{animation:shotRise .8s var(--ease) both;animation-
 
       <figure class="shot reveal" data-cat="daily">
         <div class="media">
-          <img src="assets/photo03.jpg" alt="楼道台阶上，几个孩子站着和坐着，手里拿着零食" loading="lazy">
+          <img src="assets/thumb/photo03.jpg" data-full="assets/photo03.jpg" alt="楼道台阶上，几个孩子站着和坐着，手里拿着零食" loading="lazy">
           <span class="peek">↗</span>
         </div>
         <figcaption><span class="cap-title">楼梯间</span><span class="cap-sub">午休 · 分一瓶汽水的工夫</span></figcaption>
@@ -1719,7 +1719,7 @@ body.fp .fp-panel.is-on .shot{animation:shotRise .8s var(--ease) both;animation-
 
       <figure class="shot reveal" data-cat="daily">
         <div class="media">
-          <img src="assets/photo10.jpg" alt="空旷的水泥场地上几个孩子朝镜头跑来" loading="lazy">
+          <img src="assets/thumb/photo10.jpg" data-full="assets/photo10.jpg" alt="空旷的水泥场地上几个孩子朝镜头跑来" loading="lazy">
           <span class="peek">↗</span>
         </div>
         <figcaption><span class="cap-title">操场上的奔跑</span><span class="cap-sub">提前到校 · 场子先活起来</span></figcaption>
@@ -1727,7 +1727,7 @@ body.fp .fp-panel.is-on .shot{animation:shotRise .8s var(--ease) both;animation-
 
       <figure class="shot reveal" data-cat="daily">
         <div class="media">
-          <img src="assets/photo07.jpg" alt="四个男孩蹲在操场上，阳光从侧面照过来" loading="lazy">
+          <img src="assets/thumb/photo07.jpg" data-full="assets/photo07.jpg" alt="四个男孩蹲在操场上，阳光从侧面照过来" loading="lazy">
           <span class="peek">↗</span>
         </div>
         <figcaption><span class="cap-title">四个人</span><span class="cap-sub">操场边 · 蹲成一排等我们拍</span></figcaption>
@@ -1735,7 +1735,7 @@ body.fp .fp-panel.is-on .shot{animation:shotRise .8s var(--ease) both;animation-
 
       <figure class="shot reveal" data-cat="daily">
         <div class="media">
-          <img src="assets/photo11.jpg" alt="几个孩子一拥而上抱住老师" loading="lazy">
+          <img src="assets/thumb/photo11.jpg" data-full="assets/photo11.jpg" alt="几个孩子一拥而上抱住老师" loading="lazy">
           <span class="peek">↗</span>
         </div>
         <figcaption><span class="cap-title">一拥而上</span><span class="cap-sub">一进门 · 跑都跑不掉</span></figcaption>
@@ -1743,7 +1743,7 @@ body.fp .fp-panel.is-on .shot{animation:shotRise .8s var(--ease) both;animation-
 
       <figure class="shot reveal" data-cat="daily">
         <div class="media">
-          <img src="assets/photo12.jpg" alt="旗杆下，一个女孩在跳舞，男孩坐在台阶上，老师靠着台阶笑" loading="lazy">
+          <img src="assets/thumb/photo12.jpg" data-full="assets/photo12.jpg" alt="旗杆下，一个女孩在跳舞，男孩坐在台阶上，老师靠着台阶笑" loading="lazy">
           <span class="peek">↗</span>
         </div>
         <figcaption><span class="cap-title">台阶上</span><span class="cap-sub">教室门口 · 谁也不肯先走</span></figcaption>
@@ -1751,7 +1751,7 @@ body.fp .fp-panel.is-on .shot{animation:shotRise .8s var(--ease) both;animation-
 
       <figure class="shot reveal" data-cat="daily">
         <div class="media">
-          <img src="assets/photo16.jpg" alt="几个孩子站在院子中间等上课，一个女孩冲着镜头比手势" loading="lazy">
+          <img src="assets/thumb/photo16.jpg" data-full="assets/photo16.jpg" alt="几个孩子站在院子中间等上课，一个女孩冲着镜头比手势" loading="lazy">
           <span class="peek">↗</span>
         </div>
         <figcaption><span class="cap-title">一点钟的院子</span><span class="cap-sub">梅铺村综合中心 · 人先到，课还没开始</span></figcaption>
@@ -1761,7 +1761,7 @@ body.fp .fp-panel.is-on .shot{animation:shotRise .8s var(--ease) both;animation-
 
       <figure class="shot reveal" data-cat="class">
         <div class="media">
-          <img src="assets/photo02.jpg" alt="课堂上孩子们纷纷举起自己做的标本和手工作品" loading="lazy">
+          <img src="assets/thumb/photo02.jpg" data-full="assets/photo02.jpg" alt="课堂上孩子们纷纷举起自己做的标本和手工作品" loading="lazy">
           <span class="peek">↗</span>
         </div>
         <figcaption><span class="cap-title">举起来</span><span class="cap-sub">标本课 · 谁都想先被看见</span></figcaption>
@@ -1769,7 +1769,7 @@ body.fp .fp-panel.is-on .shot{animation:shotRise .8s var(--ease) both;animation-
 
       <figure class="shot reveal" data-cat="class">
         <div class="media">
-          <img src="assets/photo05.jpg" alt="一个男孩举着拼满文字和图案的纸" loading="lazy">
+          <img src="assets/thumb/photo05.jpg" data-full="assets/photo05.jpg" alt="一个男孩举着拼满文字和图案的纸" loading="lazy">
           <span class="peek">↗</span>
         </div>
         <figcaption><span class="cap-title">拼贴诗</span><span class="cap-sub">未来表达 · 从报纸上剪下的字</span></figcaption>
@@ -1777,7 +1777,7 @@ body.fp .fp-panel.is-on .shot{animation:shotRise .8s var(--ease) both;animation-
 
       <figure class="shot reveal" data-cat="class">
         <div class="media">
-          <img src="assets/photo06.jpg" alt="一个男孩低头读手里的小卡片" loading="lazy">
+          <img src="assets/thumb/photo06.jpg" data-full="assets/photo06.jpg" alt="一个男孩低头读手里的小卡片" loading="lazy">
           <span class="peek">↗</span>
         </div>
         <figcaption><span class="cap-title">节气卡片</span><span class="cap-sub">节气课 · 低头认那二十四张卡片</span></figcaption>
@@ -1789,126 +1789,126 @@ body.fp .fp-panel.is-on .shot{animation:shotRise .8s var(--ease) both;animation-
 
       <figure class="shot reveal" data-cat="elder">
         <div class="media">
-          <img src="assets/photo19.jpg" alt="小卖部 · 碎花衬衫" loading="lazy">
+          <img src="assets/thumb/photo19.jpg" data-full="assets/photo19.jpg" alt="小卖部 · 碎花衬衫" loading="lazy">
           <span class="peek">↗</span>
         </div>
         </figure>
 
       <figure class="shot reveal" data-cat="elder">
         <div class="media">
-          <img src="assets/photo20.jpg" alt="红衣服 · 站得很直" loading="lazy">
+          <img src="assets/thumb/photo20.jpg" data-full="assets/photo20.jpg" alt="红衣服 · 站得很直" loading="lazy">
           <span class="peek">↗</span>
         </div>
         </figure>
 
       <figure class="shot reveal" data-cat="elder">
         <div class="media">
-          <img src="assets/photo21.jpg" alt="柜台后面 · 蓝衬衫" loading="lazy">
+          <img src="assets/thumb/photo21.jpg" data-full="assets/photo21.jpg" alt="柜台后面 · 蓝衬衫" loading="lazy">
           <span class="peek">↗</span>
         </div>
         </figure>
 
       <figure class="shot reveal" data-cat="elder">
         <div class="media">
-          <img src="assets/photo22.jpg" alt="门口 · 格子上衣" loading="lazy">
+          <img src="assets/thumb/photo22.jpg" data-full="assets/photo22.jpg" alt="门口 · 格子上衣" loading="lazy">
           <span class="peek">↗</span>
         </div>
         </figure>
 
       <figure class="shot reveal" data-cat="elder">
         <div class="media">
-          <img src="assets/photo23.jpg" alt="木梯旁边 · 白 T 恤" loading="lazy">
+          <img src="assets/thumb/photo23.jpg" data-full="assets/photo23.jpg" alt="木梯旁边 · 白 T 恤" loading="lazy">
           <span class="peek">↗</span>
         </div>
         </figure>
 
       <figure class="shot reveal" data-cat="elder">
         <div class="media">
-          <img src="assets/photo24.jpg" alt="路上 · 草帽压得很低" loading="lazy">
+          <img src="assets/thumb/photo24.jpg" data-full="assets/photo24.jpg" alt="路上 · 草帽压得很低" loading="lazy">
           <span class="peek">↗</span>
         </div>
         </figure>
 
       <figure class="shot reveal" data-cat="elder">
         <div class="media">
-          <img src="assets/photo25.jpg" alt="货架前 · 一身黑" loading="lazy">
+          <img src="assets/thumb/photo25.jpg" data-full="assets/photo25.jpg" alt="货架前 · 一身黑" loading="lazy">
           <span class="peek">↗</span>
         </div>
         </figure>
 
       <figure class="shot reveal" data-cat="elder">
         <div class="media">
-          <img src="assets/photo26.jpg" alt="柜台里 · 红上衣" loading="lazy">
+          <img src="assets/thumb/photo26.jpg" data-full="assets/photo26.jpg" alt="柜台里 · 红上衣" loading="lazy">
           <span class="peek">↗</span>
         </div>
         </figure>
 
       <figure class="shot reveal" data-cat="elder">
         <div class="media">
-          <img src="assets/photo27.jpg" alt="田边 · 草帽下在笑" loading="lazy">
+          <img src="assets/thumb/photo27.jpg" data-full="assets/photo27.jpg" alt="田边 · 草帽下在笑" loading="lazy">
           <span class="peek">↗</span>
         </div>
         </figure>
 
       <figure class="shot reveal" data-cat="elder">
         <div class="media">
-          <img src="assets/photo28.jpg" alt="蓝花纹 · 手垂在身侧" loading="lazy">
+          <img src="assets/thumb/photo28.jpg" data-full="assets/photo28.jpg" alt="蓝花纹 · 手垂在身侧" loading="lazy">
           <span class="peek">↗</span>
         </div>
         </figure>
 
       <figure class="shot reveal" data-cat="elder">
         <div class="media">
-          <img src="assets/photo29.jpg" alt="绿上衣 · 不知手往哪放" loading="lazy">
+          <img src="assets/thumb/photo29.jpg" data-full="assets/photo29.jpg" alt="绿上衣 · 不知手往哪放" loading="lazy">
           <span class="peek">↗</span>
         </div>
         </figure>
 
       <figure class="shot reveal" data-cat="elder">
         <div class="media">
-          <img src="assets/photo30.jpg" alt="撞色毛衣 · 全村最鲜艳" loading="lazy">
+          <img src="assets/thumb/photo30.jpg" data-full="assets/photo30.jpg" alt="撞色毛衣 · 全村最鲜艳" loading="lazy">
           <span class="peek">↗</span>
         </div>
         </figure>
 
       <figure class="shot reveal" data-cat="elder">
         <div class="media">
-          <img src="assets/photo31.jpg" alt="粉色 · 手里的水壶没放下" loading="lazy">
+          <img src="assets/thumb/photo31.jpg" data-full="assets/photo31.jpg" alt="粉色 · 手里的水壶没放下" loading="lazy">
           <span class="peek">↗</span>
         </div>
         </figure>
 
       <figure class="shot reveal" data-cat="elder">
         <div class="media">
-          <img src="assets/photo32.jpg" alt="门槛上 · 浅绿衬衫" loading="lazy">
+          <img src="assets/thumb/photo32.jpg" data-full="assets/photo32.jpg" alt="门槛上 · 浅绿衬衫" loading="lazy">
           <span class="peek">↗</span>
         </div>
         </figure>
 
       <figure class="shot reveal" data-cat="elder">
         <div class="media">
-          <img src="assets/photo33.jpg" alt="白 T 恤 · 坐着拍的一张" loading="lazy">
+          <img src="assets/thumb/photo33.jpg" data-full="assets/photo33.jpg" alt="白 T 恤 · 坐着拍的一张" loading="lazy">
           <span class="peek">↗</span>
         </div>
         </figure>
 
       <figure class="shot reveal" data-cat="elder">
         <div class="media">
-          <img src="assets/photo34.jpg" alt="紫条纹 · 站在货架前" loading="lazy">
+          <img src="assets/thumb/photo34.jpg" data-full="assets/photo34.jpg" alt="紫条纹 · 站在货架前" loading="lazy">
           <span class="peek">↗</span>
         </div>
         </figure>
 
       <figure class="shot reveal" data-cat="elder">
         <div class="media">
-          <img src="assets/photo35.jpg" alt="从屋里走出来 · 还没站定" loading="lazy">
+          <img src="assets/thumb/photo35.jpg" data-full="assets/photo35.jpg" alt="从屋里走出来 · 还没站定" loading="lazy">
           <span class="peek">↗</span>
         </div>
         </figure>
 
       <figure class="shot reveal" data-cat="elder">
         <div class="media">
-          <img src="assets/photo36.jpg" alt="夜里 · 开着闪光灯的一张" loading="lazy">
+          <img src="assets/thumb/photo36.jpg" data-full="assets/photo36.jpg" alt="夜里 · 开着闪光灯的一张" loading="lazy">
           <span class="peek">↗</span>
         </div>
         </figure>
@@ -1918,10 +1918,10 @@ body.fp .fp-panel.is-on .shot{animation:shotRise .8s var(--ease) both;animation-
     <div class="scene">
       <div class="scene-head"><i>V</i><b>梅铺的风景</b><span>不带人的那几张</span></div>
       <div class="scene-grid">
-        <figure class="scene-item"><img src="assets/photo13.jpg" alt="雨后村口的水塘，云层压得很低" loading="lazy"><figcaption>雨后 · 村口那片水</figcaption></figure>
-        <figure class="scene-item"><img src="assets/photo14.jpg" alt="湿过又干的水泥路，路边一整条花带" loading="lazy"><figcaption>水泥路 · 路边一整条花</figcaption></figure>
-        <figure class="scene-item"><img src="assets/photo15.jpg" alt="稻田上头堆着云的傍晚" loading="lazy"><figcaption>稻田上头 · 傍晚的云</figcaption></figure>
-        <figure class="scene-item"><img src="assets/photo18.jpg" alt="路边写着梅铺小学的蓝色指示牌，旁边开着红花" loading="lazy"><figcaption>路口 · 写着梅铺小学的牌子</figcaption></figure>
+        <figure class="scene-item"><img src="assets/thumb/photo13.jpg" data-full="assets/photo13.jpg" alt="雨后村口的水塘，云层压得很低" loading="lazy"><figcaption>雨后 · 村口那片水</figcaption></figure>
+        <figure class="scene-item"><img src="assets/thumb/photo14.jpg" data-full="assets/photo14.jpg" alt="湿过又干的水泥路，路边一整条花带" loading="lazy"><figcaption>水泥路 · 路边一整条花</figcaption></figure>
+        <figure class="scene-item"><img src="assets/thumb/photo15.jpg" data-full="assets/photo15.jpg" alt="稻田上头堆着云的傍晚" loading="lazy"><figcaption>稻田上头 · 傍晚的云</figcaption></figure>
+        <figure class="scene-item"><img src="assets/thumb/photo18.jpg" data-full="assets/photo18.jpg" alt="路边写着梅铺小学的蓝色指示牌，旁边开着红花" loading="lazy"><figcaption>路口 · 写着梅铺小学的牌子</figcaption></figure>
       </div>
     </div>
   </div>
@@ -2288,6 +2288,8 @@ function openLB(idx){
     var img = fig.querySelector('.media img');
     if (img){
       var c = img.cloneNode(true);
+      if (img.dataset.full) c.src = img.dataset.full;
+      c.removeAttribute('data-full');
       c.loading = 'eager';
       c.alt = img.alt || '';
       lbMedia.appendChild(c);
@@ -2359,7 +2361,7 @@ var CARDS=[{"di":0,"n":"01","date":"7/5"},{"di":1,"n":"02","date":"7/6"},{"di":2
   CARDS.forEach(function(c){
     var d = DAYS[c.di];
     html += '<button class="daycard" data-di="' + c.di + '" aria-label="DAY ' + c.n + ' ' + d.title + '">'
-         + '<img src="' + d.cover + '" alt="' + d.title + '" loading="lazy">'
+         + '<img src="' + d.cover.replace('assets/','assets/thumb/') + '" data-full="' + d.cover + '" alt="' + d.title + '" loading="lazy">'
          + '<span class="dc-in">'
          + '<span class="dc-top"><span class="dc-no">' + c.n + '</span><span class="dc-cnt">' + d.photos.length + ' 张</span></span>'
          + '<span><span class="dc-t">' + d.title + '</span><span class="dc-d">' + c.date + '</span></span>'
@@ -2379,7 +2381,7 @@ var CARDS=[{"di":0,"n":"01","date":"7/5"},{"di":1,"n":"02","date":"7/6"},{"di":2
     h += '<div class="dv-photos">';
     d.photos.forEach(function(p, i){
       h += '<figure class="dv-photo"><div class="media" role="button" tabindex="0" data-i="' + i + '" aria-label="查看大图：' + p[1] + '">'
-        + '<img src="' + p[0] + '" width="' + p[2] + '" height="' + p[3] + '" alt="' + p[1] + '" loading="eager" decoding="async"><span class="peek">↗</span></div>'
+        + '<img src="' + p[0].replace('assets/','assets/thumb/') + '" data-full="' + p[0] + '" width="' + p[2] + '" height="' + p[3] + '" alt="' + p[1] + '" loading="eager" decoding="async"><span class="peek">↗</span></div>'
         + '<figcaption><span class="cap-title">' + p[1] + '</span><span class="cap-sub">' + d.date + '</span></figcaption></figure>';
     });
     h += '</div>';
@@ -3285,6 +3287,178 @@ document.addEventListener('keydown', function(e){
 .am097{background-image:url("assets/day/d15_07.jpg")}
 .am098{background-image:url("assets/day/d15_08.jpg")}
 .am099{background-image:url("assets/day/d15_09.jpg")}
+.am100{background-image:url("assets/photo01.jpg")}
+.am101{background-image:url("assets/photo02.jpg")}
+.am102{background-image:url("assets/photo03.jpg")}
+.am103{background-image:url("assets/photo04.jpg")}
+.am104{background-image:url("assets/photo05.jpg")}
+.am105{background-image:url("assets/photo06.jpg")}
+.am106{background-image:url("assets/photo07.jpg")}
+.am107{background-image:url("assets/photo08.jpg")}
+.am108{background-image:url("assets/photo09.jpg")}
+.am109{background-image:url("assets/photo10.jpg")}
+.am110{background-image:url("assets/photo11.jpg")}
+.am111{background-image:url("assets/photo12.jpg")}
+.am112{background-image:url("assets/photo13.jpg")}
+.am113{background-image:url("assets/photo14.jpg")}
+.am114{background-image:url("assets/photo15.jpg")}
+.am115{background-image:url("assets/photo16.jpg")}
+.am116{background-image:url("assets/photo17.jpg")}
+.am117{background-image:url("assets/photo18.jpg")}
+.am118{background-image:url("assets/photo19.jpg")}
+.am119{background-image:url("assets/photo20.jpg")}
+.am120{background-image:url("assets/photo21.jpg")}
+.am121{background-image:url("assets/photo22.jpg")}
+.am122{background-image:url("assets/photo23.jpg")}
+.am123{background-image:url("assets/photo24.jpg")}
+.am124{background-image:url("assets/photo25.jpg")}
+.am125{background-image:url("assets/photo26.jpg")}
+.am126{background-image:url("assets/photo27.jpg")}
+.am127{background-image:url("assets/photo28.jpg")}
+.am128{background-image:url("assets/photo29.jpg")}
+.am129{background-image:url("assets/photo30.jpg")}
+.am130{background-image:url("assets/photo31.jpg")}
+.am131{background-image:url("assets/photo32.jpg")}
+.am132{background-image:url("assets/photo33.jpg")}
+.am133{background-image:url("assets/photo34.jpg")}
+.am134{background-image:url("assets/photo35.jpg")}
+.am135{background-image:url("assets/photo36.jpg")}
+.am136{background-image:url("assets/thumb/day/d01_01.jpg")}
+.am137{background-image:url("assets/thumb/day/d01_02.jpg")}
+.am138{background-image:url("assets/thumb/day/d01_03.jpg")}
+.am139{background-image:url("assets/thumb/day/d01_04.jpg")}
+.am140{background-image:url("assets/thumb/day/d01_05.jpg")}
+.am141{background-image:url("assets/thumb/day/d01_06.jpg")}
+.am142{background-image:url("assets/thumb/day/d01_07.jpg")}
+.am143{background-image:url("assets/thumb/day/d01_08.jpg")}
+.am144{background-image:url("assets/thumb/day/d01_09.jpg")}
+.am145{background-image:url("assets/thumb/day/d01_10.jpg")}
+.am146{background-image:url("assets/thumb/day/d01_11.jpg")}
+.am147{background-image:url("assets/thumb/day/d02_01.jpg")}
+.am148{background-image:url("assets/thumb/day/d02_02.jpg")}
+.am149{background-image:url("assets/thumb/day/d02_03.jpg")}
+.am150{background-image:url("assets/thumb/day/d02_04.jpg")}
+.am151{background-image:url("assets/thumb/day/d02_05.jpg")}
+.am152{background-image:url("assets/thumb/day/d02_06.jpg")}
+.am153{background-image:url("assets/thumb/day/d02_07.jpg")}
+.am154{background-image:url("assets/thumb/day/d02_08.jpg")}
+.am155{background-image:url("assets/thumb/day/d03_01.jpg")}
+.am156{background-image:url("assets/thumb/day/d03_02.jpg")}
+.am157{background-image:url("assets/thumb/day/d03_03.jpg")}
+.am158{background-image:url("assets/thumb/day/d03_04.jpg")}
+.am159{background-image:url("assets/thumb/day/d03_05.jpg")}
+.am160{background-image:url("assets/thumb/day/d03_06.jpg")}
+.am161{background-image:url("assets/thumb/day/d03_07.jpg")}
+.am162{background-image:url("assets/thumb/day/d03_08.jpg")}
+.am163{background-image:url("assets/thumb/day/d03_09.jpg")}
+.am164{background-image:url("assets/thumb/day/d04_01.jpg")}
+.am165{background-image:url("assets/thumb/day/d04_02.jpg")}
+.am166{background-image:url("assets/thumb/day/d04_03.jpg")}
+.am167{background-image:url("assets/thumb/day/d04_04.jpg")}
+.am168{background-image:url("assets/thumb/day/d04_05.jpg")}
+.am169{background-image:url("assets/thumb/day/d04_06.jpg")}
+.am170{background-image:url("assets/thumb/day/d04_07.jpg")}
+.am171{background-image:url("assets/thumb/day/d04_08.jpg")}
+.am172{background-image:url("assets/thumb/day/d05_01.jpg")}
+.am173{background-image:url("assets/thumb/day/d05_02.jpg")}
+.am174{background-image:url("assets/thumb/day/d05_03.jpg")}
+.am175{background-image:url("assets/thumb/day/d05_04.jpg")}
+.am176{background-image:url("assets/thumb/day/d05_05.jpg")}
+.am177{background-image:url("assets/thumb/day/d05_06.jpg")}
+.am178{background-image:url("assets/thumb/day/d05_07.jpg")}
+.am179{background-image:url("assets/thumb/day/d05_08.jpg")}
+.am180{background-image:url("assets/thumb/day/d06_01.jpg")}
+.am181{background-image:url("assets/thumb/day/d06_02.jpg")}
+.am182{background-image:url("assets/thumb/day/d06_03.jpg")}
+.am183{background-image:url("assets/thumb/day/d06_04.jpg")}
+.am184{background-image:url("assets/thumb/day/d06_05.jpg")}
+.am185{background-image:url("assets/thumb/day/d06_06.jpg")}
+.am186{background-image:url("assets/thumb/day/d06_07.jpg")}
+.am187{background-image:url("assets/thumb/day/d06_08.jpg")}
+.am188{background-image:url("assets/thumb/day/d07_01.jpg")}
+.am189{background-image:url("assets/thumb/day/d07_02.jpg")}
+.am190{background-image:url("assets/thumb/day/d08_01.jpg")}
+.am191{background-image:url("assets/thumb/day/d08_02.jpg")}
+.am192{background-image:url("assets/thumb/day/d08_03.jpg")}
+.am193{background-image:url("assets/thumb/day/d10_01.jpg")}
+.am194{background-image:url("assets/thumb/day/d10_02.jpg")}
+.am195{background-image:url("assets/thumb/day/d10_03.jpg")}
+.am196{background-image:url("assets/thumb/day/d10_04.jpg")}
+.am197{background-image:url("assets/thumb/day/d10_05.jpg")}
+.am198{background-image:url("assets/thumb/day/d11_01.jpg")}
+.am199{background-image:url("assets/thumb/day/d11_02.jpg")}
+.am200{background-image:url("assets/thumb/day/d11_03.jpg")}
+.am201{background-image:url("assets/thumb/day/d11_04.jpg")}
+.am202{background-image:url("assets/thumb/day/d11_05.jpg")}
+.am203{background-image:url("assets/thumb/day/d11_06.jpg")}
+.am204{background-image:url("assets/thumb/day/d11_07.jpg")}
+.am205{background-image:url("assets/thumb/day/d11_08.jpg")}
+.am206{background-image:url("assets/thumb/day/d11_09.jpg")}
+.am207{background-image:url("assets/thumb/day/d12_01.jpg")}
+.am208{background-image:url("assets/thumb/day/d12_02.jpg")}
+.am209{background-image:url("assets/thumb/day/d12_03.jpg")}
+.am210{background-image:url("assets/thumb/day/d12_04.jpg")}
+.am211{background-image:url("assets/thumb/day/d12_05.jpg")}
+.am212{background-image:url("assets/thumb/day/d12_06.jpg")}
+.am213{background-image:url("assets/thumb/day/d13_01.jpg")}
+.am214{background-image:url("assets/thumb/day/d13_02.jpg")}
+.am215{background-image:url("assets/thumb/day/d13_03.jpg")}
+.am216{background-image:url("assets/thumb/day/d13_04.jpg")}
+.am217{background-image:url("assets/thumb/day/d13_05.jpg")}
+.am218{background-image:url("assets/thumb/day/d13_06.jpg")}
+.am219{background-image:url("assets/thumb/day/d13_07.jpg")}
+.am220{background-image:url("assets/thumb/day/d13_08.jpg")}
+.am221{background-image:url("assets/thumb/day/d14_01.jpg")}
+.am222{background-image:url("assets/thumb/day/d14_02.jpg")}
+.am223{background-image:url("assets/thumb/day/d14_03.jpg")}
+.am224{background-image:url("assets/thumb/day/d14_04.jpg")}
+.am225{background-image:url("assets/thumb/day/d14_05.jpg")}
+.am226{background-image:url("assets/thumb/day/d14_06.jpg")}
+.am227{background-image:url("assets/thumb/day/d15_01.jpg")}
+.am228{background-image:url("assets/thumb/day/d15_02.jpg")}
+.am229{background-image:url("assets/thumb/day/d15_03.jpg")}
+.am230{background-image:url("assets/thumb/day/d15_04.jpg")}
+.am231{background-image:url("assets/thumb/day/d15_05.jpg")}
+.am232{background-image:url("assets/thumb/day/d15_06.jpg")}
+.am233{background-image:url("assets/thumb/day/d15_07.jpg")}
+.am234{background-image:url("assets/thumb/day/d15_08.jpg")}
+.am235{background-image:url("assets/thumb/day/d15_09.jpg")}
+.am236{background-image:url("assets/thumb/photo01.jpg")}
+.am237{background-image:url("assets/thumb/photo02.jpg")}
+.am238{background-image:url("assets/thumb/photo03.jpg")}
+.am239{background-image:url("assets/thumb/photo04.jpg")}
+.am240{background-image:url("assets/thumb/photo05.jpg")}
+.am241{background-image:url("assets/thumb/photo06.jpg")}
+.am242{background-image:url("assets/thumb/photo07.jpg")}
+.am243{background-image:url("assets/thumb/photo08.jpg")}
+.am244{background-image:url("assets/thumb/photo09.jpg")}
+.am245{background-image:url("assets/thumb/photo10.jpg")}
+.am246{background-image:url("assets/thumb/photo11.jpg")}
+.am247{background-image:url("assets/thumb/photo12.jpg")}
+.am248{background-image:url("assets/thumb/photo13.jpg")}
+.am249{background-image:url("assets/thumb/photo14.jpg")}
+.am250{background-image:url("assets/thumb/photo15.jpg")}
+.am251{background-image:url("assets/thumb/photo16.jpg")}
+.am252{background-image:url("assets/thumb/photo17.jpg")}
+.am253{background-image:url("assets/thumb/photo18.jpg")}
+.am254{background-image:url("assets/thumb/photo19.jpg")}
+.am255{background-image:url("assets/thumb/photo20.jpg")}
+.am256{background-image:url("assets/thumb/photo21.jpg")}
+.am257{background-image:url("assets/thumb/photo22.jpg")}
+.am258{background-image:url("assets/thumb/photo23.jpg")}
+.am259{background-image:url("assets/thumb/photo24.jpg")}
+.am260{background-image:url("assets/thumb/photo25.jpg")}
+.am261{background-image:url("assets/thumb/photo26.jpg")}
+.am262{background-image:url("assets/thumb/photo27.jpg")}
+.am263{background-image:url("assets/thumb/photo28.jpg")}
+.am264{background-image:url("assets/thumb/photo29.jpg")}
+.am265{background-image:url("assets/thumb/photo30.jpg")}
+.am266{background-image:url("assets/thumb/photo31.jpg")}
+.am267{background-image:url("assets/thumb/photo32.jpg")}
+.am268{background-image:url("assets/thumb/photo33.jpg")}
+.am269{background-image:url("assets/thumb/photo34.jpg")}
+.am270{background-image:url("assets/thumb/photo35.jpg")}
+.am271{background-image:url("assets/thumb/photo36.jpg")}
   </style>
 
 <script>
